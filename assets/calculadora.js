@@ -7,8 +7,9 @@
     salon: {n: 'Crece', mes: 600, perSuc: true},
     cadena: {n: 'Escala', mes: 900, perSuc: false}
   };
-  /* La instalación viene del HTML (data-install, que sale de src/_data/precios.json). */
-  var SETUP = 0, MAX_SUC_CADENA = 3;
+  /* La instalación viene del HTML (data-install y data-install-extra, que salen de src/_data/precios.json):
+     la primera sucursal paga la instalación completa y cada sucursal adicional, un monto fijo. */
+  var SETUP = 0, SETUP_EXTRA = 0, MAX_SUC_CADENA = 3;
   /* Costo de un plan. v: {ped, ticket, com, suc}. Devuelve null si el plan no sirve para esos números. */
   function cost(k, v){
     var P = PLANS[k], suc = Math.max(1, v.suc || 1);
@@ -21,13 +22,13 @@
     var opts = Object.keys(PLANS).map(function(k){ return cost(k, v); }).filter(Boolean);
     var best = opts.reduce(function(a, b){ return b.total < a.total ? b : a; });
     var pick = plan && plan !== 'auto' ? cost(plan, v) : best;
-    var suc = Math.max(1, v.suc || 1), setup = SETUP * (1 + 0.5 * (suc - 1));
+    var suc = Math.max(1, v.suc || 1), setup = SETUP + SETUP_EXTRA * (suc - 1);
     var res = {app: app, best: best, pick: pick, setup: setup};
     if(pick){ res.diff = app - pick.total; res.months = res.diff > 0 ? Math.ceil(setup / res.diff) : null; }
     return res;
   }
-  if(typeof module !== 'undefined' && module.exports){ module.exports = {calc: calc, cost: cost, PLANS: PLANS, setSetup: function(n){ SETUP = n; }}; return; }
-  var box = document.querySelector('[data-install]'); if(box) SETUP = +box.getAttribute('data-install') || 0;
+  if(typeof module !== 'undefined' && module.exports){ module.exports = {calc: calc, cost: cost, PLANS: PLANS, setSetup: function(n, extra){ SETUP = n; SETUP_EXTRA = extra || 0; }}; return; }
+  var box = document.querySelector('[data-install]'); if(box){ SETUP = +box.getAttribute('data-install') || 0; SETUP_EXTRA = +box.getAttribute('data-install-extra') || 0; }
   /* Las mensualidades también salen de precios.json (data-mes en cada botón de plan). */
   document.querySelectorAll('[data-cplan][data-mes]').forEach(function(b){
     var k = b.getAttribute('data-cplan'), n = +b.getAttribute('data-mes').replace(/\./g, '');
@@ -52,7 +53,7 @@
       fields: F('ped', 'ticket', 'com'), d: {ped: 200, ticket: 60}},
     bar: {intro: 'Un bar vende sobre todo en mesa. Cuenta solo lo que sale para llevar o por delivery.', note: 'En la mesa también es 0 %: pagan con el QR de tu banco o en efectivo, y la plata va directo a tu cuenta.',
       fields: F('ped', 'ticket', 'com'), d: {ped: 40, ticket: 70}},
-    franquicia: {intro: 'Pon el total de todas tus sucursales y cuántas son.', note: 'Escala cubre hasta 3 sucursales con una sola mensualidad. En Arranca y Crece cada sucursal paga su propia mensualidad. En todos los planes, cada sucursal extra paga el 50 % de la instalación.',
+    franquicia: {intro: 'Pon el total de todas tus sucursales y cuántas son.', note: 'Escala cubre hasta 3 sucursales con una sola mensualidad. En Arranca y Crece cada sucursal paga su propia mensualidad. En todos los planes, cada sucursal extra paga ' + SETUP_EXTRA.toLocaleString('es-BO') + ' Bs de instalación.',
       fields: F('ped', 'ticket', 'com', 'suc'), d: {ped: 900, ticket: 55, suc: 3}}
   };
   var key = 'pizzeria', plan = 'auto', vals = {};

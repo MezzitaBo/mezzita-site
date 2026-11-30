@@ -35,3 +35,15 @@ test('no page says the night plan is quoted', () => {
   }
   assert.match(read('src/02-planes.html'), /Plan Noche: \{\{precio:plan_nightlife\}\} Bs al mes/);
 });
+
+test('each extra branch pays a fixed installation (owner, 2026-11-29): 3.500 Bs + 1.000 Bs per extra branch', () => {
+  assert.equal(precios.install_extra, '1.000');
+  assert.equal(precios.install_extra_num, 1000);
+  const C = require('../../assets/calculadora.js');
+  C.setSetup(precios.install_num, precios.install_extra_num);
+  assert.equal(C.calc({ ped: 900, ticket: 55, com: 25, suc: 1 }).setup, 3500);
+  assert.equal(C.calc({ ped: 900, ticket: 55, com: 25, suc: 3 }).setup, 5500);
+  for (const f of ['src/02-planes.html', 'src/_partials/planes-cards.html', 'src/11-terminos.html', 'assets/calculadora.js', 'tools/gen/gen.js']) {
+    assert.doesNotMatch(read(f), /50 % de la instalaci|paga la mitad/, f);
+  }
+});

@@ -142,7 +142,7 @@ const CONTRATO = page(`
 <ul style="margin-top:6px"><li>Los precios son en bolivianos e incluyen IVA.</li>
 <li>Mezzita no cobra comisión por pedido: 0 % en la mesa, en el mostrador, para llevar y a domicilio. El cliente final paga con el QR del banco del local o en efectivo; el dinero va directo a la cuenta del local y su caja confirma cada pago en el panel.</li>
 <li>Promociones por WhatsApp: solo a clientes finales que dieron permiso al pedir. Recargas a ${PRECIOS.wa_msg} Bs por mensaje entregado, en paquetes de ${PRECIOS.wa_pack_msgs} (${PRECIOS.wa_pack} Bs). El saldo vencido o no usado no se devuelve.</li>
-<li>Sucursales: en Arranca y Crece, cada sucursal adicional paga el 50 % de la instalación y su propia mensualidad. En Escala, cada sucursal extra sobre las 3 incluidas paga el 50 % de la instalación.</li></ul>
+<li>Sucursales: cada sucursal adicional paga ${PRECIOS.install_extra} Bs de instalación. En Arranca y Crece, cada sucursal paga además su propia mensualidad. Escala incluye hasta 3 sucursales en una sola mensualidad.</li></ul>
 <h2>4. Contrato de 12 meses e «Instalación de vuelta»</h2>
 <ul><li>Si el cliente elige la modalidad de 12 meses, el servicio incluye un dominio .com propio, registrado a nombre del cliente.</li>
 <li>Desde el mes 13, Mezzita aplica un crédito de hasta ${PRECIOS.credit_month} Bs por mes en la mensualidad, hasta que la suma de los créditos cubra la instalación pagada. El último mes, el crédito es solo el saldo que falte.</li>
