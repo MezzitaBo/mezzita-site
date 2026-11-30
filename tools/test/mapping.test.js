@@ -4,6 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('../../assets/demo-vivo/mapping.js');
 
+// Interruptor de la oferta nocturna (precios.json «eventos_publico» → window.MZ_EVENTOS). Apagado por defecto;
+// `night(name, fn)` corre una prueba con el interruptor encendido, para comprobar que el comportamiento viejo vuelve.
+const night = (name, fn) => test(name + " [interruptor encendido]", async (t) => {
+  globalThis.MZ_EVENTOS = true;
+  try { await fn(t); } finally { delete globalThis.MZ_EVENTOS; }
+});
 const map = (answers, chosen) => M.mapAnswers(answers, chosen);
 const pick = (r) => ({ template: r.template, plan: r.plan, venues: r.venues });
 
@@ -21,7 +27,7 @@ test('the owner\'s examples', () => {
     { template: 'foodtruck', plan: 'escala', venues: 3 });
 });
 
-test('rule 1: discoteca, eventos or «Eventos con entrada» → nightlife', () => {
+night('rule 1: discoteca, eventos or «Eventos con entrada» → nightlife', () => {
   for (const rubro of ['discoteca', 'eventos']) {
     assert.deepEqual(pick(map({ rubro, locales: 'uno', inventario: 'no' })), { template: rubro, plan: 'nightlife', venues: 1 });
     // Varios locales: sigue en nightlife, con 2 locales (no escala).
@@ -66,14 +72,14 @@ test('rule 4: otherwise → arranca', () => {
   assert.equal(map({ rubro: 'bar', locales: 'uno', atiende: ['mostrador'], inventario: 'no' }).plan, 'arranca');
 });
 
-test('first matching rule wins', () => {
+night('first matching rule wins', () => {
   // Eventos + varios locales + mesas + receta: nightlife antes que escala y crece.
   assert.equal(map({ rubro: 'bar', locales: 'mas', atiende: ['mesas', 'eventos'], inventario: 'receta' }).plan, 'nightlife');
   // Varios locales + mesas + receta: escala antes que crece.
   assert.equal(map({ rubro: 'restaurante', locales: 'dos-tres', atiende: ['mesas'], inventario: 'receta' }).plan, 'escala');
 });
 
-test('the reason line explains the pick', () => {
+night('the reason line explains the pick', () => {
   assert.equal(map({ rubro: 'restaurante', locales: 'uno', atiende: ['mesas'], inventario: 'receta' }).reason,
     'Porque atiendes en mesas y quieres inventario por receta.');
   assert.equal(map({ rubro: 'restaurante', locales: 'uno', atiende: ['mesas', 'reservas'], inventario: 'cuaderno' }).reason,
@@ -88,7 +94,7 @@ test('the reason line explains the pick', () => {
   }
 });
 
-test('a plan chosen on a chip changes the plan and venues, not the recommendation', () => {
+night('a plan chosen on a chip changes the plan and venues, not the recommendation', () => {
   const a = { rubro: 'restaurante', locales: 'uno', atiende: ['mesas'], inventario: 'receta' };
   const r = map(a, 'arranca');
   assert.equal(r.recommended, 'crece');
@@ -111,7 +117,7 @@ test('?plan= in a sales link is the recommendation', () => {
   assert.equal(e.reason, M.PLAN_LINE.escala);
 });
 
-test('missing or unknown answers fall back safely', () => {
+night('missing or unknown answers fall back safely', () => {
   assert.deepEqual(pick(map({})), { template: 'restaurante', plan: 'arranca', venues: 1 });
   assert.deepEqual(pick(map(null)), { template: 'restaurante', plan: 'arranca', venues: 1 });
   assert.deepEqual(pick(map({ rubro: 'franquicia', locales: 'siete', atiende: 'mesas', inventario: 'mucho', plan: 'oro' })),
@@ -130,7 +136,7 @@ test('steps per business type', () => {
   }
 });
 
-test('every path lands on a real template, plan and 1–3 venues', () => {
+night('every path lands on a real template, plan and 1–3 venues', () => {
   const atiendes = [[], ['mostrador'], ['mesas'], ['reservas'], ['delivery'], ['eventos'], ['mostrador', 'mesas', 'reservas', 'delivery', 'eventos']];
   for (const rubro of M.TEMPLATES) for (const locales of M.LOCALES) for (const atiende of atiendes) for (const inventario of M.INVENTARIO) {
     for (const chosen of [undefined, ...M.PLANS]) {
@@ -140,6 +146,31 @@ test('every path lands on a real template, plan and 1–3 venues', () => {
       assert.ok(M.PLANS.includes(r.recommended));
       assert.ok(r.venues >= 1 && r.venues <= 3);
       assert.equal(r.template, rubro);
+    }
+  }
+});
+
+// ------------------------------------------------------------------------------- interruptor apagado (hoy) --
+
+test('switch off: discoteca, eventos, «Eventos con entrada» and the Noche plan are ignored', () => {
+  for (const rubro of ['discoteca', 'eventos']) {
+    assert.equal(M.normalize({ rubro }).rubro, null);
+    assert.deepEqual(pick(map({ rubro, locales: 'uno', inventario: 'no' })), { template: 'restaurante', plan: 'arranca', venues: 1 });
+  }
+  assert.deepEqual(M.normalize({ rubro: 'bar', atiende: ['mesas', 'eventos'] }).atiende, ['mesas']);
+  assert.equal(map({ rubro: 'bar', locales: 'uno', atiende: ['mesas', 'eventos'], inventario: 'no' }).plan, 'crece');
+  assert.equal(M.normalize({ plan: 'nightlife' }).plan, null);
+  assert.equal(map({ rubro: 'cafe', locales: 'uno', atiende: ['mostrador'], inventario: 'no' }, 'nightlife').plan, 'arranca', 'a Noche chip is ignored');
+});
+
+test('switch off: every path lands on a food template and on arranca, crece or escala', () => {
+  const foods = ['cafe', 'restaurante', 'pizzeria', 'foodtruck', 'heladeria', 'bar'];
+  const atiendes = [[], ['mostrador'], ['mesas'], ['reservas'], ['delivery'], ['eventos'], ['mostrador', 'mesas', 'reservas', 'delivery', 'eventos']];
+  for (const rubro of M.TEMPLATES) for (const locales of M.LOCALES) for (const atiende of atiendes) for (const inventario of M.INVENTARIO) {
+    for (const chosen of [undefined, ...M.PLANS]) {
+      const r = map({ rubro, locales, atiende, inventario }, chosen);
+      assert.ok(foods.includes(r.template), rubro);
+      assert.ok(['arranca', 'crece', 'escala'].includes(r.plan) && ['arranca', 'crece', 'escala'].includes(r.recommended));
     }
   }
 });

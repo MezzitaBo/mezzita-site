@@ -30,6 +30,10 @@
   var POOL_TEAM = 3;
   var POOL_GUEST = 2;
   var PLAN_KEYS = ['arranca', 'crece', 'escala', 'nightlife'];
+  // Interruptor de la oferta nocturna (build.py: window.MZ_EVENTOS desde precios.json «eventos_publico»). Apagado, el
+  // plan Noche y lo que solo él trae (entradas, puerta, manillas) no se ofrecen ni se muestran. El código sigue aquí.
+  function eventosOn() { return typeof globalThis !== 'undefined' && globalThis.MZ_EVENTOS === true; }
+  function publicPlans(plans) { return eventosOn() ? plans : (plans || []).filter(function (p) { return p.key !== 'nightlife'; }); }
   var LABELS = {
     cafe: 'Restaurante pequeño o café', restaurante: 'Restaurante con salón', pizzeria: 'Pizzería', foodtruck: 'Food truck',
     heladeria: 'Heladería', bar: 'Bar o pub', discoteca: 'Discoteca o boliche', eventos: 'Eventos y productoras',
@@ -114,7 +118,7 @@
    * it (hidden); on = usable; off = dimmed with the cheapest plan that has it. Returns [{key, title, items}].
    */
   function buildMenu(sb) {
-    var mods = sb.modules || {}, links = sb.links || {}, plans = sb.plans || [];
+    var mods = sb.modules || {}, links = sb.links || {}, plans = publicPlans(sb.plans || []);
     var seats = (sb.seats || []).map(function (s) { return s.role; });
     function rank(k) { for (var i = 0; i < plans.length; i++) if (plans[i].key === k) return i; return 99; }
     function stateOf(keys) {
@@ -123,6 +127,7 @@
       if (present.some(function (k) { return mods[k].on; })) return { state: 'on' };
       var best = present.map(function (k) { return mods[k].plan; }).filter(Boolean)
         .sort(function (a, b) { return rank(a) - rank(b); })[0];
+      if (best === 'nightlife' && !eventosOn()) return null; // only the hidden plan has it: not offered, so not shown
       return { state: 'locked', plan: best ? planOf(sb, best) : null };
     }
     var items = [];
@@ -249,7 +254,7 @@
   function normalize(p) {
     p = p || {};
     var template = /^[a-z][a-z0-9_]{0,39}$/.test(p.template || '') ? p.template : 'restaurante';
-    var plan = PLAN_KEYS.indexOf(p.plan) >= 0 ? p.plan : 'crece';
+    var plan = PLAN_KEYS.indexOf(p.plan) >= 0 && (eventosOn() || p.plan !== 'nightlife') ? p.plan : 'crece';
     var venues = Math.max(1, Math.min(3, parseInt(p.venues, 10) || 1));
     var name = String(p.name || '').replace(/[^\p{L}\p{N} .'&-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
     var out = { template: template, plan: plan, venues: venues, name: name };
@@ -966,7 +971,7 @@
     var cur = S.sb.plan;
     modal('<div class="mzd-mh"><div><b>Cambiar de plan</b><span>Vas a ver solo lo que incluye ese plan.</span></div>' +
       '<button type="button" class="mzd-x" data-act="modal-close" aria-label="Cerrar">' + icon('close') + '</button></div>' +
-      '<div class="mzd-plans">' + (S.sb.plans || []).map(function (p) {
+      '<div class="mzd-plans">' + publicPlans(S.sb.plans || []).map(function (p) {
         var me = p.key === cur;
         return '<button type="button" class="mzd-plancard"' + (me ? ' aria-current="true" disabled' : ' data-plan="' + esc(p.key) + '"') + '><b>' + esc(p.name) +
           '</b><span>' + (p.price_cents != null ? bs(p.price_cents) + ' al mes' : '') + '</span><small>' + (me ? 'El que estás viendo' : 'Abrir con este plan') + '</small></button>';

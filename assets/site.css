@@ -1743,9 +1743,6 @@ main>section[id]{scroll-margin-top:var(--hd-h)}
 .camp-segs li{font:500 .85rem/1 var(--f-body);padding:.55rem .95rem;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);transition:background var(--t-fast) ease,color var(--t-fast) ease,border-color var(--t-fast) ease}
 .camp-segs li.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .camp-stats{padding-top:1rem;border-top:1px solid var(--line)}
-.fn-noche{margin-bottom:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
-.fn-noche .benefit h3{font-size:var(--step-0)}
-.fn-noche-tags{margin-bottom:1rem}
 .benefits.mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
 .benefits.mini .bi{width:2.4rem;height:2.4rem}
 .benefits.mini .bi svg{width:1.2rem;height:1.2rem}

@@ -107,7 +107,7 @@
         ],
       });
     }
-    if (on('tickets')) {
+    if (on('tickets') && typeof globalThis !== 'undefined' && globalThis.MZ_EVENTOS === true) { // switch: precios.json eventos_publico
       var door = on('door');
       var steps = [{ at: 'guest', guest: 'tickets', team: door ? 'door' : 'owner', text: 'Compra una entrada como lo haría tu cliente, desde su celular.' }];
       if (door) steps.push({ guest: 'entry', team: 'door', play: { script: 'door_checkin' }, text: 'En la puerta se valida la entrada con el celular. Acaba de entrar alguien.' });

@@ -14,6 +14,12 @@
   var ATIENDE = ['mostrador', 'mesas', 'reservas', 'delivery', 'eventos'];
   var INVENTARIO = ['no', 'cuaderno', 'receta'];
   var NIGHT = { discoteca: 1, eventos: 1 };
+  /* Interruptor de la oferta nocturna: build.py pone window.MZ_EVENTOS desde src/_data/precios.json (eventos_publico).
+     Apagado (por defecto) el demo es solo de comida: sin discoteca, eventos, «Eventos con entrada» ni plan Noche. */
+  function eventosOn() {
+    var g = typeof globalThis !== 'undefined' ? globalThis : null;
+    return !!g && g.MZ_EVENTOS === true;
+  }
   // «Eventos con entrada» solo se ofrece a bares y restaurantes con salón.
   var EVENTS_OPTION = { bar: 1, restaurante: 1 };
 
@@ -35,9 +41,10 @@
   /** Respuestas limpias: lo desconocido se descarta, «Eventos con entrada» solo donde se ofrece. */
   function normalize(a) {
     a = a || {};
-    var rubro = has(TEMPLATES, a.rubro) ? a.rubro : null;
+    var on = eventosOn();
+    var rubro = has(TEMPLATES, a.rubro) && (on || !NIGHT[a.rubro]) ? a.rubro : null;
     var atiende = (Array.isArray(a.atiende) ? a.atiende : []).filter(function (x, i, arr) {
-      return has(ATIENDE, x) && arr.indexOf(x) === i && (x !== 'eventos' || EVENTS_OPTION[rubro]);
+      return has(ATIENDE, x) && arr.indexOf(x) === i && (x !== 'eventos' || (on && EVENTS_OPTION[rubro]));
     });
     if (rubro && NIGHT[rubro]) atiende = [];
     return {
@@ -45,7 +52,7 @@
       locales: has(LOCALES, a.locales) ? a.locales : null,
       atiende: atiende,
       inventario: has(INVENTARIO, a.inventario) ? a.inventario : null,
-      plan: has(PLANS, a.plan) ? a.plan : null
+      plan: has(PLANS, a.plan) && (on || a.plan !== 'nightlife') ? a.plan : null
     };
   }
 
@@ -100,7 +107,7 @@
     var rec = recommend(a);
     var recommended = a.plan || rec.plan;
     var reason = a.plan && a.plan !== rec.plan ? PLAN_LINE[a.plan] : rec.reason;
-    var plan = has(PLANS, chosen) ? chosen : recommended;
+    var plan = has(PLANS, chosen) && (eventosOn() || chosen !== 'nightlife') ? chosen : recommended;
     return {
       template: a.rubro || 'restaurante',
       plan: plan,
@@ -120,7 +127,7 @@
     normalize: normalize,
     stepsFor: stepsFor,
     TEMPLATES: TEMPLATES, PLANS: PLANS, LOCALES: LOCALES, ATIENDE: ATIENDE, INVENTARIO: INVENTARIO,
-    EVENTS_OPTION: EVENTS_OPTION, PLAN_LINE: PLAN_LINE
+    EVENTS_OPTION: EVENTS_OPTION, PLAN_LINE: PLAN_LINE, eventosOn: eventosOn
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.MezzitaMapping = api;
