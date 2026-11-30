@@ -47,3 +47,13 @@ test('each extra branch pays a fixed installation (owner, 2026-11-29): 3.500 Bs 
     assert.doesNotMatch(read(f), /50 % de la instalaci|paga la mitad/, f);
   }
 });
+
+test('every dated block (data-until) carries a valid date with a time zone', () => {
+  const files = ['src/02-planes.html', 'src/10-funciones.html', 'src/01-index.html'];
+  for (const f of files) {
+    for (const m of read(f).matchAll(/data-until="([^"]+)"/g)) {
+      assert.match(m[1], /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/, f);
+      assert.ok(!Number.isNaN(Date.parse(m[1])), f);
+    }
+  }
+});

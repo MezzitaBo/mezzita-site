@@ -28,6 +28,11 @@
     });
   }
   window.OP = { waHref: waHref, refCode: refCode, paint: paint };
+  /* Dated blocks (a promo with an end date): gone from the page once data-until has passed, even before the removal PR ships. */
+  document.querySelectorAll('[data-until]').forEach(function(el){
+    var t = Date.parse(el.getAttribute('data-until'));
+    if(t && Date.now() >= t) el.remove();
+  });
   paint();
   if(refCode){
     document.querySelectorAll('a[href*="demo/"]').forEach(function(a){
