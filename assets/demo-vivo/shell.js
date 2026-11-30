@@ -100,7 +100,7 @@
     var p = (sb.plans || []).filter(function (x) { return x.key === key; })[0];
     return p || { key: key, name: cap(key), price_cents: null };
   }
-  /** «Plan Crece · Bs 600 al mes» */
+  /** «Plan Crece · Bs 700 al mes» */
   function planLabel(p) {
     return 'Plan ' + p.name + (p.price_cents != null ? ' · ' + bs(p.price_cents) + ' al mes' : '');
   }

@@ -8,7 +8,7 @@ const map = (answers, chosen) => M.mapAnswers(answers, chosen);
 const pick = (r) => ({ template: r.template, plan: r.plan, venues: r.venues });
 
 test('the owner\'s examples', () => {
-  // Restaurante pequeño, solo mostrador → Arranca Bs 400.
+  // Restaurante pequeño, solo mostrador → Arranca Bs 450.
   assert.deepEqual(pick(map({ rubro: 'cafe', locales: 'uno', atiende: ['mostrador'], inventario: 'no' })),
     { template: 'cafe', plan: 'arranca', venues: 1 });
   // Un food truck → Arranca.

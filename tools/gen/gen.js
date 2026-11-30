@@ -45,7 +45,7 @@ const OG = page(`
     </div>
   </div>
   <div style="position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;font-size:21px;font-weight:600">
-    <span>mezzita.com</span><span style="color:var(--ink-2)">Desde 400 Bs al mes · 0 % de comisión · 7 días hábiles</span>
+    <span>mezzita.com</span><span style="color:var(--ink-2)">Desde ${PRECIOS.plan_arranca} Bs al mes · 0 % de comisión · 7 días hábiles</span>
   </div>
 </div>`);
 

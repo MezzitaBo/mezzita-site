@@ -138,8 +138,8 @@
   // prices follow the owner's decisions (Noche: Bs 1.500).
 
   var PLANS = [
-    { key: 'arranca', name: 'Arranca', price_cents: 40000 },
-    { key: 'crece', name: 'Crece', price_cents: 60000 },
+    { key: 'arranca', name: 'Arranca', price_cents: 45000 },
+    { key: 'crece', name: 'Crece', price_cents: 70000 },
     { key: 'escala', name: 'Escala', price_cents: 90000 },
     { key: 'nightlife', name: 'Noche', price_cents: 150000 },
   ];
