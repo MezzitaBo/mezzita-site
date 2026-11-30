@@ -1721,12 +1721,13 @@ html:not(.js) .fp-tabs{display:none}
 /* /funciones/: bloques por área (copy y mock en zigzag), campañas, «Todo lo demás» */
 main>section[id]{scroll-margin-top:var(--hd-h)}
 .fn-mock{display:grid;gap:1rem;align-content:start;min-width:0}
-.fn-mock .ticket{max-width:22rem}
+.fn-mock .ticket,.fn-mock .ticket+.num-tile{max-width:22rem}
 .fn-mock .plan-com{max-width:22rem}
 @media (min-width:901px){.split.fn-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.split.fn-flip>:first-child{order:2}}
 .night .plan-feat li{color:var(--on-night-2)}.night .plan-feat b{color:#fff}.night .plan-feat svg{color:var(--sun)}
 .night .tags .pill{border-color:rgba(244,243,238,.3);color:var(--on-night)}
 .fn-area .sec-head .tags{margin-bottom:0}
+.fn-note{margin-top:.6rem;font-size:.85rem;color:var(--ink-3)}
 .fn-wa{grid-template-columns:auto minmax(0,1fr)}
 .fn-wa .wa-board{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.fn-wa{grid-template-columns:1fr}}

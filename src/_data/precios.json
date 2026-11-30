@@ -2,6 +2,8 @@
   "_nota": "Precios de Mezzita en un solo lugar. build.py cambia {{precio:clave}} en las páginas y tools/gen/gen.js los usa en el contrato. Cambia el valor aquí y vuelve a construir.",
   "install": "3.500",
   "install_num": 3500,
+  "install_extra": "1.000",
+  "install_extra_num": 1000,
   "credit_month": "200",
   "recover_month": "30",
   "wa_msg": "1,5",
