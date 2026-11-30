@@ -11,6 +11,12 @@ const tours = require(path.join(dir, "tours.js"));
 const phone = require(path.join(dir, "phone.js"));
 const shell = require(path.join(dir, "shell.js"));
 
+// Interruptor de la oferta nocturna (precios.json «eventos_publico» → window.MZ_EVENTOS). Apagado por defecto;
+// `night(name, fn)` corre una prueba con el interruptor encendido, para comprobar que el comportamiento viejo vuelve.
+const night = (name, fn) => test(name + " [interruptor encendido]", async (t) => {
+  globalThis.MZ_EVENTOS = true;
+  try { await fn(t); } finally { delete globalThis.MZ_EVENTOS; }
+});
 const build = (template, plan, venues = 1) => api.mock({ delay: 0 }).start({ template, plan, venues });
 const items = (menu) => Object.fromEntries(menu.flatMap((g) => g.items).map((i) => [i.key, i]));
 
@@ -37,7 +43,7 @@ test("menu: café on Arranca shows what the plan has and dims tables with its ch
   assert.equal(it.cashier.line, "Cobra, abre y cierra caja, confirma pedidos y pagos. No cambia precios ni configuración.");
 });
 
-test("menu: discoteca on Noche opens entries, the door and the bar; entry carries both guest pages", async () => {
+night("menu: discoteca on Noche opens entries, the door and the bar; entry carries both guest pages", async () => {
   const it = items(shell.buildMenu(await build("discoteca", "nightlife")));
   assert.equal(it.tickets.state, "on");
   assert.equal(it.entry.state, "on");
@@ -47,7 +53,7 @@ test("menu: discoteca on Noche opens entries, the door and the bar; entry carrie
   assert.equal(it.table.state, "on");
 });
 
-test("menu: a bar on Crece dims the door and entries with the backend's name for nightlife, «Noche»", async () => {
+night("menu: a bar on Crece dims the door and entries with the backend's name for nightlife, «Noche»", async () => {
   const it = items(shell.buildMenu(await build("bar", "crece")));
   assert.equal(it.door.state, "locked");
   assert.equal(it.door.plan.key, "nightlife");
@@ -57,7 +63,7 @@ test("menu: a bar on Crece dims the door and entries with the backend's name for
   assert.equal(it.reserve.state, "on");
 });
 
-test("menu: absent module hides, on without a link hides, a role without a member hides", () => {
+night("menu: absent module hides, on without a link hides, a role without a member hides", () => {
   const sb = {
     plans: api.PLANS,
     modules: { menu: { on: true, plan: "arranca" }, tables: { on: true, plan: "crece" }, door: { on: false, plan: "nightlife" }, wristbands: { on: false, plan: "nightlife" } },
@@ -76,7 +82,7 @@ test("menu: absent module hides, on without a link hides, a role without a membe
   assert.equal(it.door.state, "locked", "a locked role needs no member");
 });
 
-test("menu: the cheapest plan follows the backend's plan order; a module no plan has gets no chip", () => {
+night("menu: the cheapest plan follows the backend's plan order; a module no plan has gets no chip", () => {
   const sb = {
     plans: [{ key: "crece", name: "Crece", price_cents: 70000 }, { key: "nightlife", name: "Noche", price_cents: 150000 }],
     modules: { door: { on: false, plan: "nightlife" }, wristbands: { on: false, plan: "crece" }, events: { on: false, plan: null } },
@@ -229,7 +235,7 @@ test("tour runner: exit ends without completing; back stays inside the tour", ()
   assert.equal(ended, false);
 });
 
-test("recorridos: «Mira tu WhatsApp trabajar solo» first when WhatsApp is on; roles only with a seat", () => {
+night("recorridos: «Mira tu WhatsApp trabajar solo» first when WhatsApp is on; roles only with a seat", () => {
   const on = (keys) => (k) => keys.includes(k);
   const cafe = tours.toursFor({ on: on(["whatsapp", "menu", "site", "customers", "owner", "admin", "cashier", "waiter", "kitchen"]), guest: "Carla M.", venues: 1 });
   assert.deepEqual(cafe.map((t) => t.title), ["Mira tu WhatsApp trabajar solo", "Un pedido por WhatsApp", "Quién ve qué", "Tus clientes vuelven"]);
@@ -676,4 +682,23 @@ test("whatsapp: switching chats back and forth many times never shows a message 
     assert.ok(screen.shown.every((t) => t.startsWith(`chat ${conv},`)), `chat ${conv}: only its own`);
     assert.equal(convs.chat(conv).list.length, 5);
   }
+});
+
+// ------------------------------------------------------------------------------- interruptor apagado (hoy) --
+
+test("switch off: a bar on Crece hides the door and entries instead of dimming them with the Noche plan", async () => {
+  const it = items(shell.buildMenu(await build("bar", "crece")));
+  assert.equal(it.door, undefined);
+  assert.equal(it.tickets, undefined);
+  assert.equal(it.entry, undefined);
+  assert.equal(it.reserve.state, "on");
+  const sb = await build("restaurante", "arranca");
+  for (const g of shell.buildMenu(sb)) for (const i of g.items) assert.ok(!i.plan || i.plan.key !== "nightlife", i.key);
+});
+
+test("switch off: ?plan=nightlife opens Crece and the recorridos have no night", () => {
+  assert.equal(shell.normalize({ template: "bar", plan: "nightlife" }).plan, "crece");
+  const on = (keys) => (k) => keys.includes(k);
+  const all = ["whatsapp", "table", "customers", "inventory", "tickets", "entry", "wristbands", "owner", "admin", "cashier", "waiter", "kitchen", "bar", "door"];
+  assert.ok(!tours.toursFor({ on: on(all), venues: 2 }).some((t) => t.key === "noche"));
 });

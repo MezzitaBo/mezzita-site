@@ -12,6 +12,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, ASSETS = os.path.join(ROOT, "src"), os.path.join(ROOT, "assets")
 # Precios en un solo archivo: las páginas usan {{precio:clave}}; tools/gen/gen.js lee el mismo JSON.
 PRECIOS = json.load(open(os.path.join(SRC, "_data", "precios.json"), encoding="utf8"))
+# Interruptor de la oferta nocturna (Plan Noche / Módulo Eventos): src/_data/precios.json → "eventos_publico".
+# false: no se vende ni se muestra (planes, JSON-LD, llms.txt, demo). true: vuelve todo. Ver eventos() y el demo.
+EVENTOS = PRECIOS.get("eventos_publico") is True
 SITE = os.environ.get("SITE_URL", "https://mezzita.com").rstrip("/")
 BASE = os.environ.get("SITE_BASE", "").rstrip("/")  # solo para servir en un subdirectorio
 
@@ -53,7 +56,8 @@ SERVICE = {"@context": "https://schema.org", "@type": "Service", "name": "Pedido
            "offers": [
                *[{"@type": "Offer", "name": "Plan " + name, "price": num(PRECIOS[key]), "priceCurrency": "BOB",
                   "priceSpecification": {"@type": "UnitPriceSpecification", "price": num(PRECIOS[key]), "priceCurrency": "BOB", "unitCode": "MON"}}
-                 for name, key in (("Arranca", "plan_arranca"), ("Crece", "plan_crece"), ("Escala", "plan_escala"), ("Noche", "plan_nightlife"))],
+                 for name, key in (("Arranca", "plan_arranca"), ("Crece", "plan_crece"), ("Escala", "plan_escala"))
+                 + ((("Noche", "plan_nightlife"),) if EVENTOS else ())],
                {"@type": "Offer", "name": "Instalación", "price": str(PRECIOS["install_num"]), "priceCurrency": "BOB"}]}
 
 
@@ -75,6 +79,8 @@ def layout(meta, body):
         '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if meta.get("nav") == key else "", label)
         for key, href, label in NAV) + '<a href="/blog/">Blog</a>'
     scripts = "".join('<script src="/assets/%s" defer></script>' % s for s in meta.get("scripts", []))
+    if any(x.startswith("demo-vivo/") for x in meta.get("scripts", [])):  # el demo lee el mismo interruptor
+        scripts = '<script>window.MZ_EVENTOS=%s</script>' % ("true" if EVENTOS else "false") + scripts
     canonical = SITE + BASE + meta["path"]
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     theme = "#F4F3EE"
@@ -151,6 +157,11 @@ def layout(meta, body):
 PARTIALS = os.path.join(SRC, "_partials")
 
 
+def eventos(text):
+    """<!--eventos-->…<!--/eventos--> solo sale con eventos_publico true; si no, el bloque se quita entero."""
+    return re.sub(r"<!--eventos-->(.*?)<!--/eventos-->", (lambda m: m.group(1)) if EVENTOS else "", text, flags=re.S)
+
+
 def precios(text):
     """Sustituye {{precio:clave}} por el valor de src/_data/precios.json."""
     return re.sub(r"\{\{precio:([a-z_]+)\}\}", lambda m: str(PRECIOS[m.group(1)]), text)
@@ -164,7 +175,7 @@ def include(html):
             sys.exit(f"partial no encontrado: {m.group(1)}")
         return open(f, encoding="utf8").read()
     html = re.sub(r"\{\{include:([a-z0-9_-]+)\}\}", rep, html)
-    html = precios(html)
+    html = precios(eventos(html))
     return re.sub(r"\{\{icon:([a-z]+)\}\}", lambda m: icon_svg(m.group(1)), html)
 
 
@@ -469,7 +480,7 @@ def llms_txt(pages):
     out = ["# Mezzita", "",
            "> Mezzita instala en negocios de comida de Bolivia un menú web propio donde el cliente pide y paga desde su celular: QR por mesa, delivery y recojo, cobro con el QR del banco del propio local, 0 % de comisión, y Panel de pedidos y caja. Es el equipo detrás de Levisoft, con diez años construyendo sitios y sistemas.", "",
            "## Producto y precio", "",
-           f"- Producto: Pedidos con QR, para pizzerías, heladerías, restaurantes, bares, cafés y franquicias en Bolivia. Tres planes al mes: Arranca {PRECIOS['plan_arranca']} Bs, Crece {PRECIOS['plan_crece']} Bs (QR por mesa, plano de mesas, reservas e inventario por receta) y Escala {PRECIOS['plan_escala']} Bs (hasta 3 sucursales, factura electrónica al costo, gerente de cuenta). Para discotecas y eventos, Plan Noche: {PRECIOS['plan_nightlife']} Bs al mes (eventos y entradas, relacionadores, puerta con carnet y lista de veto, manillas con saldo; las manillas físicas se cobran aparte, por unidad).",
+           f"- Producto: Pedidos con QR, para pizzerías, heladerías, restaurantes, bares, cafés y franquicias en Bolivia. Tres planes al mes: Arranca {PRECIOS['plan_arranca']} Bs, Crece {PRECIOS['plan_crece']} Bs (QR por mesa, plano de mesas, reservas e inventario por receta) y Escala {PRECIOS['plan_escala']} Bs (hasta 3 sucursales, factura electrónica al costo, gerente de cuenta)." + (f" Para discotecas y eventos, Plan Noche: {PRECIOS['plan_nightlife']} Bs al mes (eventos y entradas, relacionadores, puerta con carnet y lista de veto, manillas con saldo; las manillas físicas se cobran aparte, por unidad)." if EVENTOS else ""),
            f"- Instalación: {PRECIOS['install']} Bs, igual en todos los planes. Precios con IVA incluido.",
            "- Comisión: 0 % siempre, en la mesa, en el mostrador, para llevar y a domicilio. El cliente paga con el QR del banco del local o en efectivo; el dinero va directo a la cuenta del local y la caja confirma el pago en el panel.",
            f"- WhatsApp: tablero de chats y asistente con IA opcional que responde y arma pedidos; avisos de estado del pedido incluidos; saldo inicial de promociones de {PRECIOS['promo_arranca']} o {PRECIOS['promo_crece']} Bs (vence a los {PRECIOS['promo_days']} días) y recargas a {PRECIOS['wa_msg']} Bs por mensaje, solo a clientes que dieron permiso.",
