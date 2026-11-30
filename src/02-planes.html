@@ -1,4 +1,4 @@
-<!--{"title":"Precios y planes · Pedidos con QR por Mezzita","desc":"Tres planes: Arranca 400 Bs, Crece 600 Bs y Escala 900 Bs al mes. 0 % de comisión siempre, en la mesa, para llevar y a domicilio. Instalación de {{precio:install}} Bs, igual en los tres planes.","path":"/planes/","nav":"planes"}-->
+<!--{"title":"Precios y planes · Pedidos con QR por Mezzita","desc":"Tres planes: Arranca {{precio:plan_arranca}} Bs, Crece {{precio:plan_crece}} Bs y Escala {{precio:plan_escala}} Bs al mes. 0 % de comisión siempre, en la mesa, para llevar y a domicilio. Instalación de {{precio:install}} Bs, igual en los tres planes.","path":"/planes/","nav":"planes"}-->
 <section class="page-head"><div class="wrap">
   <div class="hero-copy" style="max-width:54rem">
     <p class="eyebrow">Precios y planes</p>
@@ -17,7 +17,7 @@
       <h2 style="font-size:var(--step-2)">Menú web propio + pedidos en el local, delivery y recojo + Panel de pedidos y caja + avisos por WhatsApp</h2>
       <div class="offer-price">
         <div><small>Instalación · pago único</small><b>{{precio:install}} Bs</b><span>Igual en los tres planes.</span></div>
-        <div><small>Mensualidad</small><b>desde 400 Bs</b><span>Arranca 400, Crece 600, Escala 900. Mes a mes.</span></div>
+        <div><small>Mensualidad</small><b>desde {{precio:plan_arranca}} Bs</b><span>Arranca {{precio:plan_arranca}}, Crece {{precio:plan_crece}}, Escala {{precio:plan_escala}}. Mes a mes.</span></div>
         <div class="hot"><small>Comisión</small><b>0 %</b><span>En la mesa, para llevar y a domicilio. Siempre.</span></div>
       </div>
       <ul class="inc">
@@ -29,7 +29,6 @@
         <li>Barra y cocina juntas o separadas, varias cajas a la vez y cierre de la noche por caja, barra y mesero</li>
         <li>Combos con precio fijo o con descuento, que se apagan solos si algo se agota y ya no se pueden armar</li>
         <li>Derechos de acceso: eliges qué ve y qué hace cada rol</li>
-        <li>Finanzas solo para el dueño: tu ganancia real del día, con planilla y gastos</li>
         <li>Números rojos en el menú del panel con lo que espera: pedidos, pagos por confirmar y WhatsApp</li>
         <li>Meseros con su PIN, su comisión y su propina, y sus ventas del día en su celular</li>
         <li>Promos por días y horas, como un happy hour, y códigos de cortesía con tope</li>
@@ -59,15 +58,15 @@
         <b>Ejemplo: pizzería de 10 mesas, plan Crece</b>
         <div><span>Mesas pagadas con tu QR o en efectivo</span><span>0 Bs</span></div>
         <div><span>120 deliverys al mes · ticket 90 Bs</span><span>0 Bs</span></div>
-        <div><span>Mensualidad</span><span>600 Bs</span></div>
-        <div><span>Lo que paga ese mes</span><span>600 Bs</span></div>
+        <div><span>Mensualidad</span><span>{{precio:plan_crece}} Bs</span></div>
+        <div><span>Lo que paga ese mes</span><span>{{precio:plan_crece}} Bs</span></div>
         <div><span>Si una app le cobrara 25 % por esos 120 deliverys</span><span>2.700 Bs</span></div>
       </div>
       <div class="ej">
         <b>Ejemplo: heladería en un patio de comidas, plan Arranca</b>
         <div><span>700 pedidos en mostrador, por nombre</span><span>0 Bs</span></div>
         <div><span>40 deliverys · ticket 50 Bs</span><span>0 Bs</span></div>
-        <div><span>Lo que paga ese mes</span><span>400 Bs</span></div>
+        <div><span>Lo que paga ese mes</span><span>{{precio:plan_arranca}} Bs</span></div>
       </div>
     </aside>
   </div>

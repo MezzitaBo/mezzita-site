@@ -1,4 +1,4 @@
-<!--{"title":"Mezzita · Pedidos con QR para restaurantes en Bolivia","desc":"Tu restaurante vende solo desde la web: el cliente escanea el QR de la mesa o entra desde Google, pide y paga en el navegador, y el pedido cae en tu Panel de pedidos y caja. Sin app de delivery. Para pizzerías, heladerías, restaurantes, bares y franquicias en Bolivia. Desde 400 Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio.","path":"/","nav":"","scripts":["order.js","features.js"]}-->
+<!--{"title":"Mezzita · Pedidos con QR para restaurantes en Bolivia","desc":"Tu restaurante vende solo desde la web: el cliente escanea el QR de la mesa o entra desde Google, pide y paga en el navegador, y el pedido cae en tu Panel de pedidos y caja. Sin app de delivery. Para pizzerías, heladerías, restaurantes, bares y franquicias en Bolivia. Desde {{precio:plan_arranca}} Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio.","path":"/","nav":"","scripts":["order.js","features.js"]}-->
 <section class="wrap hero">
   <p class="callout hero-callout"><span class="pill">La Transformación Digital llegó a Bolivia</span> Ahora para los que dan de comer</p>
   <h1>Tu restaurante vende <span class="sticker">solo.</span><span class="l2">En la mesa, para llevar y a domicilio. El cliente pide y paga desde su celular. El pedido cae en tu caja.</span></h1>
@@ -8,7 +8,7 @@
       <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, quiero que mi local venda solo desde la web con QR en las mesas. Mi local: ___ Ciudad: ___ Mesas: ___" href="https://wa.me/59162506518">Quiero mi menú web con QR</a>
       <a class="btn btn-ghost btn-lg" href="/demo/">Pedir en la demo <span class="arr">→</span></a>
     </div>
-<p class="cta-sub"><span class="ok">✓</span>Desde 400 Bs al mes · 0 % de comisión · en la mesa, para llevar y a domicilio</p>
+<p class="cta-sub"><span class="ok">✓</span>Desde {{precio:plan_arranca}} Bs al mes · 0 % de comisión · en la mesa, para llevar y a domicilio</p>
     <span class="doodle" aria-hidden="true"><svg viewBox="0 0 80 60"><path d="M4 8c18 2 44 14 56 42M60 50l-14-6M60 50l2-15"/></svg></span>
   </div>
 </section>
@@ -106,7 +106,7 @@
   <div class="stats" style="margin-top:3rem">
     <div class="stat"><b class="num">7</b><span>días hábiles para estar en línea</span></div>
     <div class="stat"><b class="num">0 %</b><span>de comisión, en la mesa, para llevar y a domicilio</span></div>
-    <div class="stat"><b class="num">400 Bs</b><span>al mes para empezar, con IVA incluido</span></div>
+    <div class="stat"><b class="num">{{precio:plan_arranca}} Bs</b><span>al mes para empezar, con IVA incluido</span></div>
     <a class="stat stat-link" href="https://levisoft.pro" target="_blank" rel="noopener"><b class="num">+10</b><span>años de ingeniería <img class="stat-logo" src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393" loading="lazy"></span></a>
   </div>
 </div></section>
@@ -258,7 +258,7 @@
       <h3 style="font-size:var(--step-2)">Menú web propio + delivery y recojo + cobro con el QR de tu banco + Panel de pedidos y caja + reseñas y fidelización</h3>
       <div class="offer-price">
         <div><small>Instalación</small><b>{{precio:install}} Bs</b><span>Pago único, igual en los tres planes.</span></div>
-        <div><small>Mensualidad</small><b>Desde 400 Bs</b><span>Arranca 400 Bs, Crece 600 Bs, Escala 900 Bs. Precios con IVA incluido.</span></div>
+        <div><small>Mensualidad</small><b>Desde {{precio:plan_arranca}} Bs</b><span>Arranca {{precio:plan_arranca}} Bs, Crece {{precio:plan_crece}} Bs, Escala {{precio:plan_escala}} Bs. Precios con IVA incluido.</span></div>
         <div class="hot"><small>Comisión</small><b>0 %</b><span>En la mesa, para llevar y a domicilio. En los tres planes.</span></div>
       </div>
       <ul class="inc">

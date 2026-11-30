@@ -10,9 +10,9 @@ const ROOT = path.resolve(__dirname, '../..');
 const precios = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/_data/precios.json'), 'utf8'));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-test('plan prices (owner, 2026-11-25): Arranca 400, Crece 600, Escala 900, Noche 1.500', () => {
-  assert.equal(precios.plan_arranca, '400');
-  assert.equal(precios.plan_crece, '600');
+test('plan prices (owner, 2026-11-30): Arranca 450, Crece 700, Escala 900, Noche 1.500', () => {
+  assert.equal(precios.plan_arranca, '450');
+  assert.equal(precios.plan_crece, '700');
   assert.equal(precios.plan_escala, '900');
   assert.equal(precios.plan_nightlife, '1.500');
   assert.equal(precios.install, '3.500');
@@ -45,5 +45,16 @@ test('each extra branch pays a fixed installation (owner, 2026-11-29): 3.500 Bs 
   assert.equal(C.calc({ ped: 900, ticket: 55, com: 25, suc: 3 }).setup, 5500);
   for (const f of ['src/02-planes.html', 'src/_partials/planes-cards.html', 'src/11-terminos.html', 'assets/calculadora.js', 'tools/gen/gen.js']) {
     assert.doesNotMatch(read(f), /50 % de la instalaci|paga la mitad/, f);
+  }
+});
+
+test('no page under src/ (blog excluded) keeps the old Arranca/Crece prices', () => {
+  const walk = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
+    const p = d + '/' + e.name;
+    if (e.isDirectory()) return e.name === 'blog' ? [] : walk(p);
+    return /\.(html|json)$/.test(e.name) ? [p] : [];
+  });
+  for (const f of walk('src')) {
+    assert.doesNotMatch(read(f), /Arranca 400|Crece 600|desde 400 Bs/i, f);
   }
 });

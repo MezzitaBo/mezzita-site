@@ -27,7 +27,7 @@ test("menu: café on Arranca shows what the plan has and dims tables with its ch
   assert.equal(it.table.state, "locked");
   assert.equal(it.table.plan.key, "crece");
   assert.equal(it.table.plan.name, "Crece");
-  assert.equal(it.table.plan.price_cents, 60000);
+  assert.equal(it.table.plan.price_cents, 70000);
   assert.equal(it.reserve, undefined, "the café template does not use reservations: hidden, not locked");
   assert.equal(it.tickets, undefined);
   assert.equal(it.entry, undefined);
@@ -78,7 +78,7 @@ test("menu: absent module hides, on without a link hides, a role without a membe
 
 test("menu: the cheapest plan follows the backend's plan order; a module no plan has gets no chip", () => {
   const sb = {
-    plans: [{ key: "crece", name: "Crece", price_cents: 60000 }, { key: "nightlife", name: "Noche", price_cents: 150000 }],
+    plans: [{ key: "crece", name: "Crece", price_cents: 70000 }, { key: "nightlife", name: "Noche", price_cents: 150000 }],
     modules: { door: { on: false, plan: "nightlife" }, wristbands: { on: false, plan: "crece" }, events: { on: false, plan: null } },
     links: {},
     seats: [],
@@ -90,7 +90,7 @@ test("menu: the cheapest plan follows the backend's plan order; a module no plan
 });
 
 test("menu: top bar plan label and the sales message", () => {
-  assert.equal(shell.planLabel({ name: "Crece", price_cents: 60000 }), "Plan Crece · Bs 600 al mes");
+  assert.equal(shell.planLabel({ name: "Crece", price_cents: 70000 }), "Plan Crece · Bs 700 al mes");
   assert.equal(shell.planLabel({ name: "Noche", price_cents: 150000 }), "Plan Noche · Bs 1.500 al mes");
   assert.equal(shell.bs(350000), "Bs 3.500");
   const href = shell.waLink("Restaurante con salón", "Crece");

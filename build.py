@@ -303,7 +303,7 @@ def render_post(meta, body, all_posts):
     cta_msg = f"Hola, leí «{h1}» en el blog de Mezzita y quiero saber cómo aplicarlo a mi negocio. Rubro: ___ Ciudad: ___"
     cta_html = (f'<aside class="post-cta night-card"><div><p class="eyebrow">{esc(cta_label)}</p>'
                 f'<h2>Tu carta en un QR, en 7 días hábiles.</h2>'
-                f'<p>Menú web propio donde tu cliente pide desde su celular, en el local, para llevar o a domicilio. Desde 400 Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio. Si no estás en línea en 7 días hábiles, tu primer mes es gratis.</p></div>'
+                f'<p>Menú web propio donde tu cliente pide desde su celular, en el local, para llevar o a domicilio. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio. Si no estás en línea en 7 días hábiles, tu primer mes es gratis.</p></div>'
                 f'<div class="cta-row"><a class="btn btn-sun" data-wa="{esc(cta_msg)}" href="https://wa.me/59162506518">Hablar por WhatsApp</a>'
                 f'<a class="link-dark" href="{cta_href}">{"Probar la demo" if demo_key else "Revisar mi ficha gratis"}</a></div></aside>')
     toc = re.findall(r"<h2(?: id=\"([^\"]*)\")?>(.*?)</h2>", body)
