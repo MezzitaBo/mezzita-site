@@ -454,7 +454,7 @@ def build():
     urls = "".join(f"<url><loc>{SITE}{BASE}{m['path']}</loc><lastmod>{lastmod(m)}</lastmod></url>" for m, _ in pages if not m.get("noindex"))
     open(os.path.join(ROOT, "dist", "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-    open(os.path.join(ROOT, "dist", "_redirects"), "w").write("/experiencia / 301\n/experiencia/ / 301\n/casos / 301\n/casos/ / 301\n/servicios /funciones/ 301\n/servicios/ /funciones/ 301\n")  # Cloudflare Pages
+    open(os.path.join(ROOT, "dist", "_redirects"), "w").write("/experiencia / 301\n/experiencia/ / 301\n/casos / 301\n/casos/ / 301\n/servicios /funciones/ 301\n/servicios/ /funciones/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas/ /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n")  # Cloudflare Pages
     open(os.path.join(ROOT, "dist", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}{BASE}/sitemap.xml\n")
     open(os.path.join(ROOT, "dist", "llms.txt"), "w", encoding="utf8").write(llms_txt(pages))
     print("ok:", ", ".join(m["path"] for m, _ in pages))
