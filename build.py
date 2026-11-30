@@ -42,7 +42,8 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + 
        "areaServed": {"@type": "Country", "name": "Bolivia"},
        "address": {"@type": "PostalAddress", "addressLocality": "La Paz", "addressCountry": "BO"},
        "email": "hola@mezzita.com",
-       "contactPoint": {"@type": "ContactPoint", "telephone": "+59162506518", "email": "hola@mezzita.com", "contactType": "sales", "availableLanguage": "es"}}
+       "contactPoint": {"@type": "ContactPoint", "telephone": "+59162506518", "email": "hola@mezzita.com", "contactType": "sales", "availableLanguage": "es"},
+       "sameAs": ["https://www.instagram.com/mezzita.bolivia/", "https://www.tiktok.com/@mezzita.bo"]}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#web", "url": SITE + "/", "name": "Mezzita",
            "inLanguage": "es-BO", "publisher": {"@id": SITE + "/#org"}}
 SERVICE = {"@context": "https://schema.org", "@type": "Service", "name": "Pedidos con QR",
@@ -133,7 +134,7 @@ def layout(meta, body):
 <p style="margin-top:.8rem;max-width:22rem">Pedidos en mesa y delivery, cobrados por QR, para restaurantes, pizzerías, bares, cafés y heladerías de Bolivia. Del equipo detrás de Levisoft.</p></div>
 <div><h4>Sitio</h4><a href="/funciones/">Funciones</a><a href="/planes/">Precios</a><a href="/demo/">Demo de pedidos</a><a href="/diagnostico/">Radiografía de tu ficha</a><a href="/calculadora/">Calculadora de pérdida</a><a href="/empezar/">Qué necesitas entregar</a><a href="/blog/">Blog</a><a href="https://app.mezzita.com/login">Ingresar a mi panel</a></div>
 <div><h4>Legal</h4><a href="/terminos/">Términos del servicio</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a><a href="/garantias/">Garantías</a><a href="/assets/docs/contrato-modelo-mezzita.pdf" target="_blank" rel="noopener">Contrato modelo (PDF)</a></div>
-<div><h4>Hablemos</h4><a data-wa="Hola, quiero hablar con alguien del equipo de Mezzita." href="https://wa.me/59162506518">WhatsApp +591 62506518</a><a href="mailto:hola@mezzita.com">hola@mezzita.com</a></div>
+<div><h4>Hablemos</h4><a data-wa="Hola, quiero hablar con alguien del equipo de Mezzita." href="https://wa.me/59162506518">WhatsApp +591 62506518</a><a href="mailto:hola@mezzita.com">hola@mezzita.com</a><h4 class="ft-sub">Síguenos</h4><a href="https://www.instagram.com/mezzita.bolivia/" target="_blank" rel="noopener">Instagram @mezzita.bolivia</a><a href="https://www.tiktok.com/@mezzita.bo" target="_blank" rel="noopener">TikTok @mezzita.bo</a></div>
 <div><h4>Socios</h4><a class="ft-levi" href="https://levisoft.pro" target="_blank" rel="noopener"><span class="muted">Ingeniería de</span><img src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393" loading="lazy"></a></div>
 <p class="legal">© <span data-year>2026</span> Mezzita · NIT 6734852019 · La Paz, Bolivia. Los resultados dependen de cada negocio, su rubro y su ciudad. Las garantías aplican según las condiciones escritas en tu contrato.</p>
 </div></footer>
@@ -475,7 +476,7 @@ def llms_txt(pages):
            "- Permanencia: mes a mes con 30 días de aviso, o contrato de 12 meses con dominio .com e Instalación de vuelta (desde el mes 13, hasta 200 Bs por mes de descuento hasta cubrir la instalación).",
            "- Garantía: menú, QR y panel activos en 7 días hábiles o el primer mes es gratis.",
            "- No incluye: gestión de la ficha de Google Maps del negocio, repartidores ni impresora térmica.",
-           "- Contacto: WhatsApp +591 62506518 y hola@mezzita.com.", "",
+           "- Contacto: WhatsApp +591 62506518 y hola@mezzita.com. Redes: Instagram https://www.instagram.com/mezzita.bolivia/ y TikTok https://www.tiktok.com/@mezzita.bo.", "",
            "## Páginas", ""] + [line(m) for m in main] + ["", "## Guías para negocios de comida en Bolivia", ""] + [line(m) for m in posts]
     return "\n".join(out) + "\n"
 
