@@ -1184,10 +1184,6 @@ main>.night{border-radius:clamp(1.4rem,3vw,2.6rem);margin-inline:max(8px,env(saf
 .offer-price b s{font-size:.55em;color:var(--ink-3);font-weight:500;letter-spacing:0;margin-left:.3rem}
 .offer-price span{font-size:.86rem;color:var(--ink-2)}
 .offer-price .hot b{color:var(--blue)}
-.bf-promo{display:grid;gap:.9rem;align-items:center;padding:1rem 1.1rem;border:2px dashed var(--ink);border-radius:16px;background:var(--paper-2)}
-.bf-promo b{font:800 var(--step-1)/1.15 var(--f-display);letter-spacing:-.02em}
-.bf-promo p{margin-top:.35rem;font-size:.9rem;color:var(--ink-2)}
-.bf-promo .btn{justify-self:start}
 .offer ul.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.5rem .9rem;font-size:.95rem}
 .offer ul.inc li{display:grid;grid-template-columns:1.3rem 1fr;gap:.5rem;align-items:start}
 .offer ul.inc li::before{content:"✓";width:1.3rem;height:1.3rem;border-radius:50%;background:var(--paid);color:#fff;font:700 .75rem/1.3rem var(--f-body);text-align:center}
