@@ -143,7 +143,7 @@
     { key: 'escala', name: 'Escala', price_cents: 90000 },
     { key: 'nightlife', name: 'Noche', price_cents: 150000 },
   ];
-  var BASE = ['menu', 'whatsapp', 'pedidosya', 'customers', 'promotions'];
+  var BASE = ['menu', 'whatsapp', 'customers', 'promotions'];
   var MID = BASE.concat(['tables', 'reservations', 'inventory']);
   var PLAN_FEATURES = {
     arranca: BASE,
@@ -151,7 +151,7 @@
     escala: MID,
     nightlife: MID.concat(['events', 'door', 'wristbands']),
   };
-  var COMMON = ['menu', 'whatsapp', 'customers', 'promotions', 'pedidosya'];
+  var COMMON = ['menu', 'whatsapp', 'customers', 'promotions'];
   // product: what the guests of the 12 conversations order; delivery: the template has delivery zones; night:
   // orders are to have in the venue and questions are about tonight.
   var TEMPLATES = {
