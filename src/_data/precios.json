@@ -1,5 +1,5 @@
 {
-  "_nota": "Precios de Mezzita en un solo lugar. build.py cambia {{precio:clave}} en las páginas y tools/gen/gen.js los usa en el contrato. Cambia el valor aquí y vuelve a construir. «eventos_publico»: interruptor de la oferta nocturna (Plan Noche, demo de discoteca y eventos); false hasta el 2027-01-05, luego true.",
+  "_nota": "Precios de Mezzita en un solo lugar. build.py cambia {{precio:clave}} en las páginas y tools/gen/gen.js los usa en el contrato. Cambia el valor aquí y vuelve a construir. «eventos_publico»: interruptor de la oferta nocturna (Plan Noche, demo de discoteca y eventos); false hasta el 2027-01-05, luego true. «promociones»: lista de promociones públicas (nombre, detalle, opcional instalacion + instalacion_num, desde y hasta AAAA-MM-DD hora de Bolivia, hasta inclusive); solo las vigentes salen en /planes/ y agente.json; ver README.",
   "install": "3.500",
   "install_num": 3500,
   "install_extra": "1.000",
@@ -16,5 +16,6 @@
   "plan_crece": "700",
   "plan_escala": "900",
   "plan_nightlife": "1.500",
-  "eventos_publico": false
+  "eventos_publico": false,
+  "promociones": []
 }
