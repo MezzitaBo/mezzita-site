@@ -35,7 +35,7 @@ Las promociones salen solo de aquí: `src/_data/precios.json`, lista `promocione
 
 - `nombre` y `detalle` (una frase corta en español) son obligatorios. `instalacion` (como se lee) e `instalacion_num` (número) solo si la promoción cambia la instalación; van juntas y deben coincidir.
 - `desde` y `hasta` son obligatorias, `AAAA-MM-DD`, hora de Bolivia. `hasta` es inclusive (vale hasta las 23:59). La Ley 453 exige el periodo de validez de toda promoción pública. Con una fecha faltante, mal escrita o `desde` posterior a `hasta`, el build falla con un mensaje.
-- Solo cuenta lo vigente cuando corre el build (hoy en Bolivia entre `desde` y `hasta`). Las vencidas y las futuras no salen en ningún lado; no hace falta borrarlas, pero conviene limpiarlas.
+- Al construir: las vigentes (hoy en Bolivia entre `desde` y `hasta`) salen en `/planes/` y `agente.json`; las futuras salen en `/planes/` ocultas; las vencidas no salen en ningún lado (no hace falta borrarlas, pero conviene limpiarlas).
 - En `/planes/` aparece un bloque «Promoción vigente» bajo las tarjetas de precios, con ambas fechas. Sin promociones vigentes no aparece nada.
 - El asistente de WhatsApp ve las vigentes en `agente.json` → `promociones` (los mismos campos). Si la lista está vacía, no hay promoción y no ofrece ninguna.
-- El sitio es estático: una promoción que vence sigue publicada hasta el siguiente build. Para que salga el día siguiente a `hasta`, hay que reconstruir y desplegar ese día.
+- El sitio es estático, pero cada promoción de `/planes/` lleva `data-desde` y `data-hasta` y un script mínimo la oculta cuando hoy (America/La_Paz) está fuera de `desde`..`hasta` (inclusive todo el día) y la muestra cuando llega su día, sin reconstruir. Sin JavaScript queda como se construyó. Sin promociones el script no se emite. `agente.json` solo trae lo vigente al construir; el asistente debe filtrar por fecha al leerlo.

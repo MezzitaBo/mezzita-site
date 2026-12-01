@@ -34,12 +34,12 @@ def fecha_larga(iso):
 
 
 def leer_promociones():
-    """precios.json → «promociones»: valida y devuelve solo las vigentes hoy (hora de Bolivia, `hasta` inclusive).
+    """precios.json → «promociones»: valida y devuelve (vigentes hoy, futuras) (hora de Bolivia, `hasta` inclusive).
     Falla el build si una promoción no tiene `desde` y `hasta` válidos o si desde > hasta."""
     lista = PRECIOS.get("promociones", [])
     if not isinstance(lista, list):
         sys.exit("precios.json: «promociones» debe ser una lista")
-    vigentes = []
+    vigentes, proximas = [], []
     for i, p in enumerate(lista, 1):
         nombre = p.get("nombre") if isinstance(p, dict) else None
         ref = f"precios.json: promoción {i}" + (f" «{nombre}»" if nombre else "")
@@ -62,21 +62,31 @@ def leer_promociones():
             sys.exit(f"{ref}: «instalacion» ({p['instalacion']}) y «instalacion_num» ({p['instalacion_num']}) no coinciden")
         if fechas["desde"] <= HOY_BO <= fechas["hasta"]:
             vigentes.append(p)
-    return vigentes
+        elif fechas["desde"] > HOY_BO:
+            proximas.append(p)  # futura: sale en /planes/ oculta y un script la muestra el día que empieza
+    return vigentes, proximas
 
 
-def promociones_html(vigentes):
-    """Bloque de /planes/ con cada promoción vigente y sus dos fechas; vacío si no hay ninguna."""
-    if not vigentes:
+PROMO_JS = ("(function(){try{var h=new Intl.DateTimeFormat('en-CA',{timeZone:'America/La_Paz'}).format(new Date()),"
+            "b=document.querySelector('.promo-now');if(!b)return;var n=0;"
+            "b.querySelectorAll('li[data-desde]').forEach(function(l){var v=l.dataset.desde<=h&&h<=l.dataset.hasta;l.hidden=!v;if(v)n++});"
+            "b.hidden=!n}catch(e){}})();")
+
+
+def promociones_html(vigentes, proximas=()):
+    """Bloque de /planes/ con cada promoción vigente y sus dos fechas (más las futuras, ocultas); vacío si no hay ninguna.
+    Cada <li> lleva data-desde/data-hasta y un script mínimo la oculta o muestra según el día de hoy en La Paz."""
+    if not vigentes and not proximas:
         return ""
     items = []
-    for p in vigentes:
+    for oculta, p in [(False, p) for p in vigentes] + [(True, p) for p in proximas]:
         inst = f' Instalación: <b>{htmllib.escape(str(p["instalacion"]))} Bs</b> en lugar de {PRECIOS["install"]} Bs.' if "instalacion" in p else ""
-        items.append(f'<li><b>{htmllib.escape(p["nombre"])}</b>: {htmllib.escape(p["detalle"])}{inst} '
+        items.append(f'<li data-desde="{p["desde"]}" data-hasta="{p["hasta"]}"{" hidden" if oculta else ""}><b>{htmllib.escape(p["nombre"])}</b>: {htmllib.escape(p["detalle"])}{inst} '
                      f'<span class="fine">Vale del {fecha_larga(p["desde"])} al {fecha_larga(p["hasta"])}, inclusive.</span></li>')
-    return ('<div class="promo-now" style="margin-top:1rem;padding:1rem 1.25rem;border:1px solid var(--line-2);border-radius:.75rem">'
-            f'<p class="plan-sub">{"Promoción vigente" if len(items) == 1 else "Promociones vigentes"}</p>'
-            f'<ul style="margin:.4rem 0 0 1.1rem">{"".join(items)}</ul></div>')
+    return ('<div class="promo-now" style="margin-top:1rem;padding:1rem 1.25rem;border:1px solid var(--line-2);border-radius:.75rem"'
+            f'{"" if vigentes else " hidden"}>'
+            f'<p class="plan-sub">Promoción vigente</p>'
+            f'<ul style="margin:.4rem 0 0 1.1rem">{"".join(items)}</ul></div><script>{PROMO_JS}</script>')
 
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -210,7 +220,7 @@ def layout(meta, body):
 """
 
 
-PROMOS = leer_promociones()  # solo las vigentes hoy; las vencidas o futuras no salen en ningún lado
+PROMOS, PROMOS_PROXIMAS = leer_promociones()  # solo las vigentes hoy; las vencidas o futuras no salen en ningún lado
 PARTIALS = os.path.join(SRC, "_partials")
 
 
@@ -233,7 +243,7 @@ def include(html):
         return open(f, encoding="utf8").read()
     html = re.sub(r"\{\{include:([a-z0-9_-]+)\}\}", rep, html)
     html = precios(eventos(html))
-    html = html.replace("{{promociones}}", promociones_html(PROMOS))
+    html = html.replace("{{promociones}}", promociones_html(PROMOS, PROMOS_PROXIMAS))
     return re.sub(r"\{\{icon:([a-z]+)\}\}", lambda m: icon_svg(m.group(1)), html)
 
 
@@ -591,6 +601,8 @@ def texto_plano(html):
     """HTML de una página → texto: sin scripts, estilos, iconos ni etiquetas; un bloque por línea."""
     html = re.sub(r"<(script|style|svg|template|noscript)\b.*?</\1>", " ", html, flags=re.S | re.I)
     html = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
+    html = re.sub(r'<div class="promo-now"[^>]*\bhidden\b[^>]*>.*?</ul></div>', " ", html, flags=re.S)  # promociones futuras: aún no son públicas
+    html = re.sub(r"<li[^>]*\bhidden\b[^>]*>.*?</li>", " ", html, flags=re.S)
     html = re.sub(r"<br\s*/?>|</(p|li|h[1-6]|div|section|summary|details|tr|ul|ol|table|figure|article)>", "\n", html, flags=re.I)
     lines = (re.sub(r"[ \t\r\f\v]+", " ", htmllib.unescape(l)).strip() for l in re.sub(r"<[^>]+>", " ", html).split("\n"))
     return "\n".join(l for l in lines if l)
