@@ -23,6 +23,62 @@ def num(precio):
     """«1.500» → «1500» (precios.json guarda el precio como se lee)."""
     return str(precio).replace(".", "")
 
+
+HOY_BO = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=4)).date()  # fecha de hoy en Bolivia (UTC-4)
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_larga(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def leer_promociones():
+    """precios.json → «promociones»: valida y devuelve solo las vigentes hoy (hora de Bolivia, `hasta` inclusive).
+    Falla el build si una promoción no tiene `desde` y `hasta` válidos o si desde > hasta."""
+    lista = PRECIOS.get("promociones", [])
+    if not isinstance(lista, list):
+        sys.exit("precios.json: «promociones» debe ser una lista")
+    vigentes = []
+    for i, p in enumerate(lista, 1):
+        nombre = p.get("nombre") if isinstance(p, dict) else None
+        ref = f"precios.json: promoción {i}" + (f" «{nombre}»" if nombre else "")
+        if not isinstance(p, dict) or not nombre or not p.get("detalle"):
+            sys.exit(f"{ref}: necesita «nombre» y «detalle»")
+        fechas = {}
+        for k in ("desde", "hasta"):
+            v = p.get(k)
+            if not v:
+                sys.exit(f"{ref}: falta «{k}»; toda promoción lleva «desde» y «hasta» (Ley 453)")
+            try:
+                fechas[k] = datetime.date.fromisoformat(v)
+            except (TypeError, ValueError):
+                sys.exit(f"{ref}: «{k}» debe ser una fecha AAAA-MM-DD, no {v!r}")
+        if fechas["desde"] > fechas["hasta"]:
+            sys.exit(f"{ref}: «desde» ({p['desde']}) es posterior a «hasta» ({p['hasta']})")
+        if ("instalacion" in p) != ("instalacion_num" in p):
+            sys.exit(f"{ref}: «instalacion» e «instalacion_num» van juntas")
+        if "instalacion" in p and num(p["instalacion"]) != str(p["instalacion_num"]):
+            sys.exit(f"{ref}: «instalacion» ({p['instalacion']}) y «instalacion_num» ({p['instalacion_num']}) no coinciden")
+        if fechas["desde"] <= HOY_BO <= fechas["hasta"]:
+            vigentes.append(p)
+    return vigentes
+
+
+def promociones_html(vigentes):
+    """Bloque de /planes/ con cada promoción vigente y sus dos fechas; vacío si no hay ninguna."""
+    if not vigentes:
+        return ""
+    items = []
+    for p in vigentes:
+        inst = f' Instalación: <b>{htmllib.escape(str(p["instalacion"]))} Bs</b> en lugar de {PRECIOS["install"]} Bs.' if "instalacion" in p else ""
+        items.append(f'<li><b>{htmllib.escape(p["nombre"])}</b>: {htmllib.escape(p["detalle"])}{inst} '
+                     f'<span class="fine">Vale del {fecha_larga(p["desde"])} al {fecha_larga(p["hasta"])}, inclusive.</span></li>')
+    return ('<div class="promo-now" style="margin-top:1rem;padding:1rem 1.25rem;border:1px solid var(--line-2);border-radius:.75rem">'
+            f'<p class="plan-sub">{"Promoción vigente" if len(items) == 1 else "Promociones vigentes"}</p>'
+            f'<ul style="margin:.4rem 0 0 1.1rem">{"".join(items)}</ul></div>')
+
+
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800'
@@ -154,6 +210,7 @@ def layout(meta, body):
 """
 
 
+PROMOS = leer_promociones()  # solo las vigentes hoy; las vencidas o futuras no salen en ningún lado
 PARTIALS = os.path.join(SRC, "_partials")
 
 
@@ -176,6 +233,7 @@ def include(html):
         return open(f, encoding="utf8").read()
     html = re.sub(r"\{\{include:([a-z0-9_-]+)\}\}", rep, html)
     html = precios(eventos(html))
+    html = html.replace("{{promociones}}", promociones_html(PROMOS))
     return re.sub(r"\{\{icon:([a-z]+)\}\}", lambda m: icon_svg(m.group(1)), html)
 
 
@@ -470,6 +528,7 @@ def build():
     open(os.path.join(ROOT, "dist", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}{BASE}/sitemap.xml\n")
     open(os.path.join(ROOT, "dist", "llms.txt"), "w", encoding="utf8").write(llms_txt(pages))
     open(os.path.join(ROOT, "dist", "agente.json"), "w", encoding="utf8").write(agente_json(pages, [m for m, _ in raw_posts]))
+    revisar_sitio()
     print("ok:", ", ".join(m["path"] for m, _ in pages))
 
 
@@ -498,7 +557,34 @@ AGENTE_TEXTO_MAX = {"/": 1500}  # tope de caracteres por página; las demás van
 AGENTE_TEXTO_DEFAULT = 12500
 AGENTE_MAX_BYTES = 55_000  # tope del archivo; si lo pasan las guías, se quitan las más viejas (el límite de entrega es 60 KB)
 # Términos que nunca pueden salir en este archivo público (minúsculas). «plan noche» solo con eventos_publico true.
-AGENTE_PROHIBIDOS = ["pedidosya", "marca blanca", "black friday"] + ([] if EVENTOS else ["plan noche"])
+PROHIBIDOS = ["pedidosya", "marca blanca"] + ([] if EVENTOS else ["plan noche"])
+# Bancos y billeteras: nunca nombrados en el sitio ni en agente.json (el QR es el del banco del propio local). Palabras completas.
+BANCOS = ["BCP", "BNB", "Banco Unión", "Banco Mercantil", "Banco Bisa", "Banco Económico", "Banco Ganadero", "Banco FIE",
+          "Yape", "Zaz", "Altoke", "Tigo Money"]
+
+def _re(terminos):
+    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(t) for t in terminos) + r")(?!\w)", re.I)
+
+
+RE_AGENTE, RE_SITIO = _re(PROHIBIDOS + BANCOS), _re(BANCOS)
+
+
+def revisar_prohibidos(nombre, texto, rx=RE_AGENTE):
+    m = rx.search(texto)
+    if m:
+        sys.exit(f"{nombre}: contiene el término prohibido «{m.group(0)}»: …{texto[max(0, m.start() - 60):m.end() + 60]!r}…")
+
+
+def revisar_sitio():
+    """Ninguna página, llms.txt ni agente.json de dist/ nombra un banco o billetera (los demás términos solo se vigilan en agente.json)."""
+    base = os.path.join(ROOT, "dist")
+    for dp, dn, fs in os.walk(base):
+        if dp == base:
+            dn[:] = [d for d in dn if d != "assets"]  # código y estilos del sitio, no contenido
+        for f in fs:
+            if f.endswith((".html", ".txt", ".json", ".xml")):
+                path = os.path.join(dp, f)
+                revisar_prohibidos(os.path.relpath(path, base), open(path, encoding="utf8", errors="ignore").read(), RE_SITIO)
 
 
 def texto_plano(html):
@@ -533,8 +619,9 @@ def agente_json(pages, posts):
     demo = {r: url(f"/demo/?rubro={r}") for r in rubros}
     guias = [{"rubro": m["rubro"], "titulo": m["title"].split(" · ")[0].split(" | ")[0], "url": url(m["path"]), "descripcion": m["desc"]}
              for m in posts if m.get("rubro")]
-    publicos = {k: v for k, v in PRECIOS.items() if k not in ("_nota", "eventos_publico") and (EVENTOS or k != "plan_nightlife")}
-    data = {"generado": datetime.date.today().isoformat(), "precios": publicos, "paginas": paginas, "demo": demo, "guias": []}
+    PROMOS_AGENTE = [{k: v for k, v in p.items()} for p in PROMOS]  # solo las vigentes hoy
+    publicos = {k: v for k, v in PRECIOS.items() if k not in ("_nota", "eventos_publico", "promociones") and (EVENTOS or k != "plan_nightlife")}
+    data = {"generado": datetime.date.today().isoformat(), "precios": publicos, "paginas": paginas, "demo": demo, "guias": [], "promociones": PROMOS_AGENTE}
     dump = lambda: json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     base = len(dump().encode("utf8"))
     if base > AGENTE_MAX_BYTES:
@@ -548,11 +635,7 @@ def agente_json(pages, posts):
     if len(data["guias"]) < len(guias):
         print(f"AVISO agente.json: tope de {AGENTE_MAX_BYTES} bytes; se quitaron {len(guias) - len(data['guias'])} guías (las más viejas), quedan {len(data['guias'])}.")
     out = dump()
-    low = out.lower()
-    for t in AGENTE_PROHIBIDOS:
-        if t in low:
-            i = low.index(t)
-            sys.exit(f"agente.json: contiene el término prohibido «{t}»: …{out[max(0, i - 60):i + 60]!r}…")
+    revisar_prohibidos("agente.json", out)
     prefijo = SITE + BASE
     for u in set(re.findall(r"https?://(?:www\.)?mezzita\.com[^\s\"'<>)\]]*", out)) | {x["url"] for x in paginas + guias} | set(demo.values()):
         path = re.split(r"[?#]", u[len(prefijo):] if u.startswith(prefijo) else re.sub(r"^https?://(?:www\.)?mezzita\.com", "", u))[0] or "/"

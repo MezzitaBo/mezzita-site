@@ -20,6 +20,22 @@ Herramientas en `tools/` (`cd tools && npm install` una vez):
 
 `build.py` escribe `dist/agente.json` junto a `llms.txt` (`agente_json()`). Es público: el asistente de ventas lo descarga y lo usa como fuente de los datos públicos. No hay archivo de datos nuevo; todo sale de `src/_data/precios.json`, las páginas y los metadatos del blog. Si cambias un precio, una página o un post, el archivo cambia solo al reconstruir.
 
-Forma: `generado` (fecha del build), `precios` (los valores de `precios.json`, sin `_nota` ni `eventos_publico`; `plan_nightlife` solo con eventos públicos), `paginas` (inicio, planes, funciones, garantías, empezar y calculadora: `url`, `titulo`, `descripcion`, `texto` sin etiquetas, scripts ni iconos; la home se corta a 1.500 caracteres y las demás a 12.500), `demo` (rubro → URL del demo, leídos de las tarjetas de `/demo/`) y `guias` (cada post del blog: `rubro`, `titulo`, `url`, `descripcion`).
+Forma: `generado` (fecha del build), `precios` (los valores de `precios.json`, sin `_nota` ni `eventos_publico`; `plan_nightlife` solo con eventos públicos), `paginas` (inicio, planes, funciones, garantías, empezar y calculadora: `url`, `titulo`, `descripcion`, `texto` sin etiquetas, scripts ni iconos; la home se corta a 1.500 caracteres y las demás a 12.500), `demo` (rubro → URL del demo, leídos de las tarjetas de `/demo/`) `guias` (cada post del blog: `rubro`, `titulo`, `url`, `descripcion`) y `promociones` (solo las vigentes hoy; ver abajo, `[]` si no hay ninguna).
 
-El build falla (salida distinta de 0 y un mensaje) si: el texto de una página clave queda vacío; aparece «PedidosYa», «marca blanca», «Black Friday» o, con `eventos_publico` en false, «Plan Noche»; una URL del archivo no es una página construida; o las páginas, los precios y los demos juntos pesan más de 55 KB. El tope del archivo es 55 KB (`AGENTE_MAX_BYTES`): si las guías lo pasan, el build no falla; quita las guías más viejas (por fecha del post) hasta que quepa e imprime «AVISO … se quitaron N guías». Así publicar posts nuevos nunca rompe el deploy. Hoy caben 67 de 76 guías (54,7 KB).
+El build falla (salida distinta de 0 y un mensaje) si: el texto de una página clave queda vacío; aparece «PedidosYa», «marca blanca» o, con `eventos_publico` en false, «Plan Noche»; aparece el nombre de un banco o billetera (BCP, BNB, Banco Unión, Banco Mercantil, Banco Bisa, Banco Económico, Banco Ganadero, Banco FIE, Yape, Zaz, Altoke, Tigo Money; palabra completa, sin importar mayúsculas), también en cualquier página, `llms.txt` o JSON de `dist/`; una promoción no tiene `desde` y `hasta` o tiene `desde` posterior a `hasta`; una URL del archivo no es una página construida; o las páginas, los precios y los demos juntos pesan más de 55 KB. El tope del archivo es 55 KB (`AGENTE_MAX_BYTES`): si las guías lo pasan, el build no falla; quita las guías más viejas (por fecha del post) hasta que quepa e imprime «AVISO … se quitaron N guías». Así publicar posts nuevos nunca rompe el deploy. Hoy caben 67 de 76 guías (54,7 KB).
+
+### `promociones` (promociones públicas)
+
+Las promociones salen solo de aquí: `src/_data/precios.json`, lista `promociones` (hoy vacía: no hay ninguna). Para publicar una, el dueño agrega un objeto y hace deploy:
+
+```json
+{"nombre": "Instalación de diciembre", "detalle": "La instalación baja a 2.900 Bs para quien empiece este mes.",
+ "instalacion": "2.900", "instalacion_num": 2900, "desde": "2026-12-01", "hasta": "2026-12-06"}
+```
+
+- `nombre` y `detalle` (una frase corta en español) son obligatorios. `instalacion` (como se lee) e `instalacion_num` (número) solo si la promoción cambia la instalación; van juntas y deben coincidir.
+- `desde` y `hasta` son obligatorias, `AAAA-MM-DD`, hora de Bolivia. `hasta` es inclusive (vale hasta las 23:59). La Ley 453 exige el periodo de validez de toda promoción pública. Con una fecha faltante, mal escrita o `desde` posterior a `hasta`, el build falla con un mensaje.
+- Solo cuenta lo vigente cuando corre el build (hoy en Bolivia entre `desde` y `hasta`). Las vencidas y las futuras no salen en ningún lado; no hace falta borrarlas, pero conviene limpiarlas.
+- En `/planes/` aparece un bloque «Promoción vigente» bajo las tarjetas de precios, con ambas fechas. Sin promociones vigentes no aparece nada.
+- El asistente de WhatsApp ve las vigentes en `agente.json` → `promociones` (los mismos campos). Si la lista está vacía, no hay promoción y no ofrece ninguna.
+- El sitio es estático: una promoción que vence sigue publicada hasta el siguiente build. Para que salga el día siguiente a `hasta`, hay que reconstruir y desplegar ese día.
