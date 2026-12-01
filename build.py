@@ -33,6 +33,9 @@ def fecha_larga(iso):
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+PLANES = ["arranca", "crece", "escala"]  # planes públicos válidos para «planes» en una promoción
+
+
 def leer_promociones():
     """precios.json → «promociones»: valida y devuelve (vigentes hoy, futuras) (hora de Bolivia, `hasta` inclusive).
     Falla el build si una promoción no tiene `desde` y `hasta` válidos o si desde > hasta."""
@@ -56,6 +59,10 @@ def leer_promociones():
                 sys.exit(f"{ref}: «{k}» debe ser una fecha AAAA-MM-DD, no {v!r}")
         if fechas["desde"] > fechas["hasta"]:
             sys.exit(f"{ref}: «desde» ({p['desde']}) es posterior a «hasta» ({p['hasta']})")
+        if "planes" in p:
+            pl = p["planes"]
+            if not isinstance(pl, list) or not pl or any(x not in PLANES for x in pl) or len(set(pl)) != len(pl):
+                sys.exit(f"{ref}: «planes» debe ser una lista sin repetir con valores de {PLANES}, no {pl!r}")
         if ("instalacion" in p) != ("instalacion_num" in p):
             sys.exit(f"{ref}: «instalacion» e «instalacion_num» van juntas")
         if "instalacion" in p and num(p["instalacion"]) != str(p["instalacion_num"]):
@@ -81,7 +88,11 @@ def promociones_html(vigentes, proximas=()):
     items = []
     for oculta, p in [(False, p) for p in vigentes] + [(True, p) for p in proximas]:
         inst = f' Instalación: <b>{htmllib.escape(str(p["instalacion"]))} Bs</b> en lugar de {PRECIOS["install"]} Bs.' if "instalacion" in p else ""
-        items.append(f'<li data-desde="{p["desde"]}" data-hasta="{p["hasta"]}"{" hidden" if oculta else ""}><b>{htmllib.escape(p["nombre"])}</b>: {htmllib.escape(p["detalle"])}{inst} '
+        solo = ""
+        if "planes" in p:
+            n = [x.capitalize() for x in p["planes"]]
+            solo = f' <b>Solo para {n[0] if len(n) == 1 else ", ".join(n[:-1]) + " y " + n[-1]}.</b>'
+        items.append(f'<li data-desde="{p["desde"]}" data-hasta="{p["hasta"]}"{" hidden" if oculta else ""}><b>{htmllib.escape(p["nombre"])}</b>: {htmllib.escape(p["detalle"])}{inst}{solo} '
                      f'<span class="fine">Vale del {fecha_larga(p["desde"])} al {fecha_larga(p["hasta"])}, inclusive.</span></li>')
     return ('<div class="promo-now" style="margin-top:1rem;padding:1rem 1.25rem;border:1px solid var(--line-2);border-radius:.75rem"'
             f'{"" if vigentes else " hidden"}>'
@@ -601,8 +612,8 @@ def texto_plano(html):
     """HTML de una página → texto: sin scripts, estilos, iconos ni etiquetas; un bloque por línea."""
     html = re.sub(r"<(script|style|svg|template|noscript)\b.*?</\1>", " ", html, flags=re.S | re.I)
     html = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
-    html = re.sub(r'<div class="promo-now"[^>]*\bhidden\b[^>]*>.*?</ul></div>', " ", html, flags=re.S)  # promociones futuras: aún no son públicas
-    html = re.sub(r"<li[^>]*\bhidden\b[^>]*>.*?</li>", " ", html, flags=re.S)
+    # Las promociones viajan en «promociones» (con fechas); el bloque de /planes/ no entra al texto: se quedaría viejo hasta el próximo build.
+    html = re.sub(r'<div class="promo-now"[^>]*>.*?</ul></div>', " ", html, flags=re.S)
     html = re.sub(r"<br\s*/?>|</(p|li|h[1-6]|div|section|summary|details|tr|ul|ol|table|figure|article)>", "\n", html, flags=re.I)
     lines = (re.sub(r"[ \t\r\f\v]+", " ", htmllib.unescape(l)).strip() for l in re.sub(r"<[^>]+>", " ", html).split("\n"))
     return "\n".join(l for l in lines if l)
