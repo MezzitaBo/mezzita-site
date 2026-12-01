@@ -6,7 +6,7 @@ Salidas:
   dist/     URLs limpias (/planes/) para subir a cualquier hosting estático.
   preview/  enlaces relativos a .../index.html para la vista previa.
 """
-import datetime, json, os, re, shutil, sys
+import datetime, html as htmllib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, ASSETS = os.path.join(ROOT, "src"), os.path.join(ROOT, "assets")
@@ -469,6 +469,7 @@ def build():
     open(os.path.join(ROOT, "dist", "_redirects"), "w").write("/experiencia / 301\n/experiencia/ / 301\n/casos / 301\n/casos/ / 301\n/servicios /funciones/ 301\n/servicios/ /funciones/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas/ /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n")  # Cloudflare Pages
     open(os.path.join(ROOT, "dist", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}{BASE}/sitemap.xml\n")
     open(os.path.join(ROOT, "dist", "llms.txt"), "w", encoding="utf8").write(llms_txt(pages))
+    open(os.path.join(ROOT, "dist", "agente.json"), "w", encoding="utf8").write(agente_json(pages, [m for m, _ in raw_posts]))
     print("ok:", ", ".join(m["path"] for m, _ in pages))
 
 
@@ -490,6 +491,65 @@ def llms_txt(pages):
            "- Contacto: WhatsApp +591 62506518 y hola@mezzita.com. Redes: Instagram https://www.instagram.com/mezzita.bolivia/ y TikTok https://www.tiktok.com/@mezzita.bo.", "",
            "## Páginas", ""] + [line(m) for m in main] + ["", "## Guías para negocios de comida en Bolivia", ""] + [line(m) for m in posts]
     return "\n".join(out) + "\n"
+
+# --- agente.json: datos públicos para el asistente de WhatsApp (ver README, «agente.json») ---
+AGENTE_PAGINAS = ["/", "/planes/", "/funciones/", "/garantias/", "/empezar/", "/calculadora/"]
+AGENTE_TEXTO_MAX = {"/": 1500}  # tope de caracteres por página; las demás van completas (la home es sobre todo gancho)
+AGENTE_TEXTO_DEFAULT = 12500
+AGENTE_MAX_BYTES = 60_000
+# Términos que nunca pueden salir en este archivo público (minúsculas). «plan noche» solo con eventos_publico true.
+AGENTE_PROHIBIDOS = ["pedidosya", "marca blanca", "black friday"] + ([] if EVENTOS else ["plan noche"])
+
+
+def texto_plano(html):
+    """HTML de una página → texto: sin scripts, estilos, iconos ni etiquetas; un bloque por línea."""
+    html = re.sub(r"<(script|style|svg|template|noscript)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
+    html = re.sub(r"<br\s*/?>|</(p|li|h[1-6]|div|section|summary|details|tr|ul|ol|table|figure|article)>", "\n", html, flags=re.I)
+    lines = (re.sub(r"[ \t\r\f\v]+", " ", htmllib.unescape(l)).strip() for l in re.sub(r"<[^>]+>", " ", html).split("\n"))
+    return "\n".join(l for l in lines if l)
+
+
+def agente_json(pages, posts):
+    """dist/agente.json: precios, textos de las páginas clave, demos por rubro y guías del blog; todo sale de las fuentes
+    del sitio (precios.json, páginas, metadatos del blog). El build falla si algo no cuadra."""
+    url = lambda path: f"{SITE}{BASE}{path}"
+    built = {m["path"] for m, _ in pages}
+    por_path = {m["path"]: (m, b) for m, b in pages}
+    paginas = []
+    for path in AGENTE_PAGINAS:
+        if path not in por_path:
+            sys.exit(f"agente.json: la página clave {path} no está en el build")
+        meta, body = por_path[path]
+        txt = texto_plano(body)
+        if not txt:
+            sys.exit(f"agente.json: el texto de la página clave {path} quedó vacío")
+        tope = AGENTE_TEXTO_MAX.get(path, AGENTE_TEXTO_DEFAULT)
+        if len(txt) > tope:
+            txt = txt[:tope].rsplit(" ", 1)[0] + " […]"
+        paginas.append({"url": url(path), "titulo": meta["title"].split(" · ")[0].split(" | ")[0], "descripcion": meta["desc"], "texto": txt})
+    # Demos: los rubros que ofrece la página /demo/ (con eventos_publico false no sale discoteca ni eventos).
+    rubros = re.findall(r'data-key="rubro" data-val="([a-z]+)"', por_path["/demo/"][1])
+    demo = {r: url(f"/demo/?rubro={r}") for r in rubros}
+    guias = [{"rubro": m["rubro"], "titulo": m["title"].split(" · ")[0].split(" | ")[0], "url": url(m["path"]), "descripcion": m["desc"]}
+             for m in posts if m.get("rubro")]
+    publicos = {k: v for k, v in PRECIOS.items() if k not in ("_nota", "eventos_publico") and (EVENTOS or k != "plan_nightlife")}
+    data = {"generado": datetime.date.today().isoformat(), "precios": publicos, "paginas": paginas, "demo": demo, "guias": guias}
+    out = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    low = out.lower()
+    for t in AGENTE_PROHIBIDOS:
+        if t in low:
+            i = low.index(t)
+            sys.exit(f"agente.json: contiene el término prohibido «{t}»: …{out[max(0, i - 60):i + 60]!r}…")
+    prefijo = SITE + BASE
+    for u in set(re.findall(r"https?://(?:www\.)?mezzita\.com[^\s\"'<>)\]]*", out)) | {x["url"] for x in paginas + guias} | set(demo.values()):
+        path = re.split(r"[?#]", u[len(prefijo):] if u.startswith(prefijo) else re.sub(r"^https?://(?:www\.)?mezzita\.com", "", u))[0] or "/"
+        if path not in built:
+            sys.exit(f"agente.json: la URL {u} no es una página del build")
+    size = len(out.encode("utf8"))
+    if size > AGENTE_MAX_BYTES:
+        sys.exit(f"agente.json: pesa {size} bytes, el máximo es {AGENTE_MAX_BYTES}")
+    return out
 
 
 if __name__ == "__main__":

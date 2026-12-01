@@ -15,3 +15,11 @@ Herramientas en `tools/` (`cd tools && npm install` una vez):
 - `dist/`: salida para producción (generada, no se versiona).
 - `research/`: investigación por rubro y brief de redacción.
 - `AUDIT.md`: notas de cada versión.
+
+## `agente.json` (datos para el asistente de WhatsApp)
+
+`build.py` escribe `dist/agente.json` junto a `llms.txt` (`agente_json()`). Es público: el asistente de ventas lo descarga y lo usa como fuente de los datos públicos. No hay archivo de datos nuevo; todo sale de `src/_data/precios.json`, las páginas y los metadatos del blog. Si cambias un precio, una página o un post, el archivo cambia solo al reconstruir.
+
+Forma: `generado` (fecha del build), `precios` (los valores de `precios.json`, sin `_nota` ni `eventos_publico`; `plan_nightlife` solo con eventos públicos), `paginas` (inicio, planes, funciones, garantías, empezar y calculadora: `url`, `titulo`, `descripcion`, `texto` sin etiquetas, scripts ni iconos; la home se corta a 1.500 caracteres y las demás a 12.500), `demo` (rubro → URL del demo, leídos de las tarjetas de `/demo/`) y `guias` (cada post del blog: `rubro`, `titulo`, `url`, `descripcion`).
+
+El build falla (salida distinta de 0 y un mensaje) si: el texto de una página clave queda vacío; aparece «PedidosYa», «marca blanca», «Black Friday» o, con `eventos_publico` en false, «Plan Noche»; una URL del archivo no es una página construida; o pesa más de 60 KB (hoy 58 KB: al crecer el blog hay que recortar algo, por ejemplo el texto de las páginas).
