@@ -496,7 +496,7 @@ def llms_txt(pages):
 AGENTE_PAGINAS = ["/", "/planes/", "/funciones/", "/garantias/", "/empezar/", "/calculadora/"]
 AGENTE_TEXTO_MAX = {"/": 1500}  # tope de caracteres por página; las demás van completas (la home es sobre todo gancho)
 AGENTE_TEXTO_DEFAULT = 12500
-AGENTE_MAX_BYTES = 60_000
+AGENTE_MAX_BYTES = 55_000  # tope del archivo; si lo pasan las guías, se quitan las más viejas (el límite de entrega es 60 KB)
 # Términos que nunca pueden salir en este archivo público (minúsculas). «plan noche» solo con eventos_publico true.
 AGENTE_PROHIBIDOS = ["pedidosya", "marca blanca", "black friday"] + ([] if EVENTOS else ["plan noche"])
 
@@ -534,8 +534,20 @@ def agente_json(pages, posts):
     guias = [{"rubro": m["rubro"], "titulo": m["title"].split(" · ")[0].split(" | ")[0], "url": url(m["path"]), "descripcion": m["desc"]}
              for m in posts if m.get("rubro")]
     publicos = {k: v for k, v in PRECIOS.items() if k not in ("_nota", "eventos_publico") and (EVENTOS or k != "plan_nightlife")}
-    data = {"generado": datetime.date.today().isoformat(), "precios": publicos, "paginas": paginas, "demo": demo, "guias": guias}
-    out = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    data = {"generado": datetime.date.today().isoformat(), "precios": publicos, "paginas": paginas, "demo": demo, "guias": []}
+    dump = lambda: json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    base = len(dump().encode("utf8"))
+    if base > AGENTE_MAX_BYTES:
+        sys.exit(f"agente.json: sin guías ya pesa {base} bytes y el tope es {AGENTE_MAX_BYTES}; recorta el texto de las páginas")
+    # posts ya vienen del más nuevo al más viejo (read_posts); entran en ese orden hasta llenar el tope
+    for g in guias:
+        data["guias"].append(g)
+        if len(dump().encode("utf8")) > AGENTE_MAX_BYTES:
+            data["guias"].pop()
+            break
+    if len(data["guias"]) < len(guias):
+        print(f"AVISO agente.json: tope de {AGENTE_MAX_BYTES} bytes; se quitaron {len(guias) - len(data['guias'])} guías (las más viejas), quedan {len(data['guias'])}.")
+    out = dump()
     low = out.lower()
     for t in AGENTE_PROHIBIDOS:
         if t in low:
@@ -546,9 +558,6 @@ def agente_json(pages, posts):
         path = re.split(r"[?#]", u[len(prefijo):] if u.startswith(prefijo) else re.sub(r"^https?://(?:www\.)?mezzita\.com", "", u))[0] or "/"
         if path not in built:
             sys.exit(f"agente.json: la URL {u} no es una página del build")
-    size = len(out.encode("utf8"))
-    if size > AGENTE_MAX_BYTES:
-        sys.exit(f"agente.json: pesa {size} bytes, el máximo es {AGENTE_MAX_BYTES}")
     return out
 
 
