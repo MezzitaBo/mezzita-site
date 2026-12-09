@@ -588,10 +588,13 @@ def llms_txt(pages):
     return "\n".join(out) + "\n"
 
 # --- agente.json: datos públicos para el asistente de WhatsApp (ver README, «agente.json») ---
-AGENTE_PAGINAS = ["/", "/planes/", "/funciones/", "/garantias/", "/empezar/", "/calculadora/"]
-AGENTE_TEXTO_MAX = {"/": 1500}  # tope de caracteres por página; las demás van completas (la home es sobre todo gancho)
+AGENTE_PAGINAS = ["/", "/planes/", "/funciones/", "/garantias/", "/empezar/", "/calculadora/", "/diagnostico/"]
+# tope de caracteres por página; las demás van completas (la home es sobre todo gancho; de la radiografía basta la
+# presentación, las 10 preguntas son para quien la hace)
+AGENTE_TEXTO_MAX = {"/": 1500, "/diagnostico/": 320}
 AGENTE_TEXTO_DEFAULT = 12500
-AGENTE_MAX_BYTES = 55_000  # tope del archivo; si lo pasan las guías, se quitan las más viejas (el límite de entrega es 60 KB)
+# tope del archivo; si lo pasan las guías, entran por turnos entre rubros hasta llenarlo (el límite de entrega es 60 KB)
+AGENTE_MAX_BYTES = 55_000
 # Términos que nunca pueden salir en este archivo público (minúsculas). «plan noche» solo con eventos_publico true.
 PROHIBIDOS = ["pedidosya", "marca blanca"] + ([] if EVENTOS else ["plan noche"])
 # Bancos y billeteras: nunca nombrados en el sitio ni en agente.json (el QR es el del banco del propio local). Palabras completas.
@@ -650,7 +653,7 @@ def agente_json(pages, posts):
             sys.exit(f"agente.json: el texto de la página clave {path} quedó vacío")
         tope = AGENTE_TEXTO_MAX.get(path, AGENTE_TEXTO_DEFAULT)
         if len(txt) > tope:
-            txt = txt[:tope].rsplit(" ", 1)[0] + " […]"
+            txt = txt[:tope].rsplit(None, 1)[0] + " […]"  # corta en el último espacio o salto de línea
         paginas.append({"url": url(path), "titulo": meta["title"].split(" · ")[0].split(" | ")[0], "descripcion": meta["desc"], "texto": txt})
     # Demos: los rubros que ofrece la página /demo/ (con eventos_publico false no sale discoteca ni eventos).
     # &abrir=1 arma el demo del rubro al toque, sin pasos (mapping.js quickOpen); discoteca y eventos siguen por los pasos.
@@ -665,14 +668,31 @@ def agente_json(pages, posts):
     base = len(dump().encode("utf8"))
     if base > AGENTE_MAX_BYTES:
         sys.exit(f"agente.json: sin guías ya pesa {base} bytes y el tope es {AGENTE_MAX_BYTES}; recorta el texto de las páginas")
-    # posts ya vienen del más nuevo al más viejo (read_posts); entran en ese orden hasta llenar el tope
-    for g in guias:
-        data["guias"].append(g)
-        if len(dump().encode("utf8")) > AGENTE_MAX_BYTES:
-            data["guias"].pop()
+    # Guías por turnos: una de cada rubro por vuelta (dentro de cada rubro, la más nueva primero) hasta llenar el tope,
+    # restaurantes primero en cada vuelta. Así ningún rubro se queda sin guías porque sus posts son más viejos (con «las
+    # más nuevas primero» en general, restaurantes quedó en 0 de 15). En el archivo van de la más nueva a la más vieja.
+    por_rubro = {}
+    for g in guias:  # posts ya vienen del más nuevo al más viejo (read_posts)
+        por_rubro.setdefault(g["rubro"], []).append(g)
+    orden, lleno = sorted(por_rubro, key=lambda r: (r != "restaurantes", r)), False
+    for i in range(max((len(v) for v in por_rubro.values()), default=0)):
+        for r in orden:
+            if i < len(por_rubro[r]):
+                data["guias"].append(por_rubro[r][i])
+                if len(dump().encode("utf8")) > AGENTE_MAX_BYTES:
+                    data["guias"].pop()
+                    lleno = True
+                    break
+        if lleno:
             break
+    puestas = {id(g) for g in data["guias"]}
+    data["guias"] = [g for g in guias if id(g) in puestas]
+    cuenta = {r: sum(g["rubro"] == r for g in data["guias"]) for r in orden}
+    if any(n == 0 for n in cuenta.values()):
+        sys.exit(f"agente.json: con el tope de {AGENTE_MAX_BYTES} bytes algún rubro se queda sin guías ({cuenta}); recorta el texto de las páginas")
     if len(data["guias"]) < len(guias):
-        print(f"AVISO agente.json: tope de {AGENTE_MAX_BYTES} bytes; se quitaron {len(guias) - len(data['guias'])} guías (las más viejas), quedan {len(data['guias'])}.")
+        print(f"AVISO agente.json: tope de {AGENTE_MAX_BYTES} bytes; entran {len(data['guias'])} de {len(guias)} guías, por turnos: "
+              + ", ".join(f"{r} {cuenta[r]}/{len(por_rubro[r])}" for r in orden) + ".")
     out = dump()
     revisar_prohibidos("agente.json", out)
     prefijo = SITE + BASE
