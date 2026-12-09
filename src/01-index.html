@@ -1,15 +1,24 @@
 <!--{"title":"Mezzita · Pedidos con QR para restaurantes en Bolivia","desc":"Tu restaurante vende solo desde la web: el cliente escanea el QR de la mesa o entra desde Google, pide y paga en el navegador, y el pedido cae en tu Panel de pedidos y caja. Sin app de delivery. Para pizzerías, heladerías, restaurantes, bares y franquicias en Bolivia. Desde {{precio:plan_arranca}} Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio.","path":"/","nav":"","scripts":["order.js","features.js"]}-->
 <section class="wrap hero">
-  <p class="callout hero-callout"><span class="pill">La Transformación Digital llegó a Bolivia</span> Ahora para los que dan de comer</p>
-  <h1>Tu restaurante vende <span class="sticker">solo.</span><span class="l2">En la mesa, para llevar y a domicilio. El cliente pide y paga desde su celular. El pedido cae en tu caja.</span></h1>
+  <p class="callout hero-callout"><span class="pill">0 % de comisión</span> Nosotros lo configuramos por ti</p>
+  <h1>Tu restaurante vende <span class="sticker">solo.</span><span class="l2">Tus clientes piden en tu propia web y por tu WhatsApp. Tú no pagas comisión.</span></h1>
   <div class="hero-side">
-    <p class="lede">Un menú web propio y, si quieres, un QR en cada mesa. El cliente escanea o entra desde Google, arma su pedido, <b style="color:var(--ink)">paga con el QR de tu banco o en caja</b>, y el pedido aparece en tu Panel de pedidos y caja. Sin app de delivery que se quede con el 20 a 30 %: con Mezzita es 0 %. Sin mesero tomando nota. En línea en 7 días hábiles, o tu primer mes es gratis.</p>
+    <p class="lede">Las apps de delivery se quedan con el 20 a 30 % de cada pedido. Con Mezzita es 0 %. Tu web toma el pedido y tu cliente lo paga con el QR de tu banco; tu equipo confirma el pago. Y tu WhatsApp con IA contesta al momento, también de noche. <b style="color:var(--ink)">Nosotros lo configuramos todo: listo en 7 días hábiles, normalmente en 72 horas hábiles o menos.</b></p>
     <div class="cta-row">
-      <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, quiero que mi local venda solo desde la web con QR en las mesas. Mi local: ___ Ciudad: ___ Mesas: ___" href="https://wa.me/59162506518">Quiero mi menú web con QR</a>
+      <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu web hoy gratis, sin compromisos</a>
       <a class="btn btn-ghost btn-lg" href="/demo/">Pedir en la demo <span class="arr">→</span></a>
     </div>
-<p class="cta-sub"><span class="ok">✓</span>Desde {{precio:plan_arranca}} Bs al mes · 0 % de comisión · en la mesa, para llevar y a domicilio</p>
+<p class="cta-sub"><span class="ok">✓</span>Nuestro equipo de expertos te la arma con tu carta y te la muestra. Si te encanta, la activamos. Si no, no pagas nada.</p>
+{{include:hoy}}
     <span class="doodle" aria-hidden="true"><svg viewBox="0 0 80 60"><path d="M4 8c18 2 44 14 56 42M60 50l-14-6M60 50l2-15"/></svg></span>
+  </div>
+</section>
+
+<section class="wrap pains" aria-label="Lo que resuelve Mezzita">
+  <div class="benefits">
+    <div class="benefit"><span class="bi" aria-hidden="true">{{icon:qr}}</span><h3>0 % de comisión</h3><p>Un pedido de 100 Bs por app te deja 70 a 80 Bs. Por tu web te deja los 100. En los tres planes, siempre.</p></div>
+    <div class="benefit"><span class="bi" aria-hidden="true">{{icon:whatsapp}}</span><h3>Tu WhatsApp contesta solo</h3><p>¿Cuántos pedidos se van porque nadie contestó a tiempo? Si lo enciendes, un asistente con IA responde al momento con tu carta y tus precios, de día y de noche, y arma el pedido. Tú solo lo aceptas.</p></div>
+    <div class="benefit"><span class="bi" aria-hidden="true">{{icon:lapiz}}</span><h3>Nosotros lo configuramos por ti</h3><p>Nos mandas tu carta, tus redes y los datos del local. Nuestro equipo arma tu web, tu panel y tus QR; para tu WhatsApp solo necesitas tu celular a mano unos minutos. Listo en 7 días hábiles, normalmente en 72 horas hábiles o menos.</p></div>
   </div>
 </section>
 
@@ -56,7 +65,7 @@
         <div class="kpis glass-dark">
           <div><b class="num">21:15</b><span>escaneó el QR</span></div>
           <div><b class="num">4 min</b><span>hasta el pago</span></div>
-          <div><b class="num">0</b><span>mensajes de WhatsApp</span></div>
+          <div><b class="num">0</b><span>viajes del mesero</span></div>
           <div><b class="num">0 %</b><span>de comisión</span></div>
         </div>
       </div>
@@ -68,6 +77,54 @@
     <span><b>0 % de comisión</b> en los tres planes</span>
   </div>
 </section>
+
+<section class="sec night feat-wa" data-wa-mock><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">WhatsApp con IA</p><h2>Tu WhatsApp atiende <span class="sticker sun">solo.</span></h2><p class="lede">Te escriben a las 23:00, nadie contesta y ese pedido se va a otro lado. Si lo enciendes, un asistente con IA contesta al momento con tu carta y tus precios, arma el pedido y lo deja en tu panel. Nada entra a cocina hasta que tú lo aceptas. Si el cliente pide hablar con alguien, el chat pasa a tu equipo.</p></div>
+  <div class="wa-grid">
+    <div class="phone wa-phone" role="img" aria-label="Ejemplo: Lucía pregunta por WhatsApp si hacen delivery a Sopocachi. El asistente con IA le responde con la promo y el precio, le pregunta cómo lo recibe, le manda el resumen de 113 Bs con el envío y le pide que confirme. Lucía confirma y el pedido queda por confirmar en el panel del local.">
+      <div class="screen">
+        <div class="chat-hd"><span class="av">LE</span><div><b>Pizzería La Esquina</b><small>Asistente con IA · en línea</small></div></div>
+        <div class="chat" data-wa-chat>
+          <span class="day">Hoy</span>
+          <div class="bub early me">Hola, ¿hacen delivery a Sopocachi?<span class="time">20:41</span></div>
+          <div class="bub early them" data-ai>¡Hola! Sí, llegamos a Sopocachi. Hoy la Familiar de pepperoni está a 85 Bs. ¿Te armo una?<span class="time">20:41</span></div>
+          <div class="bub early me">Sí, una familiar y una Coca 2 L<span class="time">20:42</span></div>
+          <div class="bub them" data-ai>Listo. ¿Delivery o pasas a recoger? Si es delivery, pásame tu dirección.<span class="time">20:42</span></div>
+          <div class="bub me">Delivery, Rosendo Gutiérrez 410<span class="time">20:43</span></div>
+          <div class="bub them" data-ai>Tu pedido:<div class="lines"><div><span>1 × Familiar pepperoni</span><span>85</span></div><div><span>1 × Coca-Cola 2 L</span><span>18</span></div><div><span>Envío Sopocachi</span><span>10</span></div><div class="tot"><span>Total</span><span>113 Bs</span></div></div>¿Confirmas?<span class="time">20:43</span></div>
+          <div class="bub me">Sí, confirmo<span class="time">20:43</span></div>
+          <div class="bub them" data-ai>Recibido. El local lo confirma y te aviso por aquí.<span class="time">20:43</span></div>
+        </div>
+        <div class="chat-in"><span>Mensaje</span><i></i></div>
+      </div>
+    </div>
+    <div class="wa-side">
+      <p class="wa-cap">Tu tablero de WhatsApp, en el panel</p>
+      <div class="wa-board" data-wa-board role="img" aria-label="Tablero de WhatsApp: el chat de Lucía pasa por Nuevo lead, En conversación, Pedido en curso, Pedido listo, En camino y Entregado.">
+        <div class="wa-col"><b>Nuevo cliente <span class="n">1</span></b><div class="wa-slot" data-st="nuevo"><article class="wa-card ghost"><span class="av">AV</span><div><b>Andrés V.</b><small>¿Hasta qué hora atienden?</small></div></article></div></div>
+        <div class="wa-col"><b>En conversación <span class="n">0</span></b><div class="wa-slot" data-st="conversando"></div></div>
+        <div class="wa-col"><b>Pedido en curso <span class="n">0</span></b><div class="wa-slot" data-st="pedido"></div></div>
+        <div class="wa-col"><b>Pedido listo <span class="n">0</span></b><div class="wa-slot" data-st="listo"></div></div>
+        <div class="wa-col"><b>En camino <span class="n">1</span></b><div class="wa-slot" data-st="en_camino"><article class="wa-card ghost"><span class="av">CP</span><div><b>Carla P.</b><small>Pedido 479</small></div></article></div></div>
+        <div class="wa-col"><b>Entregado <span class="n">1</span></b><div class="wa-slot" data-st="entregado"><article class="wa-card" data-wa-card><span class="av">LM</span><div><b>Lucía M.</b><small data-wa-note>Pedido 482 · Entregado</small></div><span class="ia">IA</span></article></div></div>
+      </div>
+      <div class="ticket wa-ticket" role="img" aria-label="Pedido 482 de Lucía por WhatsApp: una familiar de pepperoni y una Coca-Cola de 2 litros, 113 Bs con el envío a Sopocachi. Entra por confirmar y pasa a aceptado, listo, en camino y entregado, igual que su tarjeta en el tablero.">
+        <div class="ticket-head"><span>Pedido #482 · WhatsApp</span><span>20:43</span></div>
+        <div class="ticket-row"><span>1 × Familiar pepperoni</span><span>85</span></div>
+        <div class="ticket-row"><span>1 × Coca-Cola 2 L</span><span>18</span></div>
+        <div class="ticket-row"><span>Envío Sopocachi</span><span>10</span></div>
+        <div class="ticket-total"><span>Total</span><span>113 Bs</span></div>
+        <div>Por WhatsApp · Lucía M.</div>
+        <div>Delivery · Sopocachi</div>
+        <span class="stamp" data-wa-stamp>ENTREGADO</span>
+      </div>
+    </div>
+  </div>
+  <div class="wa-camp">
+    <div><b>Campañas a tu base, solo a quien dio permiso.</b><p>Eliges a quién le llega la promo. La instalación trae un saldo de {{precio:promo_arranca}} a {{precio:promo_crece}} Bs para promociones, que vence a los {{precio:promo_days}} días.</p></div>
+    <ul class="wa-segs" aria-label="Grupos para tus campañas"><li>Los que más consumen</li><li>Cumpleaños este mes</li><li>Dejaron de venir</li><li>Por etiqueta</li></ul>
+  </div>
+</div></section>
 
 <section class="sec foodbg" style="padding-top:0"><div class="wrap">
   <div class="sec-head row"><div><p class="eyebrow">Para quién</p><h2>Cinco tipos de local. Una demo para cada uno.</h2></div><p class="muted">Solo trabajamos con negocios de comida. Por eso lo hacemos bien.</p></div>
@@ -139,53 +196,6 @@
     </div>
   </div>
 </div></section>
-<section class="sec night feat-wa" data-wa-mock><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">WhatsApp con IA</p><h2>Tu WhatsApp atiende <span class="sticker sun">solo.</span></h2><p class="lede">Si lo enciendes, un asistente con IA contesta con tu carta y tus precios, arma el pedido y lo deja en tu panel. Nada entra a cocina hasta que tú lo aceptas.</p></div>
-  <div class="wa-grid">
-    <div class="phone wa-phone" role="img" aria-label="Ejemplo: Lucía pregunta por WhatsApp si hacen delivery a Sopocachi. El asistente con IA le responde con la promo y el precio, le pregunta cómo lo recibe, le manda el resumen de 113 Bs con el envío y le pide que confirme. Lucía confirma y el pedido queda por confirmar en el panel del local.">
-      <div class="screen">
-        <div class="chat-hd"><span class="av">LE</span><div><b>Pizzería La Esquina</b><small>Asistente con IA · en línea</small></div></div>
-        <div class="chat" data-wa-chat>
-          <span class="day">Hoy</span>
-          <div class="bub early me">Hola, ¿hacen delivery a Sopocachi?<span class="time">20:41</span></div>
-          <div class="bub early them" data-ai>¡Hola! Sí, llegamos a Sopocachi. Hoy la Familiar de pepperoni está a 85 Bs. ¿Te armo una?<span class="time">20:41</span></div>
-          <div class="bub early me">Sí, una familiar y una Coca 2 L<span class="time">20:42</span></div>
-          <div class="bub them" data-ai>Listo. ¿Delivery o pasas a recoger? Si es delivery, pásame tu dirección.<span class="time">20:42</span></div>
-          <div class="bub me">Delivery, Rosendo Gutiérrez 410<span class="time">20:43</span></div>
-          <div class="bub them" data-ai>Tu pedido:<div class="lines"><div><span>1 × Familiar pepperoni</span><span>85</span></div><div><span>1 × Coca-Cola 2 L</span><span>18</span></div><div><span>Envío Sopocachi</span><span>10</span></div><div class="tot"><span>Total</span><span>113 Bs</span></div></div>¿Confirmas?<span class="time">20:43</span></div>
-          <div class="bub me">Sí, confirmo<span class="time">20:43</span></div>
-          <div class="bub them" data-ai>Recibido. El local lo confirma y te aviso por aquí.<span class="time">20:43</span></div>
-        </div>
-        <div class="chat-in"><span>Mensaje</span><i></i></div>
-      </div>
-    </div>
-    <div class="wa-side">
-      <p class="wa-cap">Tu tablero de WhatsApp, en el panel</p>
-      <div class="wa-board" data-wa-board role="img" aria-label="Tablero de WhatsApp: el chat de Lucía pasa por Nuevo lead, En conversación, Pedido en curso, Pedido listo, En camino y Entregado.">
-        <div class="wa-col"><b>Nuevo lead <span class="n">1</span></b><div class="wa-slot" data-st="nuevo"><article class="wa-card ghost"><span class="av">AV</span><div><b>Andrés V.</b><small>¿Hasta qué hora atienden?</small></div></article></div></div>
-        <div class="wa-col"><b>En conversación <span class="n">0</span></b><div class="wa-slot" data-st="conversando"></div></div>
-        <div class="wa-col"><b>Pedido en curso <span class="n">0</span></b><div class="wa-slot" data-st="pedido"></div></div>
-        <div class="wa-col"><b>Pedido listo <span class="n">0</span></b><div class="wa-slot" data-st="listo"></div></div>
-        <div class="wa-col"><b>En camino <span class="n">1</span></b><div class="wa-slot" data-st="en_camino"><article class="wa-card ghost"><span class="av">CP</span><div><b>Carla P.</b><small>Pedido 479</small></div></article></div></div>
-        <div class="wa-col"><b>Entregado <span class="n">1</span></b><div class="wa-slot" data-st="entregado"><article class="wa-card" data-wa-card><span class="av">LM</span><div><b>Lucía M.</b><small data-wa-note>Pedido 482 · Entregado</small></div><span class="ia">IA</span></article></div></div>
-      </div>
-      <div class="ticket wa-ticket" role="img" aria-label="Pedido 482 de Lucía por WhatsApp: una familiar de pepperoni y una Coca-Cola de 2 litros, 113 Bs con el envío a Sopocachi. Entra por confirmar y pasa a aceptado, listo, en camino y entregado, igual que su tarjeta en el tablero.">
-        <div class="ticket-head"><span>Pedido #482 · WhatsApp</span><span>20:43</span></div>
-        <div class="ticket-row"><span>1 × Familiar pepperoni</span><span>85</span></div>
-        <div class="ticket-row"><span>1 × Coca-Cola 2 L</span><span>18</span></div>
-        <div class="ticket-row"><span>Envío Sopocachi</span><span>10</span></div>
-        <div class="ticket-total"><span>Total</span><span>113 Bs</span></div>
-        <div>Por WhatsApp · Lucía M.</div>
-        <div>Delivery · Sopocachi</div>
-        <span class="stamp" data-wa-stamp>ENTREGADO</span>
-      </div>
-    </div>
-  </div>
-  <div class="wa-camp">
-    <div><b>Campañas a tu base, solo a quien dio permiso.</b><p>Eliges a quién le llega la promo. La instalación trae un saldo de {{precio:promo_arranca}} a {{precio:promo_crece}} Bs para promociones, que vence a los {{precio:promo_days}} días.</p></div>
-    <ul class="wa-segs" aria-label="Grupos para tus campañas"><li>Los que más consumen</li><li>Cumpleaños este mes</li><li>Dejaron de venir</li><li>Por etiqueta</li></ul>
-  </div>
-</div></section>
 
 <section class="sec band feat-num"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">Panel en vivo</p><h2>La noche, <span class="sticker sun">en números.</span></h2><p class="lede">Ventas por hora, por caja, por mesa y por mesero, mientras pasan. Y al cerrar, cada caja con lo que debería tener y lo que tiene.</p></div>
@@ -222,22 +232,22 @@
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head row"><div><p class="eyebrow">Cómo funciona</p><h2>Tu parte son 15 minutos y una impresora. El resto es <span class="sticker ink">nuestro.</span></h2></div><p class="muted">Sin visitas ni instalación física. Todo a distancia, desde tu celular.</p></div>
+  <div class="sec-head row"><div><p class="eyebrow">Cómo funciona</p><h2>Tu parte son 15 minutos. El resto lo configuramos <span class="sticker ink">nosotros.</span></h2></div><p class="muted">Sin visitas ni instalación física. Todo a distancia, desde tu celular.</p></div>
   <div class="lanes">
     <div class="lane" aria-hidden="true"></div>
-    <div class="axis"><span>Hoy</span><span>Días 1 a 5</span><span class="hit">Día 7 hábil</span><span>Desde el día 8</span></div>
+    <div class="axis"><span>Hoy</span><span>Si te encanta</span><span class="hit">7 días hábiles como máximo</span><span>Desde ahí</span></div>
     <div class="lane">Tu parte<small>lo que haces tú</small></div>
     <div class="row">
-      <div class="cell you">Nos mandas por WhatsApp: tu carta con precios, fotos, horarios y zonas de delivery. <b>15 minutos.</b></div>
-      <div class="cell you">Apruebas con un «sí» el menú web que te mostramos.</div>
+      <div class="cell you">Nos mandas por WhatsApp tu carta como la tengas, tus redes y los datos del local. <b>15 minutos.</b></div>
+      <div class="cell you">Ves tu web. Si te encanta, pagas por QR y nos mandas el QR de cobro de tu banco. Si no, no pagas nada.</div>
       <div class="cell you">Imprimes el PDF con tus QR y los pegas. Pones el enlace de tu menú en tu ficha de Google.</div>
       <div class="cell you">Abres el Panel de pedidos en el celular o la tablet de la caja. Las mesas piden solas.</div>
     </div>
     <div class="lane">Nuestra parte<small>lo que hacemos nosotros</small></div>
     <div class="row">
-      <div class="cell us">Armamos tu menú web con fotos, promos y variantes, conectamos el cobro con el QR de tu banco y activamos tu Panel de pedidos y caja.</div>
-      <div class="cell us">Generamos tus QR, los de mesa y el de reseñas, y los flujos de delivery y recojo. Te mandamos un video corto para poner tu menú en Google.</div>
-      <div class="cell hit">Todo en línea. Apuntamos a 72 horas hábiles. Si pasan 7 días, tu primer mes es gratis.</div>
+      <div class="cell us">Armamos tu web con tu carta, tus fotos y tus variantes, y te la mostramos. Gratis, sin compromiso.</div>
+      <div class="cell us">Conectamos el cobro con el QR de tu banco, activamos tu Panel de pedidos y caja, generamos tus QR y te ayudamos a conectar tu WhatsApp.</div>
+      <div class="cell hit">Todo en línea, normalmente en 72 horas hábiles o menos. Si pasan 7 días hábiles, tu primer mes es gratis.</div>
       <div class="cell us">Avisos por WhatsApp, pedidos de reseña y sellos de fidelización trabajan solos. Reporte mensual de una página.</div>
     </div>
   </div>
@@ -273,11 +283,12 @@
         <li>Sellos digitales: «la décima pizza va por la casa»</li>
         <li>Base de clientes exportable, con permiso pedido al ordenar</li>
         <li>Cambios de carta ilimitados desde el panel, y además hechos por nosotros</li>
-        <li>Reporte mensual de una página y soporte por WhatsApp con una persona</li>
+        <li>Reporte mensual de una página y soporte por WhatsApp con nuestro equipo</li>
       </ul>
-      <p class="guar" style="color:var(--paid);font-weight:600">En línea en 7 días hábiles o tu primer mes es gratis. Apuntamos a 72 horas hábiles.</p>
-      <div class="cta-row"><a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, quiero instalar Pedidos con QR. Mi local: ___ Ciudad: ___ Mesas: ___" href="https://wa.me/59162506518">Quiero mi menú web</a><a class="link" href="/planes/">Ver los tres planes en detalle</a></div>
-      <p class="cta-sub"><span class="ok">✓</span>Te responde una persona · Sin compromiso · Pagas con QR</p>
+      <p class="guar" style="color:var(--paid);font-weight:600">Nosotros lo configuramos: listo en 7 días hábiles, normalmente en 72 horas hábiles o menos. Si pasan 7 días hábiles, tu primer mes es gratis.</p>
+      <div class="cta-row"><a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu web hoy gratis, sin compromisos</a><a class="link" href="/planes/">Ver los tres planes en detalle</a></div>
+      <p class="cta-sub"><span class="ok">✓</span>Primero ves tu web · Pagas solo si te encanta · Pagas con QR</p>
+      {{include:hoy}}
     </article>
     <aside class="rebate">
       <p class="eyebrow">Instalación de vuelta</p>
@@ -347,14 +358,15 @@
   <div class="cta-card">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
     <div style="display:grid;gap:1rem">
-      <p class="eyebrow">La Transformación Digital llegó a Bolivia</p>
-      <h2>Tus clientes ya tienen el celular en la mano. <span class="sticker">Dales</span> tu menú.</h2>
-      <p class="lede">Escríbenos qué local tienes, en qué ciudad y cuántas mesas. Te decimos qué plan te sirve y te mandamos la demo con tu carta. Instalación de {{precio:install}} Bs y 0 % de comisión.</p>
+      <p class="eyebrow">0 % de comisión · Nosotros lo configuramos</p>
+      <h2>Tus clientes ya tienen el celular en la mano. <span class="sticker">Dales</span> tu web.</h2>
+      <p class="lede">Mándanos tu carta, tus redes y los datos de tu local. Nuestro equipo de expertos te arma tu web y te la muestra, gratis. Si te encanta, la activamos: lista en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {{precio:plan_arranca}} Bs al mes y 0 % de comisión.</p>
     </div>
     <div class="cta-row" style="justify-content:flex-end">
-      <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, quiero que mi local venda solo desde la web con QR en las mesas. Mi local: ___ Ciudad: ___ Mesas: ___" href="https://wa.me/59162506518">Quiero mi menú web con QR</a>
-      <a class="link" href="/diagnostico/">o revisa tu ficha de Google gratis</a>
+      <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu web hoy gratis, sin compromisos</a>
+      <a class="link" href="/demo/">o prueba la demo primero</a>
     </div>
-<p class="cta-sub"><span class="ok">✓</span>Te responde una persona · Sin compromiso · Pagas con QR</p>
+<p class="cta-sub"><span class="ok">✓</span>Te responde Sofía, la asistente con IA de nuestro equipo, al momento, de día o de noche · Sin compromiso</p>
+{{include:hoy}}
   </div>
 </div></section>

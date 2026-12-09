@@ -28,9 +28,9 @@
     $('d-verdict').textContent = verdict;
 
     var rubro = ($('d-rubro').value || '___').trim();
-    var msg = 'Hola, hice la radiografía de mi ficha de Google: ' + score + '/100 (' + answered + ' de 10 respondidas).' +
+    var msg = 'Hola, vengo de mezzita.com (diagnóstico). Quiero mi web gratis, sin compromiso. Hice la radiografía de mi ficha de Google: ' + score + '/100 (' + answered + ' de 10 respondidas).' +
       (missing.length ? ' Me falta: puntos ' + missing.join(', ') + '.' : '') +
-      ' Rubro: ' + rubro + '. Ciudad: ' + $('d-city').value + '. Quiero que lo arreglen en 7 días hábiles.';
+      ' Rubro: ' + rubro + '. Ciudad: ' + $('d-city').value + '.';
     $('d-cta').setAttribute('data-wa', msg);
     if(window.OP) window.OP.paint($('d-cta').parentNode);
   }

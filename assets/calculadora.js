@@ -105,7 +105,7 @@
     $('c-net-d').textContent = v.com > 0 ? (net < 0 ? 'con estos números, la app te cuesta menos que nosotros' : 'lo que se queda la app menos tu mensualidad') : 'pon la comisión de tu app para comparar';
     $('c-months').textContent = r.months ? r.months + (r.months === 1 ? ' mes' : ' meses') : '-';
     $('c-months-d').textContent = 'con ' + fmt(r.setup) + ' de instalación' + (suc > 1 ? ' para ' + suc + ' sucursales' : '');
-    var msg = 'Hola, usé la calculadora de Mezzita para mi ' + key + '. Con ' + v.ped + ' pedidos de delivery y recojo al mes y ticket de ' + fmt(v.ticket) + ', la app se quedaría con unos ' + fmt(r.app) + ' al mes y con el plan ' + p.n + ' les pagaría ' + fmt(p.total) + ' al mes, con 0 % de comisión. Quiero verlo con mis números. Ciudad: ___ Mesas: ___';
+    var msg = 'Hola, vengo de mezzita.com (calculadora). Quiero mi web gratis, sin compromiso. Usé la calculadora para mi ' + key + '. Con ' + v.ped + ' pedidos de delivery y recojo al mes y ticket de ' + fmt(v.ticket) + ', la app se quedaría con unos ' + fmt(r.app) + ' al mes y con el plan ' + p.n + ' les pagaría ' + fmt(p.total) + ' al mes, con 0 % de comisión. Ciudad: ___ Mesas: ___';
     $('c-wa').setAttribute('data-wa', msg);
     $('c-wa').href = window.OP ? window.OP.waHref(msg) : 'https://wa.me/59162506518?text=' + encodeURIComponent(msg);
   }
