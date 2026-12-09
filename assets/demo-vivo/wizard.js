@@ -139,9 +139,14 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   function waHref() {
+    // discoteca o eventos: el mensaje de la noche (shell.js nightWaLink, con Código socio), sin «Quiero mi web gratis»
+    var sh = window.MezzitaDemo && window.MezzitaDemo.shell;
+    var night = sh && sh.nightWaLink && sh.nightWaLink(A.rubro);
+    if (night) return night;
     var a = document.querySelector('.mbar a[href]'); // site.js (defer) le pone el mensaje y el Código socio
     return (a && a.href) || 'https://wa.me/59162506518';
   }
+  function paintWa() { $$('.mzw-wa').forEach(function (a) { a.href = waHref(); }); }
   var waIcon = document.querySelector('.wa-float svg');
   $$('.mzw-actions').forEach(function (row) {
     if (!row.querySelector('[data-next],[data-open]')) return;
@@ -176,6 +181,7 @@
     if (id !== 'armando') id = reachable(id);
     cur = id;
     delete pre[id];
+    paintWa();
     $$('.mzw-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== String(id); });
     var list = steps(), at = list.indexOf(id), total = list.length - 1;
     var isStep = at !== -1 && id !== 'resultado';
