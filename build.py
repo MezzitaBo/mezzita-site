@@ -113,7 +113,19 @@ NAV = [("funciones", "/funciones/", "Funciones"), ("planes", "/planes/", "Precio
 
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>')
 
-WA_DEFAULT = "Hola, vengo de la web de Mezzita y quiero hablar con alguien del equipo."
+# Oferta del 2026-12-09: el botón principal y el primer mensaje de WhatsApp. El mensaje dice de qué página viene el
+# lead, para que el asistente de ventas lo sepa sin preguntar. Las páginas escriben el suyo a mano con el mismo molde.
+CTA_OFERTA = "Tu web hoy gratis, sin compromisos"
+CTA_CONFIANZA = "Te contesta al momento, de día o de noche · Sin compromiso"
+FUENTES = {"/": "inicio", "/planes/": "precios", "/empezar/": "empezar", "/demo/": "demo", "/garantias/": "garantías",
+           "/calculadora/": "calculadora", "/diagnostico/": "diagnóstico", "/funciones/": "funciones"}
+
+
+def wa_oferta(path, resto="Mi local: ___"):
+    """Primer mensaje del botón principal: «Hola, vengo de mezzita.com (precios). Quiero mi web gratis…»."""
+    fuente = "blog" if path.startswith("/blog/") else FUENTES.get(path, "web")
+    return f"Hola, vengo de mezzita.com ({fuente}). Quiero mi web gratis, sin compromiso. {resto}".strip()
+
 
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Mezzita", "url": SITE + "/",
@@ -161,6 +173,8 @@ def layout(meta, body):
     canonical = SITE + BASE + meta["path"]
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     theme = "#F4F3EE"
+    wa = esc(wa_oferta(meta["path"]))
+    wa_hola = esc(wa_oferta(meta["path"]).split(". Quiero")[0] + ". Quiero hablar con alguien del equipo.")
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -204,10 +218,10 @@ def layout(meta, body):
 <div class="capsule" data-nav-capsule><div class="glass-layer" aria-hidden="true"></div>
 <nav class="nav" aria-label="Principal"><span class="nav-lens" data-nav-lens aria-hidden="true"></span>{nav}</nav></div>
 <a class="btn btn-ghost hd-login" href="https://app.mezzita.com/login" aria-label="Ingresar a tu panel de Mezzita">Ingresar</a>
-<a class="btn btn-primary hd-cta" data-wa="{WA_DEFAULT}" href="https://wa.me/59162506518">Hablar por WhatsApp</a>
+<a class="btn btn-primary hd-cta" data-wa="{wa}" href="https://wa.me/59162506518">Tu web gratis</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </div>
-<nav class="mnav" id="mnav" aria-label="Menú móvil" hidden>{mnav}<a class="btn btn-ghost" href="https://app.mezzita.com/login">Ingresar a mi panel</a><a class="btn btn-primary" data-wa="{WA_DEFAULT}" href="https://wa.me/59162506518">Hablar por WhatsApp</a></nav>
+<nav class="mnav" id="mnav" aria-label="Menú móvil" hidden>{mnav}<a class="btn btn-ghost" href="https://app.mezzita.com/login">Ingresar a mi panel</a><a class="btn btn-primary" data-wa="{wa}" href="https://wa.me/59162506518">{CTA_OFERTA}</a></nav>
 </header>
 <main id="main">
 {body}
@@ -217,12 +231,12 @@ def layout(meta, body):
 <p style="margin-top:.8rem;max-width:22rem">Pedidos en mesa y delivery, cobrados por QR, para restaurantes, pizzerías, bares, cafés y heladerías de Bolivia. Del equipo detrás de Levisoft.</p></div>
 <div><h4>Sitio</h4><a href="/funciones/">Funciones</a><a href="/planes/">Precios</a><a href="/demo/">Demo de pedidos</a><a href="/diagnostico/">Radiografía de tu ficha</a><a href="/calculadora/">Calculadora de pérdida</a><a href="/empezar/">Qué necesitas entregar</a><a href="/blog/">Blog</a><a href="https://app.mezzita.com/login">Ingresar a mi panel</a></div>
 <div><h4>Legal</h4><a href="/terminos/">Términos del servicio</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a><a href="/garantias/">Garantías</a><a href="/assets/docs/contrato-modelo-mezzita.pdf" target="_blank" rel="noopener">Contrato modelo (PDF)</a></div>
-<div><h4>Hablemos</h4><a data-wa="Hola, quiero hablar con alguien del equipo de Mezzita." href="https://wa.me/59162506518">WhatsApp +591 62506518</a><a href="mailto:hola@mezzita.com">hola@mezzita.com</a><h4 class="ft-sub">Síguenos</h4><a href="https://www.instagram.com/mezzita.bolivia/" target="_blank" rel="noopener">Instagram @mezzita.bolivia</a><a href="https://www.tiktok.com/@mezzita.bo" target="_blank" rel="noopener">TikTok @mezzita.bo</a></div>
+<div><h4>Hablemos</h4><a data-wa="{wa_hola}" href="https://wa.me/59162506518">WhatsApp +591 62506518</a><a href="mailto:hola@mezzita.com">hola@mezzita.com</a><h4 class="ft-sub">Síguenos</h4><a href="https://www.instagram.com/mezzita.bolivia/" target="_blank" rel="noopener">Instagram @mezzita.bolivia</a><a href="https://www.tiktok.com/@mezzita.bo" target="_blank" rel="noopener">TikTok @mezzita.bo</a></div>
 <div><h4>Socios</h4><a class="ft-levi" href="https://levisoft.pro" target="_blank" rel="noopener"><span class="muted">Ingeniería de</span><img src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393" loading="lazy"></a></div>
 <p class="legal">© <span data-year>2026</span> Mezzita · NIT 6734852019 · La Paz, Bolivia. Los resultados dependen de cada negocio, su rubro y su ciudad. Las garantías aplican según las condiciones escritas en tu contrato.</p>
 </div></footer>
-<a class="wa-float" data-wa="Hola, vengo de la web de Mezzita." href="https://wa.me/59162506518" aria-label="Escribir por WhatsApp">{WA_ICON}<span>Escríbenos por WhatsApp</span></a>
-<div class="mbar"><a class="btn" data-wa="{WA_DEFAULT}" href="https://wa.me/59162506518">Hablar por WhatsApp</a><span class="mbar-sub">Te responde una persona · sin compromiso</span></div>
+<a class="wa-float" data-wa="{wa}" href="https://wa.me/59162506518" aria-label="Escribir por WhatsApp">{WA_ICON}<span>Escríbenos por WhatsApp</span></a>
+<div class="mbar"><a class="btn" data-wa="{wa}" href="https://wa.me/59162506518">{CTA_OFERTA}</a><span class="mbar-sub">{CTA_CONFIANZA}</span></div>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/backdrop.js" defer></script>
 {scripts}
@@ -390,11 +404,11 @@ def render_post(meta, body, all_posts):
         src_html = '<section class="sources"><h2>Fuentes</h2><ol>' + "".join(
             f'<li><a href="{esc(s["u"])}" target="_blank" rel="noopener nofollow">{esc(s["t"])}</a></li>' for s in sources) + "</ol></section>"
     rel_html = '<section class="related"><p class="eyebrow">Sigue leyendo</p><div class="pgrid">' + "".join(post_card(p) for p in related) + "</div></section>"
-    cta_msg = f"Hola, leí «{h1}» en el blog de Mezzita y quiero saber cómo aplicarlo a mi negocio. Rubro: ___ Ciudad: ___"
+    cta_msg = wa_oferta("/blog/", f"Leí «{h1}». Rubro: ___ Ciudad: ___")
     cta_html = (f'<aside class="post-cta night-card"><div><p class="eyebrow">{esc(cta_label)}</p>'
-                f'<h2>Tu carta en un QR, en 7 días hábiles.</h2>'
-                f'<p>Menú web propio donde tu cliente pide desde su celular, en el local, para llevar o a domicilio. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio. Si no estás en línea en 7 días hábiles, tu primer mes es gratis.</p></div>'
-                f'<div class="cta-row"><a class="btn btn-sun" data-wa="{esc(cta_msg)}" href="https://wa.me/59162506518">Hablar por WhatsApp</a>'
+                f'<h2>Tu web, gratis y sin compromisos.</h2>'
+                f'<p>Te la armamos con tu carta y te la mostramos. Si te encanta, la activamos: nosotros la configuramos, lista en 7 días hábiles, normalmente en 72 horas o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión. Si no te encanta, no pagas nada.</p></div>'
+                f'<div class="cta-row"><a class="btn btn-sun" data-wa="{esc(cta_msg)}" href="https://wa.me/59162506518">{CTA_OFERTA}</a>'
                 f'<a class="link-dark" href="{cta_href}">{"Probar la demo" if demo_key else "Revisar mi ficha gratis"}</a></div></aside>')
     toc = re.findall(r"<h2(?: id=\"([^\"]*)\")?>(.*?)</h2>", body)
     # ids a los h2 para el índice

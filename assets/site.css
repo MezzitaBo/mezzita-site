@@ -1753,3 +1753,7 @@ main>section[id]{scroll-margin-top:var(--hd-h)}
 [data-wa-mock]:not([data-anim]) .bub.early{display:none}
 @media (max-width:600px){.pf-chips.fn-chips{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0;-webkit-mask-image:none;mask-image:none}}
 @media (max-width:480px){.fp-t{scale:1.18}.fp-t text{font-size:14px}}
+
+/* Inicio: tres dolores bajo el hero (oferta 2026-12-09) */
+.pains{padding-bottom:clamp(2.5rem,6vw,4rem)}
+.pains .benefit h3{font-size:var(--step-1)}
