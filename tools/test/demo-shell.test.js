@@ -714,9 +714,21 @@ test("switch off: ?plan=nightlife opens Crece and the recorridos have no night",
 // A seat that cannot sign back in posts {type: 'mz-demo:reopen', seat} to the shell. No DOM here: frames are plain
 // objects in the shell's own FramePool, the client a fake with the real one's shape.
 
+// A frame with the load events reloadSeat listens for; fire("load") is the browser finishing a navigation.
+function fakeFrame(name, src = "") {
+  const on = {};
+  return {
+    contentWindow: { name }, src,
+    addEventListener: (t, fn) => { (on[t] = on[t] || []).push(fn); },
+    removeEventListener: (t, fn) => { on[t] = (on[t] || []).filter((g) => g !== fn); },
+    fire: (t) => (on[t] || []).slice().forEach((fn) => fn()),
+    listeners: (t) => (on[t] || []).length,
+  };
+}
+
 function reopenFixture(pulse) {
-  const owner = { contentWindow: { name: "mz-demo:owner" }, src: "" };
-  const cashier = { contentWindow: { name: "mz-demo:cashier" }, src: "" };
+  const owner = fakeFrame("mz-demo:owner");
+  const cashier = fakeFrame("mz-demo:cashier");
   const frames = { owner, cashier };
   const tpool = new shell.FramePool({ max: 3, make: (k) => ({ querySelector: (sel) => (sel === "iframe" ? frames[k] : null) }) });
   tpool.show("owner");
@@ -763,9 +775,34 @@ test("mz-demo:reopen on a live sandbox: one status call, then only that seat get
   assert.equal(shell.reopen(msg(), s), null, "a second message while the first is checked is ignored");
   await run;
   assert.deepEqual(pulses, [{ conv: 1, cursor: 7 }]);
+  assert.equal(owner.src, "about:blank", "a full load: through about:blank first");
+  owner.fire("load");
   assert.equal(owner.src, "https://demo.mezzita.com/demo/entrar#s=sb-1&k=k-1&rol=owner");
+  assert.equal(owner.listeners("load"), 0, "the listener is removed after use");
   assert.equal(cashier.src, "", "the other seat is left alone");
   assert.equal(s.reopening, false);
+});
+
+test("mz-demo:reopen from a seat already on /demo/entrar reloads the page, not just its hash", async () => {
+  // demo lane, live on f0f6371: the seat sat on /demo/entrar after a failed replay; setting the same path with a new
+  // hash was a same-document navigation and the sign-in never ran again
+  const { s, owner, msg } = reopenFixture(() => Promise.resolve({ state: {} }));
+  owner.src = "https://demo.mezzita.com/demo/entrar#s=sb-1&k=k-1&rol=owner";
+  await shell.reopen(msg(), s);
+  assert.equal(owner.src, "about:blank", "leaves /demo/entrar for a blank page first");
+  owner.fire("load");
+  assert.equal(owner.src, "https://demo.mezzita.com/demo/entrar#s=sb-1&k=k-1&rol=owner", "then a fresh full load");
+  assert.doesNotMatch(owner.src, /\?/, "no query string on /demo/entrar");
+  owner.fire("load");
+  assert.equal(owner.src, "https://demo.mezzita.com/demo/entrar#s=sb-1&k=k-1&rol=owner", "the seat's own load does not loop");
+});
+
+test("mz-demo:reopen: if about:blank never reports its load, the seat still gets its address", async () => {
+  const { s, owner, msg } = reopenFixture(() => Promise.resolve({ state: {} }));
+  await shell.reopen(msg(), s);
+  assert.equal(owner.src, "about:blank");
+  await new Promise((r) => setTimeout(r, 1600));
+  assert.match(owner.src, /\/demo\/entrar#.*rol=owner$/);
 });
 
 test("mz-demo:reopen on a gone sandbox (410, or 403 after the sweep) leaves the frame for the rebuild", async () => {
@@ -783,5 +820,7 @@ test("mz-demo:reopen on a gone sandbox (410, or 403 after the sweep) leaves the 
   // a network blip is not a closed demo: the seat tries again
   const n = reopenFixture(() => Promise.reject(api.DemoError("network", 0)));
   await shell.reopen(n.msg(), n.s);
+  assert.equal(n.owner.src, "about:blank");
+  n.owner.fire("load");
   assert.match(n.owner.src, /rol=owner$/);
 });
