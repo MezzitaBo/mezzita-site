@@ -246,10 +246,15 @@
   }
 
   /** «Quiero esto en mi negocio»: the site's first message (wa_oferta in build.py, source «demo») plus the demo the
-      visitor built. site.js's OP.waHref adds the «Código socio» when the visitor came from a partner's link. */
-  function waLink(label, planName) {
-    var t = 'Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de ' +
-      String(label || 'un negocio').toLowerCase() + ', plan ' + planName + '. Mi local: ___';
+      visitor built. site.js's OP.waHref adds the «Código socio» when the visitor came from a partner's link.
+      Nightlife types have no plan on sale yet, so their message has no free-web line and no plan (CMO, 2026-12-09). */
+  var NIGHT_TYPES = { discoteca: true, eventos: true };
+  function waLink(label, planName, template) {
+    var what = String(label || 'un negocio').toLowerCase();
+    var t = NIGHT_TYPES[template] === true
+      ? 'Hola, vengo de mezzita.com (demo). Probé la demo de ' + what + '. Mi local: ___'
+      : 'Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de ' + what +
+        ', plan ' + planName + '. Mi local: ___';
     if (root.OP && typeof root.OP.waHref === 'function') return root.OP.waHref(t);
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
   }
@@ -449,7 +454,7 @@
   function shellHtml(sb) {
     var p = planOf(sb, sb.plan);
     var label = sb.label || LABELS[sb.template] || '';
-    var want = waLink(label, p.name);
+    var want = waLink(label, p.name, sb.template);
     var venue = (sb.org && sb.org.name) || '';
     return '' +
       '<header class="mzd-top">' +

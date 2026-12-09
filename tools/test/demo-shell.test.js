@@ -99,7 +99,7 @@ test("menu: top bar plan label and the sales message", () => {
   assert.equal(shell.planLabel({ name: "Crece", price_cents: 70000 }), "Plan Crece · Bs 700 al mes");
   assert.equal(shell.planLabel({ name: "Noche", price_cents: 150000 }), "Plan Noche · Bs 1.500 al mes");
   assert.equal(shell.bs(350000), "Bs 3.500");
-  const href = shell.waLink("Restaurante con salón", "Crece");
+  const href = shell.waLink("Restaurante con salón", "Crece", "restaurante");
   assert.ok(href.startsWith("https://wa.me/59162506518?text="));
   const msg = decodeURIComponent(href.split("text=")[1]);
   assert.equal(msg, "Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de restaurante con salón, plan Crece. Mi local: ___");
@@ -114,9 +114,23 @@ test("menu: top bar plan label and the sales message", () => {
 test("menu: «Quiero esto en mi negocio» goes through site.js so it keeps the «Código socio»", () => {
   globalThis.OP = { waHref: (t) => "https://wa.me/59162506518?text=" + encodeURIComponent(t + "\n\nCódigo socio: ABC1") };
   try {
-    const msg = decodeURIComponent(shell.waLink("Pizzería", "Arranca").split("text=")[1]);
+    const msg = decodeURIComponent(shell.waLink("Pizzería", "Arranca", "pizzeria").split("text=")[1]);
     assert.equal(msg, "Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de pizzería, plan Arranca. Mi local: ___\n\nCódigo socio: ABC1");
+    const night = decodeURIComponent(shell.waLink("Discoteca o boliche", "Crece", "discoteca").split("text=")[1]);
+    assert.equal(night, "Hola, vengo de mezzita.com (demo). Probé la demo de discoteca o boliche. Mi local: ___\n\nCódigo socio: ABC1");
   } finally { delete globalThis.OP; }
+});
+
+test("menu: nightlife types ask without the free-web line or a plan (no plan on sale yet)", () => {
+  const msg = (label, plan, tpl) => decodeURIComponent(shell.waLink(label, plan, tpl).split("text=")[1]);
+  assert.equal(msg("Discoteca o boliche", "Crece", "discoteca"), "Hola, vengo de mezzita.com (demo). Probé la demo de discoteca o boliche. Mi local: ___");
+  assert.equal(msg("Eventos y productoras", "Crece", "eventos"), "Hola, vengo de mezzita.com (demo). Probé la demo de eventos y productoras. Mi local: ___");
+  // the other six types and the fallback keep the offer line and the plan
+  for (const [tpl, label] of [["cafe", "Restaurante pequeño o café"], ["pizzeria", "Pizzería"], ["foodtruck", "Food truck"],
+    ["heladeria", "Heladería"], ["bar", "Bar o pub"], ["restaurante", "Restaurante con salón"], ["", ""]]) {
+    const m = msg(label, "Crece", tpl);
+    assert.ok(m.includes("Quiero mi web gratis, sin compromiso.") && m.includes(", plan Crece."), tpl + ": " + m);
+  }
 });
 
 test("plan switch: Escala shows 3 venues, Noche keeps 2 when it had several, the rest 1", () => {
