@@ -258,6 +258,10 @@
     if (root.OP && typeof root.OP.waHref === 'function') return root.OP.waHref(t);
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
   }
+  /** The wizard's green WhatsApp button (wizard.js) once the visitor picked a nightlife type; null for the others. */
+  function nightWaLink(template) {
+    return NIGHT_TYPES[template] === true ? waLink(LABELS[template], '', template) : null;
+  }
 
   function normalize(p) {
     p = p || {};
@@ -1324,6 +1328,7 @@
     address: address,
     venuesFor: venuesFor,
     waLink: waLink,
+    nightWaLink: nightWaLink,
     planLabel: planLabel,
     normalize: normalize,
     bs: bs,
