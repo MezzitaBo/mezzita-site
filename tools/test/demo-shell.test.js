@@ -101,7 +101,7 @@ test("menu: top bar plan label and the sales message", () => {
   assert.equal(shell.bs(350000), "Bs 3.500");
   const href = shell.waLink("Restaurante con salón", "Crece");
   assert.ok(href.startsWith("https://wa.me/59162506518?text="));
-  assert.equal(decodeURIComponent(href.split("text=")[1]), "Hola, vi el demo de restaurante con salón con el plan Crece y quiero hablar con alguien del equipo.");
+  assert.equal(decodeURIComponent(href.split("text=")[1]), "Hola, vi la demo de restaurante con salón con el plan Crece y quiero hablar con alguien del equipo.");
 });
 
 test("plan switch: Escala shows 3 venues, Noche keeps 2 when it had several, the rest 1", () => {

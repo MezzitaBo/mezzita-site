@@ -116,7 +116,7 @@
     t2.textContent = A.rubro === 'foodtruck' ? t2.getAttribute('data-truck') : t2.getAttribute('data-default');
     var skip = $('[data-skip]'), en = M.rubroEn(A.rubro);
     if (!skip.hasAttribute('data-default')) skip.setAttribute('data-default', skip.textContent);
-    skip.textContent = en ? 'Saltar y ver el demo de ' + en : skip.getAttribute('data-default');
+    skip.textContent = en ? 'Saltar y ver la demo de ' + en : skip.getAttribute('data-default');
   }
 
   /* La barra fija de WhatsApp del sitio (.mbar, solo en el celular) se esconde mientras el botón propio del asistente

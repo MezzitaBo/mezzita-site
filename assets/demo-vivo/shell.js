@@ -246,7 +246,7 @@
   }
 
   function waLink(label, planName) {
-    var t = 'Hola, vi el demo de ' + String(label || 'un negocio').toLowerCase() + ' con el plan ' + planName +
+    var t = 'Hola, vi la demo de ' + String(label || 'un negocio').toLowerCase() + ' con el plan ' + planName +
       ' y quiero hablar con alguien del equipo.';
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
   }
@@ -973,7 +973,7 @@
       (p.price_cents != null ? ' (' + bs(p.price_cents) + ' al mes)' : '') + '.</span></div>' +
       '<button type="button" class="mzd-x" data-act="modal-close" aria-label="Cerrar">' + icon('close') + '</button></div>' +
       '<div class="mzd-mf"><button type="button" class="mzd-ghost" data-act="modal-close">Ahora no</button>' +
-      (p.key ? '<button type="button" class="btn btn-primary" data-plan="' + esc(p.key) + '">Ver el demo con ' + esc(p.name) + '</button>' : '') + '</div>',
+      (p.key ? '<button type="button" class="btn btn-primary" data-plan="' + esc(p.key) + '">Ver la demo con ' + esc(p.name) + '</button>' : '') + '</div>',
     { label: it.label });
   }
 
