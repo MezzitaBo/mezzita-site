@@ -125,6 +125,11 @@ test("menu: nightlife types ask without the free-web line or a plan (no plan on 
   const msg = (label, plan, tpl) => decodeURIComponent(shell.waLink(label, plan, tpl).split("text=")[1]);
   assert.equal(msg("Discoteca o boliche", "Crece", "discoteca"), "Hola, vengo de mezzita.com (demo). Probé la demo de discoteca o boliche. Mi local: ___");
   assert.equal(msg("Eventos y productoras", "Crece", "eventos"), "Hola, vengo de mezzita.com (demo). Probé la demo de eventos y productoras. Mi local: ___");
+  // the wizard's green WhatsApp button: the same nightlife message once discoteca or eventos is picked, null otherwise
+  const night = (tpl) => { const h = shell.nightWaLink(tpl); return h && decodeURIComponent(h.split("text=")[1]); };
+  assert.equal(night("discoteca"), "Hola, vengo de mezzita.com (demo). Probé la demo de discoteca o boliche. Mi local: ___");
+  assert.equal(night("eventos"), "Hola, vengo de mezzita.com (demo). Probé la demo de eventos y productoras. Mi local: ___");
+  for (const tpl of ["pizzeria", "cafe", "bar", "", null, undefined, "toString"]) assert.equal(shell.nightWaLink(tpl), null, String(tpl));
   // the other six types and the fallback keep the offer line and the plan
   for (const [tpl, label] of [["cafe", "Restaurante pequeño o café"], ["pizzeria", "Pizzería"], ["foodtruck", "Food truck"],
     ["heladeria", "Heladería"], ["bar", "Bar o pub"], ["restaurante", "Restaurante con salón"], ["", ""]]) {
