@@ -702,3 +702,79 @@ test("switch off: ?plan=nightlife opens Crece and the recorridos have no night",
   const all = ["whatsapp", "table", "customers", "inventory", "tickets", "entry", "wristbands", "owner", "admin", "cashier", "waiter", "kitchen", "bar", "door"];
   assert.ok(!tours.toursFor({ on: on(all), venues: 2 }).some((t) => t.key === "noche"));
 });
+
+// ------------------------------------------------------------------- mz-demo:reopen (mezzita-app PR 444) --
+// A seat that cannot sign back in posts {type: 'mz-demo:reopen', seat} to the shell. No DOM here: frames are plain
+// objects in the shell's own FramePool, the client a fake with the real one's shape.
+
+function reopenFixture(pulse) {
+  const owner = { contentWindow: { name: "mz-demo:owner" }, src: "" };
+  const cashier = { contentWindow: { name: "mz-demo:cashier" }, src: "" };
+  const frames = { owner, cashier };
+  const tpool = new shell.FramePool({ max: 3, make: (k) => ({ querySelector: (sel) => (sel === "iframe" ? frames[k] : null) }) });
+  tpool.show("owner");
+  tpool.show("cashier");
+  const APP = "https://demo.mezzita.com";
+  const pulses = [];
+  const s = {
+    sb: { sandbox: "sb-1", key: "k-1" }, view: 1, convs: { chat: () => ({ cursor: 7 }) }, tpool,
+    client: {
+      mock: false,
+      appOrigin: () => APP,
+      seatUrl: (sb, role) => `${APP}/demo/entrar#s=${sb.sandbox}&k=${sb.key}&rol=${role}`,
+      pulse: (sb, o) => { pulses.push(o); return pulse(); },
+    },
+  };
+  const msg = (over = {}) => ({ origin: APP, data: { type: "mz-demo:reopen", seat: "owner" }, source: owner.contentWindow, ...over });
+  return { s, owner, cashier, msg, pulses };
+}
+
+test("mz-demo:reopen counts only from that seat's own frame, at the app's origin", () => {
+  const { s, owner, cashier, msg } = reopenFixture(() => Promise.resolve({}));
+  assert.deepEqual(shell.reopenSeat(msg(), s), { seat: "owner", frame: owner });
+  const ignored = {
+    "another origin": msg({ origin: "https://evil.example" }),
+    "the page's own origin": msg({ origin: "https://mezzita.com" }),
+    "another type": msg({ data: { type: "mz-demo:go", seat: "owner" } }),
+    "a string": msg({ data: "mz-demo:reopen" }),
+    "no data": msg({ data: null }),
+    "a seat that is not a string": msg({ data: { type: "mz-demo:reopen", seat: 1 } }),
+    "a seat not in the pool": msg({ data: { type: "mz-demo:reopen", seat: "door" } }),
+    "a seat name off the prototype": msg({ data: { type: "mz-demo:reopen", seat: "constructor" } }),
+    "another seat's frame": msg({ source: cashier.contentWindow }),
+    "no source (the page itself)": msg({ source: null }),
+  };
+  for (const [why, e] of Object.entries(ignored)) assert.equal(shell.reopenSeat(e, s), null, why);
+  assert.equal(shell.reopenSeat(msg(), { ...s, sb: null }), null, "no demo open");
+  assert.equal(shell.reopenSeat(msg(), null), null);
+  assert.equal(shell.reopen(msg({ origin: "https://evil.example" }), s), null, "ignored: no status call");
+});
+
+test("mz-demo:reopen on a live sandbox: one status call, then only that seat gets a fresh /demo/entrar", async () => {
+  const { s, owner, cashier, msg, pulses } = reopenFixture(() => Promise.resolve({ state: {} }));
+  const run = shell.reopen(msg(), s);
+  assert.equal(shell.reopen(msg(), s), null, "a second message while the first is checked is ignored");
+  await run;
+  assert.deepEqual(pulses, [{ conv: 1, cursor: 7 }]);
+  assert.equal(owner.src, "https://demo.mezzita.com/demo/entrar#s=sb-1&k=k-1&rol=owner");
+  assert.equal(cashier.src, "", "the other seat is left alone");
+  assert.equal(s.reopening, false);
+});
+
+test("mz-demo:reopen on a gone sandbox (410, or 403 after the sweep) leaves the frame for the rebuild", async () => {
+  for (const [code, status] of [["demo_expired", 410], ["demo_key", 403]]) {
+    const { s, owner, msg } = reopenFixture(() => Promise.reject(api.DemoError(code, status)));
+    await shell.reopen(msg(), s);
+    assert.equal(owner.src, "", code);
+    assert.equal(s.reopening, false);
+  }
+  // already known closed: no status call at all
+  const k = reopenFixture(() => { throw new Error("no call expected"); });
+  k.s.expired = true;
+  await shell.reopen(k.msg(), k.s);
+  assert.deepEqual(k.pulses, []);
+  // a network blip is not a closed demo: the seat tries again
+  const n = reopenFixture(() => Promise.reject(api.DemoError("network", 0)));
+  await shell.reopen(n.msg(), n.s);
+  assert.match(n.owner.src, /rol=owner$/);
+});

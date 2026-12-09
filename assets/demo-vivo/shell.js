@@ -319,6 +319,7 @@
       convs: null, view: 1, chats: [], stages: {}, follow: null, approved: {}, told: {}, clockMs: 0, synced: false,
     };
     var s = S;
+    s.keep = opts.keep || null;
     var h = host();
     h.hidden = false;
     D.documentElement.classList.add('mz-demo-open');
@@ -344,6 +345,13 @@
         s.waSaved = opts.saved.wa || null;
         if (opts.saved.guest) s.guest = opts.saved.guest;
         if (opts.saved.team) s.team = opts.saved.team;
+      }
+      if (opts.keep) {
+        // a new sandbox for the same demo (rebuild): the visitor stays on the seats and the side they had open
+        s.welcomeSeen = true;
+        if (opts.keep.guest) s.guest = opts.keep.guest;
+        if (opts.keep.team) s.team = opts.keep.team;
+        if (opts.keep.mside) s.mside = opts.keep.mside;
       }
       checkPrice(sb, params);
       mount();
@@ -684,7 +692,7 @@
     else if (act === 'guide') { sheet(false); welcome(); }
     else if (act === 'restart') { sheet(false); confirmRestart(); }
     else if (act === 'do-restart') { modal(null); open(S.params).catch(noop); }
-    else if (act === 'reopen') { open(S.params).catch(noop); }
+    else if (act === 'reopen') rebuild();
     else if (act === 'exit') close();
     else if (act === 'exit-new') close({ forget: true });
     else if (act === 'board') toBoard();
@@ -724,8 +732,7 @@
     wrap.className = 'mzd-seat';
     wrap.setAttribute('data-role', role);
     var f = iframe(frameName('team', role), it.label + ' · demo');
-    if (S.client.mock) f.srcdoc = S.client.page(role, S.sb);
-    else f.src = S.client.seatUrl(S.sb, role);
+    seatSrc(S, f, role);
     var tag = '<span class="mzd-seat-t">' + esc(it.label) + '</span>';
     if (role === 'waiter') {
       wrap.setAttribute('data-device', 'phone');
@@ -797,6 +804,66 @@
   }
 
   function dropEl(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+
+  /** A seat frame's address: a fresh /demo/entrar for the role (the mock's stand-in page on the mock). */
+  function seatSrc(s, f, role) {
+    if (s.client.mock) f.srcdoc = s.client.page(role, s.sb);
+    else f.src = s.client.seatUrl(s.sb, role);
+  }
+
+  // ----------------------------------------------------------------------------------- a seat asks to reopen --
+  // mezzita-app PR 444: a seat that lost its session, or whose sandbox expired, and cannot sign back in by itself posts
+  // {type: 'mz-demo:reopen', seat} to the shell when the visitor taps «Entrar» or «Volver a abrir».
+
+  /** {seat, frame} when the message comes from that seat's own frame at the app's origin; null for anything else. */
+  function reopenSeat(e, s) {
+    if (!e || !s || !s.sb || !s.tpool) return null;
+    // the mock's seats are srcdoc frames: they share the page's origin
+    var origin = s.client.mock ? root.location && root.location.origin : s.client.appOrigin(s.sb);
+    if (!origin || e.origin !== origin) return null;
+    var d = e.data;
+    if (!d || d.type !== 'mz-demo:reopen' || typeof d.seat !== 'string') return null;
+    var w = s.tpool.get(d.seat), f = w && w.querySelector('iframe');
+    if (!f || !e.source || f.contentWindow !== e.source) return null;
+    return { seat: d.seat, frame: f };
+  }
+
+  /**
+   * Opens the seat again. Whether the sandbox still lives is asked with the shell's own pulse (demo-pulse: the status
+   * call it makes every few seconds anyway, outside demo-start's build limit; 410, or 403 demo_key after the sweep,
+   * mean it is gone). Alive: that frame gets a fresh /demo/entrar. Gone: one rebuild of the same demo. One check at a
+   * time, so a burst of messages builds at most once.
+   */
+  function reopen(e, s) {
+    var hit = reopenSeat(e, s);
+    if (!hit || s.reopening) return null;
+    s.reopening = true;
+    function stale() { return S && S !== s; } // the visitor restarted or left meanwhile
+    var check = s.expired ? Promise.reject(api.DemoError('demo_expired', 410))
+      : s.client.pulse(s.sb, { conv: s.view, cursor: s.convs ? s.convs.chat(s.view).cursor : null });
+    return check.then(function () {
+      s.reopening = false;
+      if (!stale()) seatSrc(s, hit.frame, hit.seat);
+    }, function (err) {
+      s.reopening = false;
+      if (stale()) return;
+      if (err && err.expired) rebuild();
+      else seatSrc(s, hit.frame, hit.seat); // a network blip: the seat tries its own sign-in again
+    });
+  }
+
+  /**
+   * A new sandbox for the same demo (template, plan, venues, name), with the seats and side the visitor had open:
+   * «Abrir de nuevo» after the demo closed and a seat's «Volver a abrir». One build per call; a refusal (429 included)
+   * shows its message on the shell's error screen.
+   */
+  function rebuild() {
+    if (!S) return;
+    open(S.params, { keep: { guest: S.guest, team: S.team, mside: S.mside } }).catch(noop);
+  }
+
+  // registered once, for every demo this page opens
+  if (typeof root.addEventListener === 'function' && D) root.addEventListener('message', function (e) { if (S) reopen(e, S); });
 
   function showGuest(key, sub, quiet) {
     // 'link': a page opened from a chat (payment, menu, event), shown in the phone under WhatsApp
@@ -1003,7 +1070,7 @@
         var t = e.target.closest('[data-act]');
         if (!t) return;
         if (t.getAttribute('data-act') === 'exit') close();
-        if (t.getAttribute('data-act') === 'reopen') open(s.params).catch(noop);
+        if (t.getAttribute('data-act') === 'reopen') open(s.params, { keep: s.keep }).catch(noop);
       };
       r.addEventListener('click', f);
     }
@@ -1195,6 +1262,8 @@
     FramePool: FramePool,
     WaChats: WaChats,
     frameName: frameName,
+    reopenSeat: reopenSeat,
+    reopen: reopen,
     siteUrl: siteUrl,
     address: address,
     venuesFor: venuesFor,
