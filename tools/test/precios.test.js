@@ -10,9 +10,9 @@ const ROOT = path.resolve(__dirname, '../..');
 const precios = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/_data/precios.json'), 'utf8'));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-test('plan prices (owner, 2026-11-30): Arranca 450, Crece 700, Escala 900 (Noche 1.500 queda guardado, apagado)', () => {
+test('plan prices (owner, 2026-11-30; Crece 600 on 2026-12-09): Arranca 450, Crece 600, Escala 900 (Noche 1.500 queda guardado, apagado)', () => {
   assert.equal(precios.plan_arranca, '450');
-  assert.equal(precios.plan_crece, '700');
+  assert.equal(precios.plan_crece, '600');
   assert.equal(precios.plan_escala, '900');
   assert.equal(precios.plan_nightlife, '1.500');
   assert.equal(precios.install, '3.500');

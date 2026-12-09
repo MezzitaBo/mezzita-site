@@ -33,7 +33,7 @@ test("menu: café on Arranca shows what the plan has and dims tables with its ch
   assert.equal(it.table.state, "locked");
   assert.equal(it.table.plan.key, "crece");
   assert.equal(it.table.plan.name, "Crece");
-  assert.equal(it.table.plan.price_cents, 70000);
+  assert.equal(it.table.plan.price_cents, 60000);
   assert.equal(it.reserve, undefined, "the café template does not use reservations: hidden, not locked");
   assert.equal(it.tickets, undefined);
   assert.equal(it.entry, undefined);

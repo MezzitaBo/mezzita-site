@@ -4,7 +4,7 @@
   /* Planes: solo la mensualidad. Mezzita cobra 0 % de comisión en todos los canales. */
   var PLANS = {
     esencial: {n: 'Arranca', mes: 450, perSuc: true},
-    salon: {n: 'Crece', mes: 700, perSuc: true},
+    salon: {n: 'Crece', mes: 600, perSuc: true},
     cadena: {n: 'Escala', mes: 900, perSuc: false}
   };
   /* La instalación viene del HTML (data-install y data-install-extra, que salen de src/_data/precios.json):
