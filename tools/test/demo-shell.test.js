@@ -101,7 +101,22 @@ test("menu: top bar plan label and the sales message", () => {
   assert.equal(shell.bs(350000), "Bs 3.500");
   const href = shell.waLink("Restaurante con salón", "Crece");
   assert.ok(href.startsWith("https://wa.me/59162506518?text="));
-  assert.equal(decodeURIComponent(href.split("text=")[1]), "Hola, vi la demo de restaurante con salón con el plan Crece y quiero hablar con alguien del equipo.");
+  const msg = decodeURIComponent(href.split("text=")[1]);
+  assert.equal(msg, "Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de restaurante con salón, plan Crece. Mi local: ___");
+  // same opening as the /demo/ page's own CTA (wa_oferta pattern), so the sales chat reads both the same way
+  const page = require("fs").readFileSync(path.join(__dirname, "..", "..", "src", "04-demo.html"), "utf8");
+  const pageMsg = (page.match(/data-wa="([^"]*Probé la demo[^"]*)"/) || [])[1];
+  assert.ok(pageMsg, "the /demo/ page CTA carries a data-wa message");
+  const opening = "Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo";
+  assert.ok(pageMsg.startsWith(opening) && msg.startsWith(opening));
+});
+
+test("menu: «Quiero esto en mi negocio» goes through site.js so it keeps the «Código socio»", () => {
+  globalThis.OP = { waHref: (t) => "https://wa.me/59162506518?text=" + encodeURIComponent(t + "\n\nCódigo socio: ABC1") };
+  try {
+    const msg = decodeURIComponent(shell.waLink("Pizzería", "Arranca").split("text=")[1]);
+    assert.equal(msg, "Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de pizzería, plan Arranca. Mi local: ___\n\nCódigo socio: ABC1");
+  } finally { delete globalThis.OP; }
 });
 
 test("plan switch: Escala shows 3 venues, Noche keeps 2 when it had several, the rest 1", () => {

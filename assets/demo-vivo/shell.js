@@ -245,9 +245,12 @@
     return 1;
   }
 
+  /** «Quiero esto en mi negocio»: the site's first message (wa_oferta in build.py, source «demo») plus the demo the
+      visitor built. site.js's OP.waHref adds the «Código socio» when the visitor came from a partner's link. */
   function waLink(label, planName) {
-    var t = 'Hola, vi la demo de ' + String(label || 'un negocio').toLowerCase() + ' con el plan ' + planName +
-      ' y quiero hablar con alguien del equipo.';
+    var t = 'Hola, vengo de mezzita.com (demo). Quiero mi web gratis, sin compromiso. Probé la demo de ' +
+      String(label || 'un negocio').toLowerCase() + ', plan ' + planName + '. Mi local: ___';
+    if (root.OP && typeof root.OP.waHref === 'function') return root.OP.waHref(t);
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
   }
 
