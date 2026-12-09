@@ -820,6 +820,28 @@
     else f.src = s.client.seatUrl(s.sb, role);
   }
 
+  /**
+   * The same, with a full page load. A seat already on /demo/entrar (after a failed replay) that gets the same path
+   * with only a new hash does a same-document navigation: the app's sign-in does not run again and the seat stays on
+   * «Tu demo se cerró» (demo lane, live on f0f6371). So the frame goes through about:blank first and gets its address
+   * once that page has loaded. No query string: the app's router does not expect one on /demo/entrar. The mock's
+   * srcdoc always reloads.
+   */
+  function reloadSeat(s, f, role) {
+    if (s.client.mock) return seatSrc(s, f, role);
+    var done = false, t = null;
+    function go() {
+      if (done) return;
+      done = true;
+      clearTimeout(t);
+      if (f.removeEventListener) f.removeEventListener('load', go);
+      seatSrc(s, f, role);
+    }
+    if (f.addEventListener) f.addEventListener('load', go);
+    f.src = 'about:blank';
+    t = setTimeout(go, 1500); // a load event that never comes
+  }
+
   // ----------------------------------------------------------------------------------- a seat asks to reopen --
   // mezzita-app PR 444: a seat that lost its session, or whose sandbox expired, and cannot sign back in by itself posts
   // {type: 'mz-demo:reopen', seat} to the shell when the visitor taps «Entrar» or «Volver a abrir».
@@ -852,12 +874,12 @@
       : s.client.pulse(s.sb, { conv: s.view, cursor: s.convs ? s.convs.chat(s.view).cursor : null });
     return check.then(function () {
       s.reopening = false;
-      if (!stale()) seatSrc(s, hit.frame, hit.seat);
+      if (!stale()) reloadSeat(s, hit.frame, hit.seat);
     }, function (err) {
       s.reopening = false;
       if (stale()) return;
       if (err && err.expired) rebuild();
-      else seatSrc(s, hit.frame, hit.seat); // a network blip: the seat tries its own sign-in again
+      else reloadSeat(s, hit.frame, hit.seat); // a network blip: the seat tries its own sign-in again
     });
   }
 
