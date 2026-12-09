@@ -116,8 +116,8 @@ WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor
 # Oferta del 2026-12-09: el botón principal y el primer mensaje de WhatsApp. El mensaje dice de qué página viene el
 # lead, para que el asistente de ventas lo sepa sin preguntar. Las páginas escriben el suyo a mano con el mismo molde.
 CTA_OFERTA = "Tu web hoy gratis, sin compromisos"
-CTA_CONFIANZA = "Te responde Sofía, nuestra asistente con IA, al momento, de día o de noche · Sin compromiso"
-CTA_CONFIANZA_BARRA = "Te responde Sofía, nuestra IA, al momento · Sin compromiso"  # una línea a 360 px
+CTA_CONFIANZA = "Te responde Sofía, la asistente con IA de nuestro equipo, al momento, de día o de noche · Sin compromiso"
+CTA_CONFIANZA_BARRA = "Antes de las 18:00, la ves hoy · Sin compromiso"  # una línea a 360 px
 FUENTES = {"/": "inicio", "/planes/": "precios", "/empezar/": "empezar", "/demo/": "demo", "/garantias/": "garantías",
            "/calculadora/": "calculadora", "/diagnostico/": "diagnóstico", "/funciones/": "funciones"}
 
@@ -408,7 +408,7 @@ def render_post(meta, body, all_posts):
     cta_msg = wa_oferta("/blog/", f"Leí «{h1}». Rubro: ___ Ciudad: ___")
     cta_html = (f'<aside class="post-cta night-card"><div><p class="eyebrow">{esc(cta_label)}</p>'
                 f'<h2>Tu web, gratis y sin compromisos.</h2>'
-                f'<p>Te la armamos con tu carta y te la mostramos. Si te encanta, la activamos: nosotros la configuramos, lista en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión. Si no te encanta, no pagas nada.</p></div>'
+                f'<p>Nuestro equipo te la arma con tu carta y te la muestra: hoy, si nos mandas todo antes de las 18:00, cualquier día de la semana. Si te encanta, la activamos: nosotros la configuramos, lista en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión. Si no te encanta, no pagas nada.</p></div>'
                 f'<div class="cta-row"><a class="btn btn-sun" data-wa="{esc(cta_msg)}" href="https://wa.me/59162506518">{CTA_OFERTA}</a>'
                 f'<a class="link-dark" href="{cta_href}">{"Probar la demo" if demo_key else "Revisar mi ficha gratis"}</a></div></aside>')
     toc = re.findall(r"<h2(?: id=\"([^\"]*)\")?>(.*?)</h2>", body)
