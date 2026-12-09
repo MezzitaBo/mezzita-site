@@ -36,7 +36,7 @@
   var MESSAGES = {
     demo_key: CLOSED, bad_key: CLOSED, demo_expired: CLOSED, sandbox_expired: CLOSED, sandbox_not_found: CLOSED,
     demo_disabled: OFF, template_not_found: OFF, demo_off: OFF,
-    rate_limited: 'Abriste muchas demos seguidas. Prueba en unos minutos.',
+    rate_limited: 'Se abrieron muchas demos desde tu conexión en poco tiempo. Prueba de nuevo en unos minutos.',
     demo_full: 'Hay muchas demos abiertas. Prueba en un minuto.',
     network: 'No pudimos conectar con la demo. Revisa tu conexión y prueba de nuevo.',
     unknown: 'Algo falló al abrir la demo. Prueba de nuevo.',

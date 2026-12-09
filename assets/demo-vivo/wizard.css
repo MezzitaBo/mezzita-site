@@ -95,8 +95,11 @@
   .mzw-cards-4 .mzw-ct{grid-area:ct;align-self:start}
 }
 
-/* en el celular la barra fija de WhatsApp del sitio se queda (dueño: no se quita ningún botón de WhatsApp);
-   «Siguiente» y «Abrir mi demo» se quedan pegados justo encima de ella para que nunca los tape */
+/* en el celular «Siguiente» y «Abrir mi demo» se quedan pegados abajo. Mientras están en pantalla, wizard.js pone
+   html.mzw-own-cta y la barra fija de WhatsApp del sitio se esconde (las dos juntas tapaban los planes a 375×667); en
+   los pasos sin botón y al llegar a la sección de cierre vuelve, y el botón se queda justo encima de ella */
 @media (max-width:640px){
   .mzw-step .mzw-actions{position:sticky;bottom:calc(5.4rem + env(safe-area-inset-bottom,0px));z-index:5;margin:0 -16px;padding:.7rem 16px .5rem;background:linear-gradient(to top,var(--paper) 72%,rgba(244,243,238,0))}
+  html.mzw-own-cta .mbar{display:none}
+  html.mzw-own-cta .mzw-step .mzw-actions{bottom:0;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px))}
 }

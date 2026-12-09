@@ -89,7 +89,7 @@
         key: 'clientes', title: 'Tus clientes vuelven', line: 'Cumpleaños, clientes que dejaron de venir y promociones por WhatsApp.',
         steps: [
           { team: 'owner', go: '/customers', text: 'En «Clientes» está cada persona con sus visitas, lo que gasta y su cumpleaños.' },
-          { team: 'owner', go: '/customers', text: 'Quien cumple años esta semana recibe su regalo. Lo configuras una vez y sale solo.' },
+          { team: 'owner', go: '/customers', text: 'Ves quién cumple años y le das su regalo cuando pide.' },
           { team: 'owner', go: '/customers', text: 'Los que dejaron de venir aparecen solos, para invitarlos a volver.' },
           { team: 'owner', go: '/whatsapp', text: 'Mándales una promoción por WhatsApp: cada mensaje cuesta Bs 1,50 y ves cómo baja tu saldo.' },
         ],

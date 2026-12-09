@@ -638,8 +638,9 @@ def agente_json(pages, posts):
             txt = txt[:tope].rsplit(" ", 1)[0] + " […]"
         paginas.append({"url": url(path), "titulo": meta["title"].split(" · ")[0].split(" | ")[0], "descripcion": meta["desc"], "texto": txt})
     # Demos: los rubros que ofrece la página /demo/ (con eventos_publico false no sale discoteca ni eventos).
+    # &abrir=1 arma el demo del rubro al toque, sin pasos (mapping.js quickOpen); discoteca y eventos siguen por los pasos.
     rubros = re.findall(r'data-key="rubro" data-val="([a-z]+)"', por_path["/demo/"][1])
-    demo = {r: url(f"/demo/?rubro={r}") for r in rubros}
+    demo = {r: url(f"/demo/?rubro={r}" + ("" if r in ("discoteca", "eventos") else "&abrir=1")) for r in rubros}
     guias = [{"rubro": m["rubro"], "titulo": m["title"].split(" · ")[0].split(" | ")[0], "url": url(m["path"]), "descripcion": m["desc"]}
              for m in posts if m.get("rubro")]
     PROMOS_AGENTE = [{k: v for k, v in p.items()} for p in PROMOS]  # solo las vigentes hoy

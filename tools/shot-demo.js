@@ -202,7 +202,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
             const bar = await page.$('.mzd-menu [data-item="bar"]');
             if (duo.length !== (bar ? 2 : 1)) note(where, "mesa step 4 shows seats " + duo.join("+"));
             await shot("mesa-4");
-            await page.click('[data-act="tour-exit"]');
+            await page.click('[data-act="tour-exit"]:visible');
           } else await page.click('.mzd-modal .mzd-mf [data-act="explore"]');
         }
 

@@ -20,6 +20,14 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd-building{margin:auto;max-width:28rem;padding:24px 16px;display:grid;gap:14px;justify-items:center;text-align:center}
 .mzd-building p{margin:0;font:600 var(--step-1,1.2rem)/1.35 var(--f-display,sans-serif);letter-spacing:-.01em;text-wrap:balance}
 .mzd-building small{color:var(--ink-3,#7A7F86);font-size:13px;max-width:24rem}
+/* the direct opening (?abrir=1) says what is coming over the spinner; the building line under it steps down */
+.mzd-building .mzd-intro{max-width:24rem;font:700 var(--step-1,1.2rem)/1.3 var(--f-display,sans-serif)}
+.mzd-building .mzd-intro~p{font:500 15px/1.45 var(--f-body,sans-serif);letter-spacing:0;color:var(--ink-2)}
+/* on phones the shell is night: light ink for the building and error screens (their buttons included) */
+.mzd[data-layout="phone"] .mzd-building{color:var(--on-night,#F4F3EE)}
+.mzd[data-layout="phone"] .mzd-building small,.mzd[data-layout="phone"] .mzd-building .mzd-intro~p{color:var(--on-night-2,rgba(244,243,238,.64))}
+.mzd[data-layout="phone"] .mzd-spin{border-color:rgba(255,255,255,.18);border-top-color:var(--sun)}
+.mzd[data-layout="phone"] .mzd-building .mzd-ghost{border-color:rgba(255,255,255,.24)}
 .mzd-spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line-2);border-top-color:var(--blue,#DA291C);animation:mzd-spin .8s linear infinite}
 @keyframes mzd-spin{to{transform:rotate(360deg)}}
 
@@ -145,6 +153,7 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd-rail-b{margin:0;font-size:16px;line-height:1.42;max-width:72ch;text-wrap:pretty}
 .mzd-rail-b b{color:var(--sun);font-weight:600}
 .mzd-rail-acts{flex:none;display:flex;gap:8px;margin-left:auto}
+.mzd-rail-more,.mzd-rail-x,.mzd-rail-sheet,.mzd-rail-want{display:none}
 .mzd-rail .mzd-ghost{border-color:rgba(255,255,255,.24);color:var(--on-night)}
 .mzd-rail .mzd-ghost:hover{background:rgba(255,255,255,.1);border-color:var(--on-night)}
 .mzd-toast{position:absolute;z-index:8;bottom:18px;right:18px;max-width:24rem;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--night);color:var(--on-night);font-size:14px;line-height:1.35;box-shadow:var(--shadow)}
@@ -236,6 +245,22 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd[data-layout="phone"] .mzd-rail-b{font-size:14.5px}
 .mzd[data-layout="phone"] .mzd-rail-acts{margin:0}
 .mzd[data-layout="phone"] .mzd-rail-acts>*{flex:1;min-height:44px;height:44px}
+/* phone, while a recorrido runs: one bar. The rail takes the bottom bar's «Guía» and «Quiero esto en mi negocio»,
+   an × leaves the recorrido, and the step's text shows two lines with «Ver más» for the rest. */
+.mzd[data-layout="phone"][data-tour="on"] .mzd-mbar{display:none}
+.mzd[data-layout="phone"] .mzd-rail-in{gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.mzd[data-layout="phone"] .mzd-rail-hd{display:flex;align-items:center;gap:8px;min-height:36px}
+.mzd[data-layout="phone"] .mzd-rail-k{flex:1;min-width:0;margin:0}
+.mzd[data-layout="phone"] .mzd-rail-more:not([hidden]){display:inline-flex;align-items:center;min-height:36px;padding:0 4px;color:var(--sun)}
+.mzd[data-layout="phone"] .mzd-rail-x{display:grid;width:40px;height:40px;margin:-4px -6px -4px 0;color:var(--on-night-2)}
+.mzd[data-layout="phone"] .mzd-rail-x:hover{background:rgba(255,255,255,.1)}
+.mzd[data-layout="phone"] .mzd-rail-b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.mzd[data-layout="phone"] .mzd-rail.is-more .mzd-rail-b{display:block;-webkit-line-clamp:unset;line-clamp:none;max-height:40vh;overflow-y:auto}
+.mzd[data-layout="phone"] .mzd-rail-exit{display:none}
+.mzd[data-layout="phone"] .mzd-rail-acts>.mzd-rail-sheet{flex:none;display:inline-flex;gap:6px;padding:0 12px}
+.mzd-rail-sheet svg{width:18px;height:18px}
+.mzd[data-layout="phone"] .mzd-rail-acts>.mzd-rail-want{display:inline-flex;flex:1 1 0;height:auto;min-height:44px;padding:.35rem .7rem;font-size:13.5px}
+.mzd[data-layout="phone"] .mzd-rail-acts>.mzd-rail-next{flex:none;padding:0 14px;background:var(--sun);border-color:var(--sun);color:var(--ink);box-shadow:none}
 .mzd[data-layout="phone"] .mzd-toast{top:auto;bottom:calc(var(--rail-h,0px) + 72px);left:12px;right:12px;max-width:none}
 .mzd[data-layout="phone"] .mzd-toast .mzd-link{min-height:44px;padding:0 8px}
 .mzd[data-layout="phone"] .mzd-tour{min-height:48px;padding:10px 12px}

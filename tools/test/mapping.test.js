@@ -174,3 +174,61 @@ test('switch off: every path lands on a food template and on arranca, crece or e
     }
   }
 });
+
+// ---------------------------------------------------------- apertura directa: ?rubro=…&abrir=1 (enlace de Sofía) --
+
+test('direct opening: each food rubro opens on its plan (Crece: restaurante, pizzería, bar; Arranca: café, food truck, heladería)', () => {
+  const want = { restaurante: 'crece', pizzeria: 'crece', bar: 'crece', cafe: 'arranca', foodtruck: 'arranca', heladeria: 'arranca' };
+  for (const [rubro, plan] of Object.entries(want)) {
+    assert.deepEqual(M.quickOpen({ rubro }), {
+      template: rubro, plan, venues: 1, locales: 'uno',
+      intro: 'Así se ve Mezzita en ' + M.rubroEn(rubro) + ': pedidos por WhatsApp, carta web, caja y cocina.',
+    }, rubro);
+  }
+  assert.deepEqual(Object.keys(M.QUICK).sort(), Object.keys(want).sort());
+});
+
+test('direct opening: the line names each rubro with its article', () => {
+  assert.deepEqual(Object.fromEntries(Object.keys(M.QUICK).map((r) => [r, M.rubroEn(r)])), {
+    restaurante: 'un restaurante', pizzeria: 'una pizzería', bar: 'un bar', cafe: 'un café', foodtruck: 'un food truck', heladeria: 'una heladería',
+  });
+  assert.equal(M.quickOpen({ rubro: 'pizzeria' }).intro, 'Así se ve Mezzita en una pizzería: pedidos por WhatsApp, carta web, caja y cocina.');
+  assert.equal(M.rubroEn('discoteca'), null);
+  assert.equal(M.rubroEn('constructor'), null, 'no prototype keys');
+});
+
+test('direct opening: ?plan= wins, several locations open Escala with 3 venues, unknown or missing rubro → none', () => {
+  assert.deepEqual(pick(M.quickOpen({ rubro: 'cafe', plan: 'escala' })), { template: 'cafe', plan: 'escala', venues: 3 });
+  assert.deepEqual(pick(M.quickOpen({ rubro: 'pizzeria', locales: 'dos-tres' })), { template: 'pizzeria', plan: 'escala', venues: 3 });
+  assert.equal(M.quickOpen({ rubro: 'pizzeria', locales: 'mas' }).locales, 'mas');
+  assert.equal(M.quickOpen({ rubro: 'pizzeria', plan: 'nightlife' }).plan, 'crece', 'Noche is off: the rubro plan');
+  for (const rubro of [null, '', 'franquicia', 'xx', 'discoteca', 'eventos']) assert.equal(M.quickOpen({ rubro }), null, String(rubro));
+});
+
+night('direct opening: discoteca and eventos keep the wizard even with the switch on', () => {
+  assert.equal(M.quickOpen({ rubro: 'discoteca' }), null);
+  assert.equal(M.quickOpen({ rubro: 'eventos' }), null);
+  assert.equal(M.quickOpen({ rubro: 'bar', plan: 'nightlife' }).plan, 'nightlife');
+});
+
+test('direct opening: only abrir=1 asks for it', () => {
+  const q = (s) => new URLSearchParams(s);
+  assert.equal(M.wantsOpen(q('?rubro=pizzeria&abrir=1')), true);
+  for (const s of ['?rubro=pizzeria', '?abrir=0', '?abrir=', '?abrir=si', '?abrir=11']) assert.equal(M.wantsOpen(q(s)), false, s);
+  assert.equal(M.wantsOpen(null), false);
+});
+
+// agente.json (dist/, ya construido): Sofía solo puede mandar estas URLs; cada rubro con apertura directa lleva abrir=1.
+const fs = require('node:fs');
+const path = require('node:path');
+const AGENTE = path.resolve(__dirname, '../../dist/agente.json');
+test('agente.json demo links open the demo at once for every food rubro', { skip: !fs.existsSync(AGENTE) && 'run build.py first' }, () => {
+  const demo = JSON.parse(fs.readFileSync(AGENTE, 'utf8')).demo;
+  assert.ok(Object.keys(demo).length >= 6);
+  for (const [rubro, u] of Object.entries(demo)) {
+    const url = new URL(u);
+    assert.equal(url.pathname, '/demo/', rubro);
+    assert.equal(url.searchParams.get('rubro'), rubro);
+    assert.equal(M.wantsOpen(url.searchParams), Boolean(M.QUICK[rubro]), rubro);
+  }
+});
