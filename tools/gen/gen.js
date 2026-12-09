@@ -111,7 +111,7 @@ ${item(4, "El QR de cobro de tu banco", "Una captura del QR de la cuenta donde q
 const blank = (w) => `<span style="display:inline-block;width:${w}px;border-bottom:1.5px solid var(--ink)"></span>`;
 const box = `<i style="display:inline-block;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:2px;vertical-align:-1px;margin-right:5px"></i>`;
 const CONTRATO = page(`
-<div class="hd">${brand(19)}<small>Contrato modelo · Pedidos con QR · v5 · noviembre 2026</small></div>
+<div class="hd">${brand(19)}<small>Contrato modelo · Pedidos con QR · v6 · diciembre 2026</small></div>
 <h1 style="font-size:21pt;margin-bottom:12px">Contrato de servicio «Pedidos con QR por Mezzita»</h1>
 <p style="background:#FFF6D6;border-left:4px solid var(--sun);padding:10px 14px;font-size:9.5pt">Este es el modelo que firmamos con cada local. Los datos entre líneas se completan con los tuyos. Si algo no está escrito aquí o en la página de planes del día de tu contratación, no está incluido. Léelo con calma: lo escribimos para que se entienda sin abogado.</p>
 <h2>1. Partes</h2>
