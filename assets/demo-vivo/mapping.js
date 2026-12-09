@@ -122,10 +122,52 @@
     return NIGHT[rubro] ? [1, 2, 4] : [1, 2, 3, 4];
   }
 
+  /* Apertura directa (?rubro=…&abrir=1, el enlace que manda Sofía): el plan de cada rubro y cómo se nombra.
+     Discoteca y eventos no la tienen: siguen por los pasos. */
+  var QUICK = {
+    restaurante: { plan: 'crece', en: 'un restaurante' },
+    pizzeria: { plan: 'crece', en: 'una pizzería' },
+    bar: { plan: 'crece', en: 'un bar' },
+    cafe: { plan: 'arranca', en: 'un café' },
+    foodtruck: { plan: 'arranca', en: 'un food truck' },
+    heladeria: { plan: 'arranca', en: 'una heladería' }
+  };
+
+  /** «un restaurante», «una pizzería»…, o null si el rubro no tiene apertura directa. */
+  function rubroEn(rubro) { return Object.prototype.hasOwnProperty.call(QUICK, rubro) ? QUICK[rubro].en : null; }
+
+  /**
+   * El demo de un rubro sin pasos: {template, plan, venues, locales, intro}, o null si el rubro no tiene apertura
+   * directa. Plan: el del enlace (?plan=) si vino; si no Escala con varios locales; si no el del rubro.
+   */
+  function quickOpen(answers) {
+    var a = normalize(answers);
+    var en = rubroEn(a.rubro);
+    if (!en) return null;
+    var multi = a.locales === 'dos-tres' || a.locales === 'mas';
+    var plan = a.plan || (multi ? 'escala' : QUICK[a.rubro].plan);
+    return {
+      template: a.rubro,
+      plan: plan,
+      venues: venuesFor(plan, multi),
+      locales: a.locales || 'uno',
+      intro: 'Así se ve Mezzita en ' + en + ': pedidos por WhatsApp, carta web, caja y cocina.'
+    };
+  }
+
+  /** ?abrir=1: abrir el demo sin pasos (q: URLSearchParams). */
+  function wantsOpen(q) {
+    return !!q && q.get('abrir') === '1';
+  }
+
   var api = {
     mapAnswers: mapAnswers,
     normalize: normalize,
     stepsFor: stepsFor,
+    quickOpen: quickOpen,
+    rubroEn: rubroEn,
+    wantsOpen: wantsOpen,
+    QUICK: QUICK,
     TEMPLATES: TEMPLATES, PLANS: PLANS, LOCALES: LOCALES, ATIENDE: ATIENDE, INVENTARIO: INVENTARIO,
     EVENTS_OPTION: EVENTS_OPTION, PLAN_LINE: PLAN_LINE, eventosOn: eventosOn
   };

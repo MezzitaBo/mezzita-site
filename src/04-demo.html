@@ -3,14 +3,14 @@
 <section class="wrap mzw" id="demo-wizard" aria-label="Demo en vivo">
   <div class="mzw-top">
     <p class="mzw-kicker"><span class="pill">Demo en vivo</span> <span class="mzw-count" id="mzw-count">Paso 1 de 4</span></p>
-    <button type="button" class="mzw-skip link" data-skip>Saltar y ver el demo de un restaurante</button>
+    <button type="button" class="mzw-skip link" data-skip>Saltar y ver la demo de un restaurante</button>
   </div>
   <div class="mzw-bar" aria-hidden="true"><i id="mzw-bar"></i></div>
 
-  <noscript><p class="mzw-noscript">El demo en vivo necesita JavaScript. Actívalo en tu navegador o escríbenos por WhatsApp y te lo mostramos.</p></noscript>
+  <noscript><p class="mzw-noscript">La demo en vivo necesita JavaScript. Actívalo en tu navegador o escríbenos por WhatsApp y te la mostramos.</p></noscript>
 
   <div class="mzw-step" data-step="1">
-    <h1 class="mzw-title" id="mzw-t1" tabindex="-1">¿En qué negocio quieres ver el demo?</h1>
+    <h1 class="mzw-title" id="mzw-t1" tabindex="-1">¿En qué negocio quieres ver la demo?</h1>
     <p class="mzw-sub" id="mzw-s1">Abrimos el sistema completo con datos de ejemplo de un negocio como el tuyo.</p>
     <div class="mzw-cards mzw-cards-4" role="group" aria-labelledby="mzw-t1" aria-describedby="mzw-s1">
       <button type="button" class="mzw-card" data-key="rubro" data-val="cafe" aria-pressed="false"><span class="mzw-ic">{{icon:cafe}}</span><span class="mzw-ct"><b>Restaurante pequeño o café</b><span>Mostrador, pocas mesas, para llevar.</span></span><span class="mzw-tick" aria-hidden="true"></span></button>
@@ -57,10 +57,10 @@
   </div>
 
   <div class="mzw-step mzw-result" data-step="resultado" hidden>
-    <h1 class="mzw-title" id="mzw-tr" tabindex="-1">Tu demo está listo</h1>
+    <h1 class="mzw-title" id="mzw-tr" tabindex="-1">Tu demo está lista</h1>
     <p class="mzw-lede">Para un negocio como el tuyo te recomendamos el plan <b id="mzw-rec">Crece: Bs {{precio:plan_crece}} al mes</b>. 0 % de comisión. Instalación única de Bs {{precio:install}}.</p>
     <p class="mzw-why" id="mzw-why"></p>
-    <div class="mzw-chips" role="group" aria-label="Plan del demo">
+    <div class="mzw-chips" role="group" aria-label="Plan de la demo">
       <button type="button" class="mzw-chip" data-plan="arranca" data-name="Arranca" data-price="{{precio:plan_arranca}}" aria-pressed="false"><b>Arranca</b> <span>· Bs {{precio:plan_arranca}}</span><small class="mzw-rec-tag">Recomendado</small></button>
       <button type="button" class="mzw-chip" data-plan="crece" data-name="Crece" data-price="{{precio:plan_crece}}" aria-pressed="false"><b>Crece</b> <span>· Bs {{precio:plan_crece}}</span><small class="mzw-rec-tag">Recomendado</small></button>
       <button type="button" class="mzw-chip" data-plan="escala" data-name="Escala" data-price="{{precio:plan_escala}}" aria-pressed="false"><b>Escala</b> <span>· Bs {{precio:plan_escala}}</span><small class="mzw-rec-tag">Recomendado</small></button>

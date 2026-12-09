@@ -101,7 +101,7 @@ test("menu: top bar plan label and the sales message", () => {
   assert.equal(shell.bs(350000), "Bs 3.500");
   const href = shell.waLink("Restaurante con salón", "Crece");
   assert.ok(href.startsWith("https://wa.me/59162506518?text="));
-  assert.equal(decodeURIComponent(href.split("text=")[1]), "Hola, vi el demo de restaurante con salón con el plan Crece y quiero hablar con alguien del equipo.");
+  assert.equal(decodeURIComponent(href.split("text=")[1]), "Hola, vi la demo de restaurante con salón con el plan Crece y quiero hablar con alguien del equipo.");
 });
 
 test("plan switch: Escala shows 3 venues, Noche keeps 2 when it had several, the rest 1", () => {
@@ -121,6 +121,13 @@ test("open params are normalised: unknown plan → crece, venues 1..3, name lett
   assert.equal(shell.normalize({ name: "x".repeat(60) }).name.length, 40);
   assert.equal(shell.normalize({ template: "../x" }).template, "restaurante");
   assert.equal(shell.normalize({ name: null }).name, "", "the wizard sends null when there is no name");
+});
+
+test("open params keep the direct opening's line (?abrir=1) as plain text, 160 max; nothing else becomes one", () => {
+  const line = "Así se ve Mezzita en una pizzería: pedidos por WhatsApp, carta web, caja y cocina.";
+  assert.equal(shell.normalize({ template: "pizzeria", intro: line }).intro, line);
+  assert.equal(shell.normalize({ intro: "x".repeat(200) }).intro.length, 160);
+  for (const intro of [undefined, null, "", "   ", 42, {}]) assert.equal("intro" in shell.normalize({ intro }), false, String(intro));
 });
 
 test("guest layers frame the venue site (design §6): hero, #carta, mesa, reservar, evento; app pages as fallback", async () => {
@@ -522,7 +529,7 @@ test("backend: L2/L3 error codes map to the Spanish lines; play refusals stay in
   }
   assert.equal(api.DemoError("demo_full", 503).message, "Hay muchas demos abiertas. Prueba en un minuto.");
   assert.equal(api.DemoError("demo_disabled", 404).message, "La demo no está disponible en este momento.");
-  assert.equal(api.DemoError("rate_limited", 429).message, "Abriste muchas demos seguidas. Prueba en unos minutos.");
+  assert.equal(api.DemoError("rate_limited", 429).message, "Se abrieron muchas demos desde tu conexión en poco tiempo. Prueba de nuevo en unos minutos.");
   assert.equal(api.DemoError("conversation_stopped", 409).expired, false);
   assert.equal(api.planKey({ plan: { key: "crece", name: "Crece" } }), "crece");
   assert.equal(api.planKey({ plan: "escala" }), "escala");

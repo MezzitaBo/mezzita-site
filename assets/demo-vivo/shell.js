@@ -246,7 +246,7 @@
   }
 
   function waLink(label, planName) {
-    var t = 'Hola, vi el demo de ' + String(label || 'un negocio').toLowerCase() + ' con el plan ' + planName +
+    var t = 'Hola, vi la demo de ' + String(label || 'un negocio').toLowerCase() + ' con el plan ' + planName +
       ' y quiero hablar con alguien del equipo.';
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t);
   }
@@ -259,6 +259,8 @@
     var name = String(p.name || '').replace(/[^\p{L}\p{N} .'&-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
     var out = { template: template, plan: plan, venues: venues, name: name };
     if (p.prices && typeof p.prices === 'object') out.prices = p.prices;
+    // one line over the spinner while it builds (the wizard's direct opening, ?abrir=1): plain text, escaped on output
+    if (typeof p.intro === 'string' && p.intro.trim()) out.intro = p.intro.trim().slice(0, 160);
     return out;
   }
 
@@ -325,7 +327,8 @@
     D.documentElement.classList.toggle('mz-demo-phone', !isWide());
     if (vivo()) D.documentElement.classList.add('mz-vivo');
     h.innerHTML = '<div class="mzd" data-state="building" data-layout="' + (isWide() ? 'wide' : 'phone') + '">' +
-      '<div class="mzd-building" role="status"><span class="mzd-spin" aria-hidden="true"></span><p>' + BUILDING + '</p>' +
+      '<div class="mzd-building" role="status">' + (params.intro ? '<p class="mzd-intro">' + esc(params.intro) + '</p>' : '') +
+      '<span class="mzd-spin" aria-hidden="true"></span><p>' + BUILDING + '</p>' +
       '<small>Datos de ejemplo. Nada de lo que hagas aquí llega a un negocio real ni envía mensajes.</small></div></div>';
     S.root = h.firstChild;
     try { root.scrollTo(0, 0); } catch (e) { /* jsdom */ }
@@ -466,18 +469,23 @@
           '</section>' +
         '</div>' +
         '<div class="mzd-rail" hidden role="region" aria-label="Recorrido"><div class="mzd-rail-bar" aria-hidden="true"><i></i></div><div class="mzd-rail-in">' +
-          '<div class="mzd-rail-tx"><p class="mzd-rail-k"></p><p class="mzd-rail-b" aria-live="polite"></p></div>' +
-          '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost" data-act="tour-exit">Explorar por mi cuenta</button>' +
-          '<button type="button" class="btn btn-primary" data-act="tour-next">Siguiente</button></div></div></div>' +
+          '<div class="mzd-rail-tx"><div class="mzd-rail-hd"><p class="mzd-rail-k"></p>' +
+            '<button type="button" class="mzd-link mzd-rail-more" data-act="tour-more" aria-expanded="false" hidden>Ver más</button>' +
+            '<button type="button" class="mzd-x mzd-rail-x" data-act="tour-exit" aria-label="Explorar por mi cuenta">' + icon('close') + '</button></div>' +
+            '<p class="mzd-rail-b" aria-live="polite"></p></div>' +
+          '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost mzd-rail-sheet" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
+          '<a class="btn btn-primary mzd-mwant mzd-rail-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a>' +
+          '<button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
+          '<button type="button" class="btn btn-primary mzd-rail-next" data-act="tour-next">Siguiente</button></div></div></div>' +
         '<div class="mzd-toast" role="status" aria-live="polite" hidden></div>' +
       '</div>' +
-      '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Demo</span></button>' +
+      '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
         '<a class="btn btn-primary mzd-mwant" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
-      '<div class="mzd-sheet" hidden role="dialog" aria-modal="true" aria-label="Demo">' +
+      '<div class="mzd-sheet" hidden role="dialog" aria-modal="true" aria-label="Guía">' +
         '<div class="mzd-sheet-card">' +
           '<div class="mzd-sheet-hd"><div><b>' + esc(venue) + '</b><small>' + planHtml(p) + ' <button type="button" class="mzd-link" data-act="plans">Cambiar</button></small></div>' +
             '<button type="button" class="mzd-x" data-act="sheet-close" aria-label="Cerrar">' + icon('close') + '</button></div>' +
-          '<div class="mzd-sheet-acts"><button type="button" class="mzd-ghost" data-act="guide">Guía</button><button type="button" class="mzd-ghost" data-act="restart">Reiniciar</button>' +
+          '<div class="mzd-sheet-acts"><button type="button" class="mzd-ghost" data-act="guide">Recorridos</button><button type="button" class="mzd-ghost" data-act="restart">Reiniciar</button>' +
             '<a class="btn btn-primary" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
           '<nav class="mzd-sheet-menu" aria-label="Qué ver en la demo">' + menuHtml(S.menu, true) + '</nav>' +
           '<p class="mzd-sheet-ft"><button type="button" class="mzd-ghost" data-act="exit">Salir de la demo</button></p>' +
@@ -696,6 +704,7 @@
     else if (act === 'full') full(t.getAttribute('data-pane'));
     else if (act === 'tour-next' && S.tour) S.tour.next();
     else if (act === 'tour-exit' && S.tour) S.tour.exit();
+    else if (act === 'tour-more') more(!$('.mzd-rail').classList.contains('is-more'));
   }
 
   function choose(key) {
@@ -884,6 +893,7 @@
     S.root.setAttribute('data-layout', wide ? 'wide' : 'phone');
     D.documentElement.classList.toggle('mz-demo-phone', !wide);
     if (S.sb && was !== S.root.getAttribute('data-layout') && S.team) showTeam(S.team, true);
+    if (S.tour && S.tour.active) more($('.mzd-rail').classList.contains('is-more')); // re-measure, keep it open or folded
     scale();
   }
 
@@ -963,7 +973,7 @@
       (p.price_cents != null ? ' (' + bs(p.price_cents) + ' al mes)' : '') + '.</span></div>' +
       '<button type="button" class="mzd-x" data-act="modal-close" aria-label="Cerrar">' + icon('close') + '</button></div>' +
       '<div class="mzd-mf"><button type="button" class="mzd-ghost" data-act="modal-close">Ahora no</button>' +
-      (p.key ? '<button type="button" class="btn btn-primary" data-plan="' + esc(p.key) + '">Ver el demo con ' + esc(p.name) + '</button>' : '') + '</div>',
+      (p.key ? '<button type="button" class="btn btn-primary" data-plan="' + esc(p.key) + '">Ver la demo con ' + esc(p.name) + '</button>' : '') + '</div>',
     { label: it.label });
   }
 
@@ -1142,6 +1152,7 @@
     $('.mzd-rail-b').innerHTML = step.text; // our own strings; the venue name inside is escaped (availableTours)
     $('.mzd-rail-bar i').style.transform = 'scaleX(' + ((i + 1) / n) + ')';
     $('[data-act="tour-next"]').textContent = i === n - 1 ? 'Terminar' : 'Siguiente';
+    more(false);
     if (step.guest) showGuest(step.guest === 'entry' ? 'entry' : step.guest, null, true);
     if (step.team) {
       showTeam(step.team, true);
@@ -1179,8 +1190,23 @@
     if (!r) return;
     r.hidden = !show;
     S.root.setAttribute('data-tour', show ? 'on' : 'off');
-    // on phones the rail sits in the page flow: toasts stay above it
-    S.root.style.setProperty('--rail-h', show ? r.offsetHeight + 'px' : '0px');
+    railH();
+  }
+  // on phones the rail sits in the page flow: toasts stay above it
+  function railH() {
+    var r = $('.mzd-rail');
+    S.root.style.setProperty('--rail-h', r && !r.hidden ? r.offsetHeight + 'px' : '0px');
+  }
+
+  /** On phones a step's text shows two lines; «Ver más» opens the rest (only when there is more). */
+  function more(open) {
+    var r = $('.mzd-rail'), b = $('.mzd-rail-b'), m = $('.mzd-rail-more');
+    if (!r || !m) return;
+    r.classList.toggle('is-more', open);
+    m.textContent = open ? 'Ver menos' : 'Ver más';
+    m.setAttribute('aria-expanded', String(open));
+    m.hidden = !open && !(S.root.getAttribute('data-layout') === 'phone' && b.scrollHeight > b.clientHeight + 1);
+    railH();
   }
 
   return {

@@ -2,6 +2,8 @@
    Cuatro pasos y un resultado; al final llama a window.MezzitaDemo.open({template, plan, venues, name}),
    que vive en shell.js (carril L6) y dibuja el demo en <div id="demo-vivo">.
    Enlace para ventas: /demo/?rubro=pizzeria&plan=crece&locales=1&nombre=... salta los pasos respondidos.
+   Con &abrir=1 (el enlace que manda Sofía, agente.json «demo») no hay pasos: arma el demo del rubro con su plan
+   (mapping.js quickOpen) apenas carga la página. Solo en la primera carga (sin #paso en la URL): recargar no arma otro.
    Atrás y adelante del navegador recorren los pasos sin perder respuestas. */
 (function () {
   'use strict';
@@ -112,7 +114,47 @@
     var t2 = $('#mzw-t2');
     if (!t2.hasAttribute('data-default')) t2.setAttribute('data-default', t2.textContent);
     t2.textContent = A.rubro === 'foodtruck' ? t2.getAttribute('data-truck') : t2.getAttribute('data-default');
+    var skip = $('[data-skip]'), en = M.rubroEn(A.rubro);
+    if (!skip.hasAttribute('data-default')) skip.setAttribute('data-default', skip.textContent);
+    skip.textContent = en ? 'Saltar y ver la demo de ' + en : skip.getAttribute('data-default');
   }
+
+  /* La barra fija de WhatsApp del sitio (.mbar, solo en el celular) se esconde mientras el botón propio del asistente
+     («Siguiente», «Abrir mi demo») está en pantalla, para que no se apilen sobre los planes; vuelve en los pasos sin
+     botón, con el demo abierto (shell.css la esconde aparte) y al llegar a la sección de cierre (o pasarla).
+     Dueño: un botón de WhatsApp a un toque, siempre. Mientras la barra no está, al lado de esos botones va un cuadrado
+     verde (.mzw-wa) con el mismo enlace de la barra: mismo mensaje y Código socio. Así sigue valiendo «no se quita ningún
+     botón de WhatsApp». */
+  var after = document.querySelector('.mzw-after'), raf = 0;
+  function ownCta() {
+    // llegó a la sección de cierre cuando su borde pasa el 65 % de la pantalla (no cuando apenas asoma abajo), y sigue
+    // contando más abajo, en el pie. Se mide la posición en cada scroll: un salto directo al pie no pasa por la sección
+    // y un IntersectionObserver no se enteraría (la pantalla quedaría sin botón).
+    var afterSeen = !!after && after.getBoundingClientRect().top < window.innerHeight * 0.65;
+    var s = !root.hidden && cur != null && screen(cur);
+    var own = !!(s && s.querySelector('[data-next],[data-open]')) && !afterSeen;
+    document.documentElement.classList.toggle('mzw-own-cta', own);
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; ownCta(); }); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  function waHref() {
+    var a = document.querySelector('.mbar a[href]'); // site.js (defer) le pone el mensaje y el Código socio
+    return (a && a.href) || 'https://wa.me/59162506518';
+  }
+  var waIcon = document.querySelector('.wa-float svg');
+  $$('.mzw-actions').forEach(function (row) {
+    if (!row.querySelector('[data-next],[data-open]')) return;
+    var a = document.createElement('a');
+    a.className = 'mzw-wa';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Escribir por WhatsApp');
+    a.href = waHref();
+    if (waIcon) a.appendChild(waIcon.cloneNode(true));
+    a.addEventListener('click', function () { a.href = waHref(); });
+    row.insertBefore(a, row.firstChild);
+  });
 
   function paintResult() {
     var r = M.mapAnswers(A, chosen);
@@ -143,6 +185,7 @@
     $('.mzw-foot [data-back]').hidden = !(at > 0);
     $('#mzw-e3').hidden = true;
     paintCards();
+    ownCta();
     if (id === 'resultado') paintResult();
 
     if (id !== 'armando') {
@@ -219,6 +262,7 @@
     building = 0;
     opened = true;
     root.hidden = true;
+    ownCta();
     if (!(history.state && history.state.mzw === 'demo')) history.pushState({ mzw: 'demo', i: ++pos }, '', url('#demo'));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -229,6 +273,10 @@
     opened = false;
     root.hidden = false;
     show('resultado', mode || 'replace');
+  }
+  /** quickOpen() → los parámetros de openDemo. */
+  function quick(q) {
+    return { template: q.template, plan: q.plan, venues: q.venues, name: nombre.trim() || null, intro: q.intro };
   }
   function openDemo(params, resume) {
     last = params;
@@ -242,7 +290,7 @@
     if (!D || typeof D.open !== 'function') return fail();
     try {
       res = resume && typeof D.resume === 'function' ? D.resume()
-        : D.open({ template: params.template, plan: params.plan, venues: params.venues, name: params.name });
+        : D.open({ template: params.template, plan: params.plan, venues: params.venues, name: params.name, intro: params.intro });
     } catch (e) { return fail(e); }
     if (res && typeof res.then === 'function') {
       res.then(function () { if (turn === building) hideWizard(); }, function (e) { if (turn === building) fail(e); });
@@ -266,7 +314,7 @@
       return next();
     }
     if (t.hasAttribute('data-back')) return back();
-    if (t.hasAttribute('data-skip')) return openDemo({ template: 'restaurante', plan: 'crece', venues: 1, name: null });
+    if (t.hasAttribute('data-skip')) return openDemo(quick(M.quickOpen({ rubro: A.rubro, locales: A.locales }) || M.quickOpen({ rubro: 'restaurante' })));
     if (t.hasAttribute('data-retry')) return last && openDemo(last);
     if (t.hasAttribute('data-open')) {
       if (!checkName()) return input.focus();
@@ -315,8 +363,13 @@
   var start = idFromHash(location.hash);
   var D0 = demo(), saved = null;
   try { saved = D0 && typeof D0.saved === 'function' ? D0.saved() : null; } catch (e) {}
-  show(saved ? 'resultado' : start ? reachable(start) : firstOpen(), 'init');
+  // ?abrir=1 en la primera carga: sin pasos. Las respuestas quedan como las del enlace de ventas (un local y el plan),
+  // así al salir del demo vuelve al resultado con ese plan marcado.
+  var fast = !saved && !start && M.wantsOpen(new URLSearchParams(location.search)) ? M.quickOpen(A) : null;
+  if (fast) { A.locales = fast.locales; A.plan = fast.plan; A = M.normalize(A); }
+  show(saved || fast ? 'resultado' : start ? reachable(start) : firstOpen(), 'init');
   history.replaceState({ mzw: cur, i: 0 }, '', url(hashFor(cur)));
   // Un demo vivo de esta pestaña (recarga): se reabre sin volver a preguntar.
   if (saved) openDemo(saved, true);
+  else if (fast) openDemo(quick(fast));
 })();

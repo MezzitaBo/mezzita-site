@@ -76,7 +76,7 @@
   }
 
   Phone.prototype.intro = function () {
-    return '<p class="mzp-day">Hoy</p><p class="mzp-sys">Chats de ejemplo, en vivo: tus clientes escriben solos. Nada sale a ningún número.</p>';
+    return '<p class="mzp-day">Hoy</p><p class="mzp-sys">Chats y respuestas de ejemplo, en vivo: tus clientes escriben solos. Nada sale a ningún número.</p>';
   };
 
   /** The chats that have written so far ([{conv, guest_name, stage, last_at}]). */
