@@ -121,18 +121,40 @@
 
   /* La barra fija de WhatsApp del sitio (.mbar, solo en el celular) se esconde mientras el botón propio del asistente
      («Siguiente», «Abrir mi demo») está en pantalla, para que no se apilen sobre los planes; vuelve en los pasos sin
-     botón, con el demo abierto (shell.css la esconde aparte) y al llegar a la sección de cierre. */
-  var after = document.querySelector('.mzw-after'), afterSeen = false;
+     botón, con el demo abierto (shell.css la esconde aparte) y al llegar a la sección de cierre (o pasarla).
+     Dueño: un botón de WhatsApp a un toque, siempre. Mientras la barra no está, al lado de esos botones va un cuadrado
+     verde (.mzw-wa) con el mismo enlace de la barra: mismo mensaje y Código socio. Así sigue valiendo «no se quita ningún
+     botón de WhatsApp». */
+  var after = document.querySelector('.mzw-after'), raf = 0;
   function ownCta() {
+    // llegó a la sección de cierre cuando su borde pasa el 65 % de la pantalla (no cuando apenas asoma abajo), y sigue
+    // contando más abajo, en el pie. Se mide la posición en cada scroll: un salto directo al pie no pasa por la sección
+    // y un IntersectionObserver no se enteraría (la pantalla quedaría sin botón).
+    var afterSeen = !!after && after.getBoundingClientRect().top < window.innerHeight * 0.65;
     var s = !root.hidden && cur != null && screen(cur);
     var own = !!(s && s.querySelector('[data-next],[data-open]')) && !afterSeen;
     document.documentElement.classList.toggle('mzw-own-cta', own);
   }
-  if (after && typeof IntersectionObserver === 'function') {
-    // llegó a la sección de cierre cuando su borde pasa el 65 % de la pantalla (no cuando apenas asoma abajo)
-    new IntersectionObserver(function (es) { afterSeen = es[es.length - 1].isIntersecting; ownCta(); },
-      { rootMargin: '0px 0px -35% 0px' }).observe(after);
+  function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; ownCta(); }); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  function waHref() {
+    var a = document.querySelector('.mbar a[href]'); // site.js (defer) le pone el mensaje y el Código socio
+    return (a && a.href) || 'https://wa.me/59162506518';
   }
+  var waIcon = document.querySelector('.wa-float svg');
+  $$('.mzw-actions').forEach(function (row) {
+    if (!row.querySelector('[data-next],[data-open]')) return;
+    var a = document.createElement('a');
+    a.className = 'mzw-wa';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Escribir por WhatsApp');
+    a.href = waHref();
+    if (waIcon) a.appendChild(waIcon.cloneNode(true));
+    a.addEventListener('click', function () { a.href = waHref(); });
+    row.insertBefore(a, row.firstChild);
+  });
 
   function paintResult() {
     var r = M.mapAnswers(A, chosen);

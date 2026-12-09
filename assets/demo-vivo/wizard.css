@@ -97,9 +97,15 @@
 
 /* en el celular «Siguiente» y «Abrir mi demo» se quedan pegados abajo. Mientras están en pantalla, wizard.js pone
    html.mzw-own-cta y la barra fija de WhatsApp del sitio se esconde (las dos juntas tapaban los planes a 375×667); en
-   los pasos sin botón y al llegar a la sección de cierre vuelve, y el botón se queda justo encima de ella */
+   los pasos sin botón y al llegar a la sección de cierre vuelve, y el botón se queda justo encima de ella.
+   Dueño: WhatsApp siempre a un toque. Sin la barra, un cuadrado verde (.mzw-wa, mismo enlace que la barra) va a la
+   izquierda del botón: sigue valiendo «no se quita ningún botón de WhatsApp» */
+.mzw-wa{display:none}
 @media (max-width:640px){
   .mzw-step .mzw-actions{position:sticky;bottom:calc(5.4rem + env(safe-area-inset-bottom,0px));z-index:5;margin:0 -16px;padding:.7rem 16px .5rem;background:linear-gradient(to top,var(--paper) 72%,rgba(244,243,238,0))}
   html.mzw-own-cta .mbar{display:none}
-  html.mzw-own-cta .mzw-step .mzw-actions{bottom:0;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px))}
+  html.mzw-own-cta .mzw-step .mzw-actions{bottom:0;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;gap:.6rem}
+  html.mzw-own-cta .mzw-step .mzw-actions .btn{flex:1;width:auto;min-width:0}
+  html.mzw-own-cta .mzw-wa{display:grid;place-items:center;flex:none;align-self:stretch;width:3.6rem;min-height:44px;border-radius:16px;background:linear-gradient(180deg,#3CE37A,var(--wa) 50%,#1DB954);color:#07331F;border:1.5px solid var(--wa-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),.25rem .25rem 0 var(--ink)}
+  html.mzw-own-cta .mzw-wa svg{width:26px;height:26px}
 }
