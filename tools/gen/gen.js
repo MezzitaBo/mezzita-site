@@ -128,7 +128,7 @@ const CONTRATO = page(`
 <li>Reseñas: QR imprimible para el mostrador que lleva a las reseñas de Google del local, y mensaje por WhatsApp con el enlace después de la comida a todos los clientes finales que dieron permiso, sin premios ni filtros.</li>
 <li>Cambios de carta ilimitados desde el panel, más los cambios hechos por Mezzita que indica el plan (sección 3), cada uno en 1 día hábil.</li>
 <li>Reporte mensual de una página y soporte por WhatsApp con una persona.</li>
-<li><b>Crece</b> suma que la mesa pague su cuenta desde el celular, con confirmación de la caja, y reservas desde un enlace en el menú web. <b>Escala</b> suma hasta 3 sucursales con menú central y caja consolidada, reporte avanzado, factura electrónica del SIN mediante un proveedor certificado que se cobra aparte al costo, y gerente de cuenta con revisión mensual de 30 minutos y soporte prioritario.</li></ul>
+<li><b>Crece</b> suma que la mesa pague su cuenta desde el celular, con confirmación de la caja, y reservas desde un enlace en el menú web. <b>Escala</b> suma ${PRECIOS.escala_locales} sucursales con menú central y caja consolidada, reporte avanzado, factura electrónica del SIN mediante un proveedor certificado que se cobra aparte al costo, y gerente de cuenta con revisión mensual de 30 minutos y soporte prioritario.</li></ul>
 <p><b>No incluido:</b> gestión de la ficha de Google Maps del cliente (Mezzita no entra a su cuenta de Google ni la configura; entrega el QR de reseñas y el enlace del menú con un video de cómo ponerlos), impresora térmica, repartidores, impresión de QR y acrílicos, factura electrónica en Arranca y Crece (se cotiza aparte), conectores a POS o contabilidad (se cotizan aparte), fotos de estudio con IA (opcional, 585 Bs por 15 platos), anuncios y redes sociales.</p>
 <h2>3. Precio</h2>
 <table style="width:100%;border-collapse:collapse;font-size:9.5pt" border="1" cellpadding="8">
@@ -141,7 +141,7 @@ const CONTRATO = page(`
 <ul style="margin-top:6px"><li>Los precios son en bolivianos e incluyen IVA.</li>
 <li>Mezzita no cobra comisión por pedido: 0 % en la mesa, en el mostrador, para llevar y a domicilio. El cliente final paga con el QR del banco del local o en efectivo; el dinero va directo a la cuenta del local y su caja confirma cada pago en el panel.</li>
 <li>Promociones por WhatsApp: solo a clientes finales que dieron permiso al pedir. Recargas a ${PRECIOS.wa_msg} Bs por mensaje entregado, en paquetes de ${PRECIOS.wa_pack_msgs} (${PRECIOS.wa_pack} Bs). El saldo vencido o no usado no se devuelve.</li>
-<li>Sucursales: cada sucursal adicional paga ${PRECIOS.install_extra} Bs de instalación. En Arranca y Crece, cada sucursal paga además su propia mensualidad. Escala incluye hasta 3 sucursales en una sola mensualidad.</li></ul>
+<li>Sucursales: cada sucursal adicional paga ${PRECIOS.install_extra} Bs de instalación. En Arranca y Crece, cada sucursal paga además su propia mensualidad. Escala incluye ${PRECIOS.escala_locales} sucursales en su mensualidad y cada sucursal extra suma ${PRECIOS.escala_extra} Bs al mes.</li></ul>
 <h2>4. Contrato de 12 meses e «Instalación de vuelta»</h2>
 <ul><li>Si el cliente elige la modalidad de 12 meses, el servicio incluye un dominio .com propio, registrado a nombre del cliente.</li>
 <li>Desde el mes 13, Mezzita aplica un crédito de hasta ${PRECIOS.credit_month} Bs por mes en la mensualidad, hasta que la suma de los créditos cubra la instalación pagada. El último mes, el crédito es solo el saldo que falte.</li>

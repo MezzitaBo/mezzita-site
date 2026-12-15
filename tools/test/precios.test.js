@@ -80,3 +80,20 @@ test('no page under src/ (blog excluded) keeps the old Arranca/Crece prices', ()
     assert.doesNotMatch(read(f), /Arranca 400|Crece 600|desde 400 Bs/i, f);
   }
 });
+
+test('Escala includes 2 branches; each extra branch adds 450 Bs a month (owner, 2026-12-15)', () => {
+  assert.equal(precios.escala_locales, '2');
+  assert.equal(precios.escala_extra, '450');
+  assert.equal(precios.escala_extra_num, 450);
+  const C = require('../../assets/calculadora.js');
+  assert.equal(C.PLANS.cadena.mes, Number(precios.plan_escala));
+  assert.equal(C.PLANS.cadena.incl, Number(precios.escala_locales));
+  assert.equal(C.PLANS.cadena.extra, precios.escala_extra_num);
+  assert.equal(C.cost('cadena', { ped: 900, ticket: 55, suc: 1 }).mensual, 900);
+  assert.equal(C.cost('cadena', { ped: 900, ticket: 55, suc: 2 }).mensual, 900);
+  assert.equal(C.cost('cadena', { ped: 900, ticket: 55, suc: 3 }).mensual, 1350);
+  assert.equal(C.cost('cadena', { ped: 900, ticket: 55, suc: 5 }).mensual, 2250);
+  for (const f of ['src/02-planes.html', 'src/10-funciones.html', 'src/_partials/planes-cards.html', 'src/11-terminos.html', 'src/04-demo.html', 'assets/calculadora.js', 'assets/demo-vivo/mapping.js', 'tools/gen/gen.js', 'build.py']) {
+    assert.doesNotMatch(read(f), /hasta 3 sucursales|Hasta <b>3 sucursales|hasta 3 en la misma|Hasta 3 locales|incluye hasta 3/i, f);
+  }
+});

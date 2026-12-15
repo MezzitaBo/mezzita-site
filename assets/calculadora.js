@@ -5,16 +5,15 @@
   var PLANS = {
     esencial: {n: 'Arranca', mes: 450, perSuc: true},
     salon: {n: 'Crece', mes: 600, perSuc: true},
-    cadena: {n: 'Escala', mes: 900, perSuc: false}
+    cadena: {n: 'Escala', mes: 900, perSuc: false, incl: 2, extra: 450}  /* 2 sucursales incluidas; cada extra, 450 Bs al mes (precios.json escala_*) */
   };
   /* La instalación viene del HTML (data-install y data-install-extra, que salen de src/_data/precios.json):
      la primera sucursal paga la instalación completa y cada sucursal adicional, un monto fijo. */
-  var SETUP = 0, SETUP_EXTRA = 0, MAX_SUC_CADENA = 3;
+  var SETUP = 0, SETUP_EXTRA = 0;
   /* Costo de un plan. v: {ped, ticket, com, suc}. Devuelve null si el plan no sirve para esos números. */
   function cost(k, v){
     var P = PLANS[k], suc = Math.max(1, v.suc || 1);
-    if(!P.perSuc && suc > MAX_SUC_CADENA) return null;
-    var mensual = P.mes * (P.perSuc ? suc : 1);
+    var mensual = P.perSuc ? P.mes * suc : P.mes + P.extra * Math.max(0, suc - P.incl);
     return {k: k, n: P.n, mensual: mensual, ventas: v.ped * v.ticket, total: mensual};
   }
   function calc(v, plan){
@@ -53,7 +52,7 @@
       fields: F('ped', 'ticket', 'com'), d: {ped: 200, ticket: 60}},
     bar: {intro: 'Un bar vende sobre todo en mesa. Cuenta solo lo que sale para llevar o por delivery.', note: 'En la mesa también es 0 %: pagan con el QR de tu banco o en efectivo, y la plata va directo a tu cuenta.',
       fields: F('ped', 'ticket', 'com'), d: {ped: 40, ticket: 70}},
-    franquicia: {intro: 'Pon el total de todas tus sucursales y cuántas son.', note: 'Escala cubre hasta 3 sucursales con una sola mensualidad. En Arranca y Crece cada sucursal paga su propia mensualidad. En todos los planes, cada sucursal extra paga ' + SETUP_EXTRA.toLocaleString('es-BO') + ' Bs de instalación.',
+    franquicia: {intro: 'Pon el total de todas tus sucursales y cuántas son.', note: 'Escala incluye 2 sucursales en su mensualidad y cada sucursal extra suma 450 Bs al mes. En Arranca y Crece cada sucursal paga su propia mensualidad. En todos los planes, cada sucursal extra paga ' + SETUP_EXTRA.toLocaleString('es-BO') + ' Bs de instalación.',
       fields: F('ped', 'ticket', 'com', 'suc'), d: {ped: 900, ticket: 55, suc: 3}}
   };
   var key = 'pizzeria', plan = 'auto', vals = {};
@@ -84,14 +83,14 @@
     $('c-total').textContent = fmt(r.app); $('c-year').textContent = fmt(r.app * 12);
     if(!p){
       var P = PLANS[plan];
-      $('c-break').innerHTML = '<div><span>' + P.n + ' no sirve para estos números</span><b class="num">-</b><small>Escala cubre hasta 3 sucursales.</small></div>';
+      $('c-break').innerHTML = '<div><span>' + P.n + ' no sirve para estos números</span><b class="num">-</b><small>Elige otro plan.</small></div>';
       ['c-cost', 'c-net', 'c-months'].forEach(function(id){ $(id).textContent = '-'; });
       $('c-plan').textContent = P.n; $('c-plan-d').textContent = 'elige otro plan o «El que más me conviene»'; $('c-cost-d').textContent = ''; $('c-net').style.color = '#fff';
       return;
     }
     var PL = PLANS[p.k], suc = Math.max(1, v.suc || 1);
     var rows = [
-      ['Mensualidad ' + p.n, p.mensual, PL.perSuc && suc > 1 ? PL.mes.toLocaleString('es-BO') + ' Bs por ' + suc + ' sucursales' : (p.k === 'cadena' && suc > 1 ? 'una sola mensualidad para ' + suc + ' sucursales' : 'pago fijo, con IVA incluido')],
+      ['Mensualidad ' + p.n, p.mensual, PL.perSuc && suc > 1 ? PL.mes.toLocaleString('es-BO') + ' Bs por ' + suc + ' sucursales' : (p.k === 'cadena' && suc > PL.incl ? PL.mes.toLocaleString('es-BO') + ' Bs por ' + PL.incl + ' sucursales y ' + PL.extra + ' Bs por cada una de las ' + (suc - PL.incl) + ' extra' : (p.k === 'cadena' && suc > 1 ? 'una sola mensualidad para ' + suc + ' sucursales' : 'pago fijo, con IVA incluido'))],
       ['Comisión de Mezzita', 0, '0 % sobre ' + fmt(p.ventas) + ' de delivery y recojo, y sobre todo lo que vendes en el local']
     ];
     $('c-break').innerHTML = rows.map(function(x){ return '<div><span>' + x[0] + '</span><b class="num">' + fmt(x[1]) + '</b><small>' + x[2] + '</small></div>'; }).join('');
