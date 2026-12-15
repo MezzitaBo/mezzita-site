@@ -139,7 +139,7 @@ test("menu: nightlife types ask without the free-web line or a plan (no plan on 
 });
 
 test("plan switch: Escala shows 3 venues, Noche keeps 2 when it had several, the rest 1", () => {
-  assert.equal(shell.venuesFor("escala", 1), 3);
+  assert.equal(shell.venuesFor("escala", 1), 2);
   assert.equal(shell.venuesFor("nightlife", 3), 2);
   assert.equal(shell.venuesFor("nightlife", 1), 1);
   assert.equal(shell.venuesFor("crece", 3), 1);

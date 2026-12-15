@@ -22,9 +22,9 @@ test('the owner\'s examples', () => {
     { template: 'foodtruck', plan: 'arranca', venues: 1 });
   // Varios trucks → Escala, cada truck un local.
   assert.deepEqual(pick(map({ rubro: 'foodtruck', locales: 'dos-tres', atiende: ['mostrador'], inventario: 'no' })),
-    { template: 'foodtruck', plan: 'escala', venues: 3 });
+    { template: 'foodtruck', plan: 'escala', venues: 2 });
   assert.deepEqual(pick(map({ rubro: 'foodtruck', locales: 'mas', atiende: ['mostrador'], inventario: 'no' })),
-    { template: 'foodtruck', plan: 'escala', venues: 3 });
+    { template: 'foodtruck', plan: 'escala', venues: 2 });
 });
 
 night('rule 1: discoteca, eventos or «Eventos con entrada» → nightlife', () => {
@@ -47,11 +47,11 @@ test('«Eventos con entrada» only counts where it is offered (bar, restaurante)
   }
 });
 
-test('rule 2: two or more locations → escala with 3 venues', () => {
+test('rule 2: two or more locations → escala with its 2 venues (owner, 2026-12-15)', () => {
   for (const rubro of ['cafe', 'restaurante', 'pizzeria', 'heladeria', 'bar']) {
     for (const locales of ['dos-tres', 'mas']) {
-      assert.deepEqual(pick(map({ rubro, locales, atiende: ['mostrador'], inventario: 'no' })), { template: rubro, plan: 'escala', venues: 3 });
-      assert.deepEqual(pick(map({ rubro, locales, atiende: ['mesas', 'reservas'], inventario: 'receta' })), { template: rubro, plan: 'escala', venues: 3 });
+      assert.deepEqual(pick(map({ rubro, locales, atiende: ['mostrador'], inventario: 'no' })), { template: rubro, plan: 'escala', venues: 2 });
+      assert.deepEqual(pick(map({ rubro, locales, atiende: ['mesas', 'reservas'], inventario: 'receta' })), { template: rubro, plan: 'escala', venues: 2 });
     }
   }
 });
@@ -100,7 +100,7 @@ night('a plan chosen on a chip changes the plan and venues, not the recommendati
   assert.equal(r.recommended, 'crece');
   assert.equal(r.plan, 'arranca');
   assert.equal(r.venues, 1);
-  assert.equal(map(a, 'escala').venues, 3);
+  assert.equal(map(a, 'escala').venues, 2);
   assert.equal(map(a, 'nightlife').venues, 1);
   assert.equal(map({ ...a, locales: 'dos-tres' }, 'nightlife').venues, 2);
   assert.equal(map({ ...a, locales: 'dos-tres' }, 'crece').venues, 1);
@@ -198,8 +198,8 @@ test('direct opening: the line names each rubro with its article', () => {
 });
 
 test('direct opening: ?plan= wins, several locations open Escala with 3 venues, unknown or missing rubro → none', () => {
-  assert.deepEqual(pick(M.quickOpen({ rubro: 'cafe', plan: 'escala' })), { template: 'cafe', plan: 'escala', venues: 3 });
-  assert.deepEqual(pick(M.quickOpen({ rubro: 'pizzeria', locales: 'dos-tres' })), { template: 'pizzeria', plan: 'escala', venues: 3 });
+  assert.deepEqual(pick(M.quickOpen({ rubro: 'cafe', plan: 'escala' })), { template: 'cafe', plan: 'escala', venues: 2 });
+  assert.deepEqual(pick(M.quickOpen({ rubro: 'pizzeria', locales: 'dos-tres' })), { template: 'pizzeria', plan: 'escala', venues: 2 });
   assert.equal(M.quickOpen({ rubro: 'pizzeria', locales: 'mas' }).locales, 'mas');
   assert.equal(M.quickOpen({ rubro: 'pizzeria', plan: 'nightlife' }).plan, 'crece', 'Noche is off: the rubro plan');
   for (const rubro of [null, '', 'franquicia', 'xx', 'discoteca', 'eventos']) assert.equal(M.quickOpen({ rubro }), null, String(rubro));
