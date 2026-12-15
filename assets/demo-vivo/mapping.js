@@ -26,7 +26,7 @@
   var PLAN_LINE = {
     arranca: 'Menú web, pedidos, caja y WhatsApp para vender desde el primer día.',
     crece: 'Suma mesas con QR, plano de mesas, reservas e inventario por receta.',
-    escala: 'Hasta 3 locales en un solo panel, con su caja y su inventario cada uno.',
+    escala: '2 locales incluidos en un solo panel, con su caja y su inventario cada uno. Cada local extra suma 450 Bs al mes.',
     nightlife: 'Entradas, puerta, manillas con saldo y mesas VIP en el mismo panel que tu barra.'
   };
 
