@@ -1,7 +1,7 @@
 /* Mezzita · demo en vivo: respuestas del asistente → plantilla, plan, locales y el porqué.
    Función pura (sin DOM). Reglas de docs/demo-vivo.md §2, en orden; gana la primera que aplica:
    1. discoteca, eventos, o «Eventos con entrada» → nightlife (2 locales si tiene varios).
-   2. «Dos o tres» o «Más de tres» locales → escala, 3 locales.
+   2. «Dos o tres» o «Más de tres» locales → escala, 2 locales (los que incluye desde 2026-12-15).
    3. mesas o reservas, o lleva inventario → crece.
    4. si no → arranca.
    Un plan elegido a mano (chip o ?plan=) reemplaza al recomendado. */
@@ -57,7 +57,7 @@
   }
 
   function venuesFor(plan, multi) {
-    if (plan === 'escala') return 3;
+    if (plan === 'escala') return 2;
     if (plan === 'nightlife') return multi ? 2 : 1;
     return 1;
   }

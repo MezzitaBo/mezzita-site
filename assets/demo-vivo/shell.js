@@ -238,9 +238,9 @@
     return fresh.length;
   };
 
-  /** Venues when the visitor switches plan (§2 mapping: Escala shows 3; Nightlife keeps 2 when it had several). */
+  /** Venues when the visitor switches plan (§2 mapping: Escala shows its 2; Nightlife keeps 2 when it had several). */
   function venuesFor(plan, current) {
-    if (plan === 'escala') return 3;
+    if (plan === 'escala') return 2;
     if (plan === 'nightlife') return (current || 1) > 1 ? 2 : 1;
     return 1;
   }
