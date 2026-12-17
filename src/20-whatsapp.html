@@ -1,5 +1,5 @@
-<!--{"title":"Tu asistente de WhatsApp con IA · Mezzita","desc":"Un asistente con IA contesta en el WhatsApp de tu local con tu carta y tus precios, y arma pedidos. Tu número sigue en tu WhatsApp Business. Nada entra a cocina hasta que tu equipo acepta.","path":"/whatsapp/","nav":"whatsapp","scripts":["features.js"],"css":["capas.css","pages/whatsapp.css"]}-->
-<section class="capa-hero wa-hero"><div class="wrap hero-grid">
+<!--{"title":"Tu asistente de WhatsApp con IA · Mezzita","desc":"Un asistente con IA contesta en el WhatsApp de tu local con tu carta y tus precios, y arma pedidos. Tu número sigue en tu WhatsApp Business. Nada entra a cocina hasta que tu equipo acepta.","path":"/whatsapp/","scripts":["features.js"],"css":["capas.css","pages/whatsapp.css"]}-->
+<section class="wa-hero"><div class="wrap capa-hero">
   <div class="hero-copy">
     <p class="eyebrow">Capa 1 · Tu asistente de WhatsApp</p>
     <h1>El WhatsApp de tu local, atendido <span class="sticker sun">siempre.</span></h1>
@@ -8,10 +8,10 @@
       <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (whatsapp). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu web hoy gratis, sin compromisos</a>
       <a class="btn btn-ghost btn-lg" href="/demo/">Ver la demo <span class="arr">→</span></a>
     </div>
-    <div class="tags hero-tags"><span class="pill">Todos los planes · se enciende cuando tú quieras</span></div>
+    <p class="hero-pill"><span class="plan-pill">Todos los planes · se enciende cuando tú quieras</span></p>
     {{tutorial:pedido-por-whatsapp}}
   </div>
-  <div class="hero-visual">
+  <div class="capa-hero-visual">
     {{captura:whatsapp-chat|Chat de WhatsApp de un cliente con el asistente con IA, visto en el panel de un local de ejemplo|phone}}
   </div>
 </div></section>
@@ -19,19 +19,19 @@
 <section class="sec wa-does" id="que-hace" aria-labelledby="que-hace-h"><div class="wrap">
   <div class="sec-head rv"><h2 id="que-hace-h">Lo que hace. Y lo que <span class="sticker">no</span> hace.</h2></div>
   <div class="does-grid rv">
-    <div class="does">
+    <div class="does-card is-does">
       <h3>Lo que hace</h3>
-      <ul>
+      <ul class="does">
         <li>Responde al momento con tu carta, tus precios, tu horario y tus zonas de envío.</li>
         <li>Arma el pedido con variantes y extras, y le pide al cliente que lo confirme.</li>
-        <li>Toma reservas por chat para que tu equipo las confirme. <span class="plan-tag">Crece y Escala</span></li>
+        <li><span>Toma reservas por chat para que tu equipo las confirme. <span class="plan-pill">Crece y Escala</span></span></li>
         <li>Contesta «¿cómo va mi pedido?» y avisa cuando está listo o cuando salió.</li>
         <li>Le pasa el chat a tu equipo si el cliente pide una persona o si no está seguro.</li>
       </ul>
     </div>
-    <div class="doesnt">
+    <div class="does-card is-doesnt">
       <h3>Lo que no hace</h3>
-      <ul>
+      <ul class="doesnt">
         <li>No inventa precios ni platos: solo lee tu carta.</li>
         <li>No manda nada a cocina: el pedido espera en «Pedidos por confirmar» hasta que tu equipo lo acepta.</li>
         <li>No cambia tu número: sigue en tu WhatsApp Business y lo sigues usando desde tu celular.</li>
@@ -137,9 +137,9 @@
   <div class="sec-head rv" style="margin:0">
     <h2>No es un chat aparte. Es la puerta de tu <span class="sticker sun">caja.</span></h2>
     <ul class="connect">
-      <li><a href="/menu-web/">Lee tu carta del mismo lugar que tu menú web: cambias un precio una vez.<span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="/caja/">El pedido aceptado es un pedido más en tu caja y en tu cocina.<span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="/caja/#cobrar">Si cobras con tu QR, el cliente avisa «ya pagué» en el chat y tu caja lo revisa.<span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="/menu-web/">Lee tu carta del mismo lugar que tu menú web: cambias un precio una vez.</a></li>
+      <li><a href="/caja/">El pedido aceptado es un pedido más en tu caja y en tu cocina.</a></li>
+      <li><a href="/caja/#cobrar">Si cobras con tu QR, el cliente avisa «ya pagué» en el chat y tu caja lo revisa.</a></li>
     </ul>
   </div>
   <ol class="capas-strip rv" aria-label="Las tres piezas de Mezzita">
@@ -149,18 +149,20 @@
   </ol>
 </div></section>
 
-<section class="sec wa-incl"><div class="wrap incl-grid">
-  <div class="incl-col rv">
-    <h2>Lo que necesitas</h2>
-    <ul class="incl">
+<section class="sec wa-incl"><div class="wrap">
+  <h2 class="sr">Lo que necesitas y lo que incluye</h2>
+  <div class="incl rv">
+  <div>
+    <h3>Lo que necesitas</h3>
+    <ul>
       <li>Un número con WhatsApp Business.</li>
       <li>Tu celular a mano unos minutos el día que lo conectamos.</li>
       <li>Tu carta cargada (la cargamos nosotros).</li>
     </ul>
   </div>
-  <div class="incl-col rv">
-    <h2>Lo que incluye tu plan</h2>
-    <ul class="incl">
+  <div>
+    <h3>Lo que incluye tu plan</h3>
+    <ul>
       <li>Tablero de chats y asistente con IA: todos los planes.</li>
       <li>Reservas por WhatsApp: Crece y Escala.</li>
       <li>Avisos de estado del pedido: incluidos.</li>
@@ -168,15 +170,16 @@
     </ul>
     <a class="link" href="/planes/">Ver precios</a>
   </div>
+  </div>
 </div></section>
 
 <section class="sec" id="preguntas" style="padding-top:0"><div class="wrap grid-2">
   <div class="sec-head" style="margin:0"><h2>Preguntas frecuentes</h2></div>
   <div class="faq faq-links">
-    <details><summary>¿Mis clientes tienen que hacer algo distinto?</summary><p>No. Escriben a tu número de siempre y reciben respuesta al momento, con tu carta.</p><a class="link faq-go" href="/demo/">Probar la demo</a></details>
-    <details><summary>¿Puedo responder yo?</summary><p>Sí. Tu equipo toma cualquier chat desde el panel, o tú desde tu celular.</p><a class="link faq-go" href="/funciones/#whatsapp">Ver en funciones</a></details>
-    <details><summary>¿Y si el asistente no sabe algo?</summary><p>Le pasa el chat a tu equipo con una nota. No inventa.</p><a class="link faq-go" href="/funciones/#whatsapp">Ver en funciones</a></details>
-    <details><summary>¿Tiene costo extra?</summary><p>El asistente y los avisos de pedido van en tu plan. Las promociones a tu base usan tu saldo.</p><a class="link faq-go" href="/planes/#no-incluido">Ver lo que no incluye</a></details>
+    <details><summary>¿Mis clientes tienen que hacer algo distinto?</summary><p>No. Escriben a tu número de siempre y reciben respuesta al momento, con tu carta.</p><a class="go" href="/demo/">Probar la demo</a></details>
+    <details><summary>¿Puedo responder yo?</summary><p>Sí. Tu equipo toma cualquier chat desde el panel, o tú desde tu celular.</p><a class="go" href="/funciones/#whatsapp">Ver en funciones</a></details>
+    <details><summary>¿Y si el asistente no sabe algo?</summary><p>Le pasa el chat a tu equipo con una nota. No inventa.</p><a class="go" href="/funciones/#whatsapp">Ver en funciones</a></details>
+    <details><summary>¿Tiene costo extra?</summary><p>El asistente y los avisos de pedido van en tu plan. Las promociones a tu base usan tu saldo.</p><a class="go" href="/planes/#no-incluido">Ver lo que no incluye</a></details>
   </div>
 </div></section>
 
