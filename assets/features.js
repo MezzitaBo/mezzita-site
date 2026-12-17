@@ -34,36 +34,41 @@
     });
   }
 
-  /* ---------------------------------------------------------- WhatsApp con IA */
+  /* ---------------------------------------------------------- WhatsApp con IA
+     El tablero es opcional: sin [data-wa-board] (o sin su tarjeta) solo se anima el chat. */
   each('[data-wa-mock]', function(wa){
     if(reduce) return;
     var chat = wa.querySelector('[data-wa-chat]'), board = wa.querySelector('[data-wa-board]');
+    if(!chat) return;
     var bubs = [].slice.call(chat.querySelectorAll('.bub'));
-    var card = board.querySelector('[data-wa-card]'), note = card.querySelector('[data-wa-note]');
+    if(!bubs.length) return;
+    var card = board && board.querySelector('[data-wa-card]'), note = card && card.querySelector('[data-wa-note]');
+    if(!card || !note) board = card = note = null;
     var stamp = wa.querySelector('[data-wa-stamp]');
     var typing = document.createElement('div');
     typing.className = 'bub them on'; typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
     function slot(st){ return board.querySelector('[data-st="' + st + '"]'); }
-    function counts(){ [].forEach.call(board.querySelectorAll('.wa-col'), function(c){ c.querySelector('.n').textContent = c.querySelector('.wa-slot').children.length; }); }
-    function stage(st, text, quiet){ moveTo(card, slot(st), quiet); note.textContent = text; counts(); }
-    function show(i){ if(typing.parentNode) typing.remove(); bubs[i].classList.add('on'); }
-    function type(i){ chat.insertBefore(typing, bubs[i]); }
+    function counts(){ [].forEach.call(board.querySelectorAll('.wa-col'), function(c){ var n = c.querySelector('.n'), s = c.querySelector('.wa-slot'); if(n && s) n.textContent = s.children.length; }); }
+    function stage(st, text, quiet){ if(!board) return; var s = slot(st); if(s) moveTo(card, s, quiet); note.textContent = text; counts(); }
+    function setNote(text){ if(note) note.textContent = text; }
+    function show(i){ if(typing.parentNode) typing.remove(); if(bubs[i]) bubs[i].classList.add('on'); }
+    function type(i){ if(bubs[i]) chat.insertBefore(typing, bubs[i]); }
     function setStamp(text){ if(!stamp) return; stamp.textContent = text; stamp.classList.toggle('wait', text === 'POR CONFIRMAR'); stamp.style.opacity = '1'; }
-    function reset(){ bubs.forEach(function(b){ b.classList.remove('on'); }); card.classList.add('hide'); if(stamp) stamp.style.opacity = '0'; stage('nuevo', '¿Hacen delivery a Sopocachi?', true); }
+    function reset(){ bubs.forEach(function(b){ b.classList.remove('on'); }); if(card) card.classList.add('hide'); if(stamp) stamp.style.opacity = '0'; stage('nuevo', '¿Hacen delivery a Sopocachi?', true); }
     var steps = [
-      [700, function(){ show(0); card.classList.remove('hide'); }],
+      [700, function(){ show(0); if(card) card.classList.remove('hide'); }],
       [900, function(){ type(1); }],
       [1300, function(){ show(1); stage('conversando', 'Responde la IA'); }],
       [1500, function(){ show(2); }],
       [700, function(){ type(3); }],
-      [1100, function(){ show(3); note.textContent = 'Armando pedido · 2 productos'; }],
+      [1100, function(){ show(3); setNote('Armando pedido · 2 productos'); }],
       [1500, function(){ show(4); }],
       [700, function(){ type(5); }],
       [1300, function(){ show(5); }],
       [1900, function(){ show(6); }],
       [600, function(){ type(7); }],
       [900, function(){ show(7); stage('pedido', 'Pedido 482 · Por confirmar'); setStamp('POR CONFIRMAR'); }],
-      [2200, function(){ setStamp('ACEPTADO'); note.textContent = 'Pedido 482 · Aceptado'; }],
+      [2200, function(){ setStamp('ACEPTADO'); setNote('Pedido 482 · Aceptado'); }],
       [1800, function(){ stage('listo', 'Pedido 482 · Listo'); setStamp('LISTO'); }],
       [1800, function(){ stage('en_camino', 'Pedido 482 · En camino'); setStamp('EN CAMINO'); }],
       [1800, function(){ stage('entregado', 'Pedido 482 · Entregado'); setStamp('ENTREGADO'); }]
@@ -78,7 +83,7 @@
     function pause(){ running = false; clearTimeout(timer); }
     wa.setAttribute('data-anim', '');
     reset();
-    watch(wa.querySelector('[data-wa-chat]').closest('.phone'), function(){ inview = true; play(); }, function(){ inview = false; pause(); });
+    watch(chat.closest('.phone') || chat, function(){ inview = true; play(); }, function(){ inview = false; pause(); });
     document.addEventListener('visibilitychange', function(){ if(document.hidden) pause(); else if(inview) play(); });
   });
 
@@ -133,12 +138,12 @@
     if(reduce) return;
     var pick = c.querySelector('[data-pick]'), n = c.querySelectorAll('[data-count]');
     c.setAttribute('data-anim', '');
-    pick.classList.remove('on');
+    if(pick) pick.classList.remove('on');
     [].forEach.call(n, function(el){ el.textContent = '0'; });
     var seen = false;
     watch(c, function(){
       if(seen) return; seen = true;
-      setTimeout(function(){ pick.classList.add('on'); countUp(n); }, 500);
+      setTimeout(function(){ if(pick) pick.classList.add('on'); countUp(n); }, 500);
     });
   });
 })();

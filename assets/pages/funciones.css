@@ -1,0 +1,35 @@
+/* /funciones/: el catálogo de referencia. Una lista llana por grupo, sin mockups; el plan solo donde el sitio ya lo dice. */
+main{counter-reset:fx}
+
+/* Las tres piezas, arriba */
+.fx-layers{list-style:none;margin:clamp(1.6rem,3vw,2.4rem) 0 1.2rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;counter-reset:capa}
+.fx-layers li{counter-increment:capa}
+.fx-layers a{display:flex;align-items:center;gap:.8rem;height:100%;padding:1rem 1.1rem;border-radius:var(--radius);background:var(--surface);border:2px solid var(--ink);box-shadow:.3rem .3rem 0 var(--ink);color:var(--ink);text-decoration:none;font:700 var(--step-0)/1.25 var(--f-display);letter-spacing:-.01em;transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.fx-layers a::before{content:counter(capa);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:8px;background:var(--sun);border:2px solid var(--ink);font:700 .9rem/1 var(--f-mono)}
+.fx-layers a::after{content:"→";margin-left:auto;color:var(--blue);font-weight:700}
+@media (hover:hover) and (pointer:fine){.fx-layers a:hover{transform:translate(-2px,-2px);box-shadow:.45rem .45rem 0 var(--ink)}}
+.fx-layers a:active{transform:translate(1px,1px);box-shadow:.15rem .15rem 0 var(--ink)}
+@media (max-width:760px){.fx-layers{grid-template-columns:1fr}}
+.fx-index{margin-bottom:0}
+.fx-index .pf-chip{text-decoration:none}
+.fx-head-sec h1{font-size:var(--step-4)}
+
+/* Un grupo: título a la izquierda (fijo al bajar), funciones a la derecha */
+.fx-group{padding-block:clamp(2.2rem,5vw,3.8rem);border-top:1px solid var(--line-2);counter-increment:fx}
+main>.fx-group[id],.fx-group [id]{scroll-margin-top:calc(var(--hd-h) + 1rem)}
+.fx-grid{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(1.2rem,4vw,4rem);align-items:start}
+.fx-head{display:grid;gap:.7rem;justify-items:start;position:sticky;top:calc(var(--hd-h) + 1rem)}
+.fx-head::before{content:counter(fx,decimal-leading-zero);font:500 var(--step--1)/1 var(--f-mono);letter-spacing:.08em;color:var(--blue)}
+.fx-head h2{font-size:var(--step-2)}
+.fx-head .tags{margin:0}
+@media (max-width:900px){.fx-grid{grid-template-columns:minmax(0,1fr)}.fx-head{position:static}}
+
+.fx-subs{display:grid;gap:.6rem;min-width:0}
+.fx-subs h3{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-top:1.2rem;font-size:var(--step-1)}
+.fx-subs h3:first-child{margin-top:0}
+.fx-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.2rem,3vw,2.4rem)}
+.fx-list li{padding:1rem 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:.97rem;line-height:1.5;min-width:0}
+.fx-list b{display:block;margin-bottom:.15rem;color:var(--ink);font-weight:600}
+@media (max-width:700px){.fx-list{grid-template-columns:minmax(0,1fr)}}
+.fx-list .plan-pill{display:flex;width:fit-content;margin-top:.55rem}
+.fx-note{margin-top:.4rem;font-size:.88rem;color:var(--ink-3)}
