@@ -36,8 +36,9 @@
   /**
    * The recorridos this sandbox can show. `on(key)` says whether a menu item or module is usable; `venues` is the
    * number of venues; `guest` the name of the WhatsApp guest the order recorrido follows. A step: {text, guest?,
-   * team?, at?, go?, play?, until?, follow?}; `at: 'guest'` marks steps whose action is on the guest's side (the phone
-   * layout shows that pane); `follow` asks the shell to pick the order conversation to follow.
+   * team?, at?, go?, pre?, play?, until?, follow?}; `at: 'guest'` marks steps whose action is on the guest's side (the
+   * phone layout shows that pane); `pre: [role, path]` sends another (hidden) seat somewhere when the step shows;
+   * `follow` asks the shell to pick the order conversation to follow.
    */
   function toursFor(ctx) {
     var on = ctx.on, list = [];
@@ -96,14 +97,16 @@
       });
     }
     if (on('inventory')) {
+      // Owner, 2026-12-17: the lead sees a number move. Stock first, a sale in between, the same stock again. `pre`
+      // sends the hidden owner seat to another screen while the cashier sells, so step 3's «Inventario» loads anew
+      // (fresh figures) instead of showing the list it had before the sale.
       list.push({
         key: 'inventario', title: 'Inventario por receta', line: 'Cada venta descuenta sus insumos: onzas, porciones o unidades.',
         steps: [
-          { team: 'cashier', go: '/pos', text: 'Vende algo como cajero. Cada venta descuenta los insumos de su receta.', until: rose('paid_today_cents') },
-          { team: 'owner', go: '/inventory', text: 'En «Inventario», cada insumo bajó justo lo que lleva la receta: onzas, porciones o unidades.' },
-          { team: 'owner', go: '/inventory', text: 'Arriba ves lo que está por acabarse, antes de que falte.' },
-          { team: 'owner', go: '/inventory', text: 'Registra una compra y el stock sube con su costo.' },
-          { team: 'owner', go: '/inventory', text: 'Haz un conteo: la diferencia con el sistema queda anotada.' },
+          { team: 'owner', go: '/inventory', text: 'Este es tu stock ahora mismo, por ubicación. Fíjate en un insumo, por ejemplo una bebida, y en cuánto hay.' },
+          { team: 'cashier', go: '/pos', pre: ['owner', '/dashboard'], text: 'Ahora eres el cajero: vende ese producto y cóbralo. Cada venta descuenta los insumos de su receta en ese momento.', until: rose('paid_today_cents') },
+          { team: 'owner', go: '/inventory', text: 'De vuelta en el stock: lo que se vendió ya se descontó, justo lo que lleva su receta. Nadie anotó nada.' },
+          { team: 'owner', go: '/inventory', text: 'Cuando llega mercadería, la registras en «Compras» y el stock sube con su costo. En «Conteo» cuadras lo que hay de verdad.' },
         ],
       });
     }
