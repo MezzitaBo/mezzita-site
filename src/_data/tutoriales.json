@@ -10,18 +10,19 @@
    "pantalla": "/pos",
    "palabras": ["pedido", "tomar un pedido", "nuevo pedido", "mesa", "para llevar", "nota", "nota para preparación", "cocina", "barra", "enviar a cocina", "comanda", "otra ronda"],
    "pasos": [
-    "Entra a Pedidos y toca Nuevo. Primero va el pedido; la mesa viene después.",
-    "Toca los artículos de la carta y se van sumando. Si un plato tiene opciones, como el tamaño o un extra, el panel te las pregunta.",
-    "¿El cliente quiere algo especial? Escribe una nota para preparación, por ejemplo: sin cebolla.",
-    "Elige la mesa, o ponlo para llevar con el nombre del cliente.",
-    "Toca Enviar a cocina.",
+    "En Pedidos, toca Nuevo pedido. Primero va el pedido; la mesa la eliges al final.",
+    "Busca en la carta lo que te piden y toca Agregar. Una bebida se suma al toque.",
+    "Si el plato tiene opciones, se abre una ventana: elige el tamaño y los extras que quiere el cliente.",
+    "¿Algo especial? Escríbelo en Nota para preparación, por ejemplo: sin cebolla. Luego toca Agregar.",
+    "Toca Ver pedido y revisa. Después toca Enviar: el botón te dice a dónde va, a barra, a cocina o a las dos.",
+    "El panel te pregunta dónde lo atiendes. Si quieres, escribe el nombre del cliente. Después toca la mesa, Para llevar, o Sin mesa si es un pedido en barra.",
     "¿Piden algo más? Abre el mismo pedido, agrega y vuelve a enviar."
    ],
-   "despues": "El pedido aparece en la pantalla de cocina, en orden de llegada y con su nota, y las bebidas aparecen en la barra.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "El pedido aparece al momento en la pantalla de cocina, con su nota, y las bebidas salen marcadas para la barra. Cuando está listo, en cocina tocan Listo.",
+   "publicado": true,
+   "video": "/assets/tutoriales/tomar-un-pedido.mp4",
+   "duracion_s": 98,
+   "fecha": "2026-12-17"
   },
   {
    "slug": "cobrar-con-qr",
@@ -32,18 +33,18 @@
    "pantalla": "/pagos",
    "palabras": ["cobrar", "cobro", "pago", "qr", "efectivo", "vuelto", "ya pagué", "pagos por verificar", "confirmar pago", "no llegó", "forma de pago"],
    "pasos": [
-    "Abre el pedido y toca Cobrar.",
-    "Elige la forma de pago. Si es en efectivo, escribe cuánto recibiste y el panel te dice el vuelto.",
-    "Si es con QR, el panel muestra el QR de tu banco en pantalla completa. Tu cliente lo escanea con la app de su banco y paga.",
-    "Revisa en tu banca que llegó, y confirma.",
-    "¿El cliente paga solo, desde su mesa o desde tu menú web? Él toca Ya pagué: en tu caja suena un aviso y el pago aparece en Pagos por verificar, con su monto y su pedido.",
-    "¿Llegó? Toca Confirmar pago. ¿No llegó? Toca No llegó, elige el motivo y tu cliente recibe la respuesta."
+    "Abre el pedido, toca Ver pedido y después Cobrar.",
+    "Elige la forma de pago. Si es en efectivo, toca cuánto te dieron y el panel te dice el vuelto.",
+    "Si te paga con QR, toca QR del local y Mostrar QR: tu QR sale en pantalla completa y tu cliente paga con la app de su banco. Revisa en tu banca que llegó y recién toca Ya pagó.",
+    "¿Pide desde tu menú web? Paga con el QR que ve en pantalla y toca Ya pagué. En tu caja suena un aviso, con el pedido y su monto.",
+    "Revisa tu banca, no una captura del cliente. ¿Llegó? Toca Confirmar pago: recién ahí el pedido pasa a cocina y barra.",
+    "¿No llegó? Toca No llegó, elige el motivo y toca Enviar respuesta. Tu cliente recibe la respuesta."
    ],
-   "despues": "La plata va directo a tu cuenta, sin comisión, y cada cobro queda en tu cierre de caja.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "La plata va directo a tu cuenta, sin comisión. Cada pago queda en Pagos por verificar, con quién lo confirmó, y en tu cierre de caja.",
+   "publicado": true,
+   "video": "/assets/tutoriales/cobrar-con-qr.mp4",
+   "duracion_s": 99,
+   "fecha": "2026-12-17"
   },
   {
    "slug": "cerrar-la-caja",
@@ -54,18 +55,18 @@
    "pantalla": "/shift",
    "palabras": ["caja", "abrir caja", "cerrar caja", "cierre", "cierre de caja", "turno", "efectivo inicial", "retiro", "ingreso", "diferencia", "faltante", "sobrante", "arqueo"],
    "pasos": [
-    "Al empezar el turno, el panel te pregunta: ¿Abrimos caja? Cuenta tu efectivo inicial, escríbelo y toca Abrir caja.",
-    "¿Sacas plata para pagarle a un proveedor? Regístralo como retiro, con su motivo. ¿Entra efectivo que no es una venta? Es un ingreso.",
-    "Al final del turno, entra a Caja. Antes de cerrar, el panel te avisa si quedan pedidos abiertos o pagos por verificar.",
-    "Toca Cerrar caja. Vas a ver el efectivo esperado.",
-    "Cuenta tus billetes y monedas y escribe el efectivo contado.",
-    "Mira la diferencia: cuadra, faltante o sobrante. Y confirma."
+    "Al empezar el turno, entra a Caja. Cuenta tu efectivo inicial, escríbelo y toca Abrir caja.",
+    "¿Sacas plata para pagarle a un proveedor? Toca Retiro, elige el motivo, escribe el monto y toca Registrar retiro. Si entra efectivo que no es una venta, es un Ingreso.",
+    "Al final del turno, mira el efectivo esperado y toca Cerrar caja.",
+    "Cuenta el efectivo de la caja y escríbelo en Efectivo contado. La diferencia aparece al momento: Cuadra, Faltante o Sobrante.",
+    "Toca Cerrar caja y confírmalo: después ya no se puede editar.",
+    "Cada cierre queda en el historial de cajas, con lo esperado, lo contado y quién la cerró."
    ],
-   "despues": "La caja queda cerrada, con sus ventas por forma de pago y por persona, y el dueño la encuentra en el historial de cajas.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "La caja queda cerrada, con sus ventas por forma de pago y por persona, y el cierre queda en el historial de cajas.",
+   "publicado": true,
+   "video": "/assets/tutoriales/cerrar-la-caja.mp4",
+   "duracion_s": 75,
+   "fecha": "2026-12-17"
   },
   {
    "slug": "registrar-una-compra",
@@ -77,17 +78,17 @@
    "palabras": ["compra", "compras", "registrar compra", "proveedor", "insumo", "insumos", "mercado", "mercadería", "stock", "costo", "pedir por whatsapp"],
    "pasos": [
     "Entra a Inventario y toca Compras.",
-    "Elige al proveedor. Si es nuevo, lo creas ahí mismo con su nombre.",
-    "Toca un insumo de tus compras frecuentes, o búscalo: escribe ceb y aparece Cebolla.",
-    "Pon la cantidad en la unidad en que compras, por ejemplo una arroba, y lo que pagaste por esa línea. El panel te muestra cuánto pagaste la última vez.",
-    "Agrega los demás insumos, revisa el total y toca Registrar compra.",
-    "¿Quieres pedirle lo mismo a tu proveedor? Toca Pedir por WhatsApp: el mensaje ya está escrito."
+    "Elige al proveedor. Si es nuevo, lo creas ahí mismo con Nuevo proveedor. Abajo ves sus últimas compras.",
+    "Toca Elige un insumo y búscalo: escribe queso y aparece. También lo encuentras en Compras frecuentes.",
+    "Pon la cantidad y lo que pagaste por esa línea, en Costo de la línea. El panel te muestra cuánto pagaste la última vez.",
+    "Revisa el total y toca Registrar compra.",
+    "¿Quieres pedirle lo mismo a tu proveedor? Toca Pedir por WhatsApp: el mensaje ya está armado."
    ],
-   "despues": "El stock sube en la ubicación que elegiste y el costo de ese insumo se actualiza para tus recetas.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "El stock sube en su ubicación y el costo de ese insumo se actualiza para tus recetas.",
+   "publicado": true,
+   "video": "/assets/tutoriales/registrar-una-compra.mp4",
+   "duracion_s": 72,
+   "fecha": "2026-12-17"
   },
   {
    "slug": "contar-el-stock",
@@ -99,17 +100,17 @@
    "palabras": ["conteo", "contar", "stock", "inventario", "mercadería", "falta", "diferencia", "merma", "ubicación", "bodega", "barra", "cocina", "bajo", "mínimo"],
    "pasos": [
     "Entra a Inventario y toca Conteo.",
-    "Elige la ubicación que vas a contar: la barra, la cocina o la bodega.",
-    "El panel te muestra cada insumo con lo que debería haber. Escribe lo que contaste de verdad.",
-    "Si coincide, dice Cuadra. Si no, te muestra la diferencia.",
-    "Sigue con los demás insumos; puedes buscarlos o filtrarlos por categoría. Al terminar, guarda el conteo.",
-    "Si algo se rompió o venció, regístralo como merma, con su motivo, sin esperar al conteo."
+    "Elige la ubicación que vas a contar: Barra, Cocina o Insumos.",
+    "El panel te muestra cada insumo con lo que debería haber. Escribe lo que hay de verdad en el estante.",
+    "Si coincide, dice Cuadra. Si no, te dice cuánto falta o cuánto sobra.",
+    "Cuenta todos los insumos de esa ubicación. Cuando no falta ninguno, toca Registrar conteo.",
+    "Si algo se rompió o se venció, regístralo en Merma con su motivo, sin esperar al conteo: el stock baja al momento."
    ],
-   "despues": "El stock queda con lo que contaste y la diferencia queda registrada, para que sepas cuánto se perdió y dónde.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "El stock queda igual a lo que contaste y la diferencia queda registrada, para que sepas cuánto se perdió y dónde.",
+   "publicado": true,
+   "video": "/assets/tutoriales/contar-el-stock.mp4",
+   "duracion_s": 69,
+   "fecha": "2026-12-17"
   },
   {
    "slug": "pedido-por-whatsapp",
@@ -118,16 +119,14 @@
    "capa": "whatsapp",
    "roles": ["owner", "admin", "cashier"],
    "pantalla": "/whatsapp",
-   "palabras": ["whatsapp", "chat", "pedido por whatsapp", "asistente", "pedidos por confirmar", "aceptar", "tablero", "quién responde", "responder", "mensaje", "conversación"],
+   "palabras": ["whatsapp", "chat", "pedido por whatsapp", "asistente", "pedidos por confirmar", "tablero", "quién responde", "responder", "mensaje", "conversación"],
    "pasos": [
     "Tu cliente escribe a tu WhatsApp. Tu asistente con IA le responde en tu mismo número, con tu carta y tus precios.",
     "Le pregunta lo que falta (el tamaño, si es para recoger o a domicilio, y su nombre), arma el pedido y le pide que lo confirme.",
-    "La conversación aparece en tu tablero de WhatsApp y el pedido llega a Pedidos por confirmar, con un aviso.",
-    "Revisa el pedido y toca Aceptar. Recién ahí aparece en la pantalla de cocina.",
-    "Cuando cocina lo marca listo, tu cliente recibe el aviso por WhatsApp.",
-    "¿El cliente pide hablar con una persona? El asistente le pasa el chat a tu equipo y respondes desde el panel, en Quién responde."
+    "La conversación aparece en tu tablero de WhatsApp.",
+    "El pedido llega a Pedidos por confirmar, con un aviso. Nada pasa a cocina hasta que tu equipo lo revisa."
    ],
-   "despues": "Nada entra a cocina hasta que tu equipo lo acepta, y tu número sigue siendo tuyo.",
+   "despues": "Nada entra a cocina hasta que tu equipo lo revisa, y tu número sigue siendo tuyo.",
    "publicado": false,
    "video": null,
    "duracion_s": null,
@@ -140,20 +139,18 @@
    "capa": "menu-web",
    "roles": ["owner", "admin", "cashier", "waiter"],
    "pantalla": "/pos",
-   "palabras": ["menú web", "qr de mesa", "mesa", "pedido desde la mesa", "carta", "llamar al mesero", "pedir la cuenta", "ya pagué", "para llevar", "a domicilio", "estado del pedido"],
+   "palabras": ["menú web", "qr de mesa", "mesa", "pedido desde la mesa", "carta", "pedidos por confirmar", "aceptar", "pagar con qr", "estado del pedido"],
    "pasos": [
-    "Tu cliente escanea el QR de su mesa y se abre tu carta, con tus fotos y tus precios.",
-    "Elige un plato, su tamaño y un extra, y lo agrega. Antes de pagar, tu menú le sugiere algo más.",
-    "Confirma el pedido. Llega a tu panel con el número de mesa.",
-    "Desde el mismo QR, tu cliente puede llamar al mesero o pedir la cuenta.",
-    "Para pagar, ve su cuenta en el celular, paga con el QR de tu banco y toca Ya pagué. Tu caja revisa y confirma.",
-    "Para llevar o a domicilio es igual: entra a tu página desde Google o desde tu Instagram, pide y ve en su celular cómo va su pedido."
+    "Tu cliente escanea el QR de su mesa y toca Ver la carta. Tu web ya sabe en qué mesa está.",
+    "Elige el tamaño de la pizza y toca el botón más para agregarla.",
+    "Toca Tu pedido y Revisar y pedir. Si quiere, escribe su nombre y elige cómo paga: ahora con QR o al final, en la mesa. Después toca Enviar pedido. En su celular ve su pedido: Recibido.",
+    "En tu caja, el pedido llega a Pedidos por confirmar, con su mesa. Revísalo y toca Aceptar. Tu cliente lo ve: Confirmado."
    ],
-   "despues": "El pedido llega a tu panel con su número de mesa, sin que nadie tenga que ir a tomarlo.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "El pedido llega a tu caja con su número de mesa, sin que nadie tenga que ir a tomarlo, y tu cliente ve en su celular cómo va.",
+   "publicado": true,
+   "video": "/assets/tutoriales/pedir-desde-el-menu-web.mp4",
+   "duracion_s": 69,
+   "fecha": "2026-12-17"
   },
   {
    "slug": "editar-la-carta",
@@ -164,18 +161,17 @@
    "pantalla": "/catalog",
    "palabras": ["carta", "menú", "precio", "cambiar precio", "agotado", "foto", "artículo", "artículos", "plato nuevo", "categoría", "opciones", "extras", "ver mi página"],
    "pasos": [
-    "Entra a Artículos y busca el plato.",
-    "Tócalo, cambia el precio y guarda.",
-    "¿Se terminó un plato? Márcalo como Agotado. Cuando vuelva, le quitas la marca.",
-    "¿Quieres una foto nueva? La subes desde el mismo lugar.",
-    "¿Un plato nuevo? Lo creas con su categoría, su precio y sus opciones, como el tamaño o los extras.",
-    "Toca Ver mi página para ver tu menú tal como lo ven tus clientes."
+    "Entra a Artículos y en Buscar escribe lo que quieres cambiar.",
+    "Toca Editar, y se abre su ficha.",
+    "Borra el precio y escribe el nuevo.",
+    "Toca Guardar cambios. El precio nuevo ya está en tu caja y en tu carta web.",
+    "¿Se terminó un plato? En Nuevo pedido, toca Agotados, después el plato, y Marcar agotado. Cuando vuelva, tocas Hay de nuevo."
    ],
-   "despues": "El cambio ya está en tu menú web, en tu caja y en lo que responde tu asistente de WhatsApp, porque los tres leen la misma carta.",
-   "publicado": false,
-   "video": null,
-   "duracion_s": null,
-   "fecha": null
+   "despues": "Tu caja y tu carta web leen la misma carta: lo que cambias aparece en las dos. Lo agotado se sigue viendo en la carta, pero nadie lo puede pedir.",
+   "publicado": true,
+   "video": "/assets/tutoriales/editar-la-carta.mp4",
+   "duracion_s": 65,
+   "fecha": "2026-12-17"
   }
  ]
 }
