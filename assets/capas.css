@@ -1,0 +1,145 @@
+/* Mezzita · piezas compartidas del rediseño (2026-12-17): capas, «qué pasa cuando…», capturas reales y tutoriales.
+   Contrato en README («Contrato del rediseño»). Solo usa los tokens de site.css (colores y marca sin cambios).
+   Una página la carga con el metadato "css": ["capas.css", "pages/<página>.css"]. */
+
+/* ---------- etiquetas: plan, estado y el trío que quita el riesgo ---------- */
+.plan-pill{display:inline-flex;align-items:center;font:500 .7rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:.38rem .55rem;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);background:rgba(255,255,255,.55);white-space:nowrap;vertical-align:middle}
+.night .plan-pill{border-color:rgba(244,243,238,.3);color:var(--on-night);background:transparent}
+.status{display:inline-flex;align-items:center;font:500 .7rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:.38rem .55rem;border-radius:999px;background:var(--paid-soft);color:var(--paid);white-space:nowrap;vertical-align:middle}
+.status.is-soon{background:var(--paper-2);color:var(--ink-2)}
+.riesgos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.riesgos li{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;padding:.5rem .8rem;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink)}
+.riesgos li::before{content:"";width:.95rem;height:.95rem;flex:none;border-radius:50%;background:var(--paid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.night .riesgos li{background:rgba(244,243,238,.06);border-color:rgba(244,243,238,.22);color:var(--on-night)}
+
+/* ---------- las tres capas (home): tres tarjetas, el título es el enlace a su página ---------- */
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:1rem;counter-reset:capa}
+.layer-card{position:relative;display:grid;gap:.65rem;align-content:start;padding:1.3rem 1.35rem 1.4rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.layer-card h3 a{text-decoration:none}
+.layer-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.layer-card .tuto-chip,.layer-card p a,.layer-card li a{position:relative;z-index:1}
+.layer-card:hover{border-color:var(--line-2)}
+.layer-card:has(a:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+.layer-card h3 a:focus-visible{outline:none}
+.layer-card p{color:var(--ink-2);font-size:.96rem;line-height:1.5}
+.layer-card .shot{margin-top:.4rem}
+
+/* ---------- «Por eso crecemos»: hueco → pieza (sobre la banda oscura) ---------- */
+.leaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.leaks>*{display:grid;gap:.75rem;align-content:start;padding:1.35rem;border-radius:var(--radius);border:1px solid var(--line-2);background:var(--surface)}
+.leaks p{color:var(--ink-2)}
+.leaks .fix{padding:.75rem .9rem;border-radius:12px;background:var(--paid-soft);color:var(--ink);font-weight:500}
+.leaks .fix::before{content:"→ ";color:var(--paid);font-weight:700}
+.night .leaks>*{border-color:rgba(244,243,238,.16);background:rgba(244,243,238,.04)}
+.night .leaks p{color:var(--on-night-2)}
+.night .leaks .fix{background:rgba(255,199,44,.12);color:var(--on-night)}
+.night .leaks .fix::before{color:var(--sun)}
+
+/* ---------- un día de servicio: línea de tiempo (vertical en móvil, carrusel horizontal desde 1100 px) ---------- */
+.dayline{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;position:relative}
+.dayline::before{content:"";position:absolute;left:.45rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line-2)}
+.dayline-stop{position:relative;display:grid;gap:.45rem;align-content:start;padding-left:1.9rem}
+.dayline-stop::before{content:"";position:absolute;left:0;top:.2rem;width:1rem;height:1rem;border-radius:50%;background:var(--surface);border:3px solid var(--blue)}
+.dayline-time{font:500 .82rem/1.2 var(--f-mono);letter-spacing:.04em;color:var(--ink-3)}
+.dayline-time b{color:var(--ink);font-weight:600}
+.dayline-stop p{color:var(--ink-2)}
+.dayline-stop .shot{max-width:15rem}
+@media (min-width:1100px){
+  .dayline{grid-auto-flow:column;grid-auto-columns:minmax(15rem,1fr);gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+  .dayline::before{left:0;right:0;top:.45rem;bottom:auto;width:auto;height:2px}
+  .dayline-stop{padding-left:0;padding-top:1.9rem;scroll-snap-align:start}
+}
+.night .dayline::before{background:rgba(244,243,238,.2)}
+.night .dayline-stop::before{background:var(--night);border-color:var(--sun)}
+.night .dayline-time{color:var(--on-night-2)}.night .dayline-time b{color:#fff}
+.night .dayline-stop p{color:var(--on-night-2)}
+
+/* ---------- hero de cada capa: texto a la izquierda, capturas a la derecha ---------- */
+.capa-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.capa-hero .hero-copy{max-width:40rem}
+.capa-hero-visual{display:flex;justify-content:center;align-items:flex-end;gap:1rem}
+@media (max-width:900px){.capa-hero{grid-template-columns:1fr}}
+
+/* ---------- qué hace / qué no hace ---------- */
+.does,.doesnt{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.does li,.doesnt li{display:grid;grid-template-columns:1.5rem 1fr;gap:.65rem;align-items:start;line-height:1.45}
+.does li::before,.doesnt li::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;margin-top:.05rem;background:center/70% no-repeat}
+.does li::before{background-color:var(--paid-soft);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.4l2.6 2.6 5.8-6' fill='none' stroke='%230F7A4B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.doesnt li::before{background-color:var(--paper-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' fill='none' stroke='%23B8392C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* ---------- pasos numerados ---------- */
+.steps-n{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;counter-reset:paso}
+.steps-n>li{counter-increment:paso;display:grid;grid-template-columns:2.1rem 1fr;gap:.8rem;align-items:start;line-height:1.5}
+.steps-n>li::before{content:counter(paso);display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ink);color:var(--paper);font:600 .9rem/1 var(--f-mono)}
+.night .steps-n>li::before{background:var(--sun);color:var(--ink)}
+
+/* ---------- cómo se conecta con las otras dos capas ---------- */
+.connect{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.connect li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;align-items:start;padding:.95rem 1.1rem;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.connect li::before{content:"";width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h8M8.5 4.5L12 8l-3.5 3.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.connect a{font-weight:600}
+.night .connect li{background:rgba(244,243,238,.05);border-color:rgba(244,243,238,.16)}
+
+/* ---------- lo que necesitas / lo que incluye ---------- */
+.incl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.incl>*{display:grid;gap:.7rem;align-content:start;padding:1.3rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.incl h3{font-size:var(--step-1)}
+.incl ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;color:var(--ink-2)}
+.incl b{color:var(--ink)}
+
+/* ---------- preguntas que terminan en un enlace (va con .faq de site.css) ---------- */
+.faq-links details p{padding-bottom:.6rem}
+.faq-links .go{display:inline-flex;margin:0 1rem 1.3rem 0;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.faq-links .go:hover{text-decoration-color:currentColor}
+
+/* ---------- capturas reales del panel: {{captura:nombre|alt|marco}} ---------- */
+.shot{margin:0;max-width:100%}
+.shot img{width:100%;height:auto;background:var(--paper-2)}
+.shot-phone{width:min(100%,18.5rem)}
+.shot-phone img{border-radius:28px;border:6px solid var(--ink);box-shadow:var(--shadow)}
+.shot-tablet{width:min(100%,40rem)}
+.shot-tablet img{border-radius:20px;border:8px solid var(--ink);box-shadow:var(--shadow)}
+.shot-desktop{width:min(100%,56rem)}
+.shot-desktop img{border-radius:12px;border:1px solid var(--line-2);box-shadow:var(--shadow-lg)}
+.shot figcaption{margin-top:.6rem;font-size:.85rem;color:var(--ink-3)}
+.shot-pendiente .shot-ph{display:block;width:100%;border-radius:20px;border:2px dashed var(--line-2);background:repeating-linear-gradient(45deg,var(--paper-2) 0 12px,var(--paper) 12px 24px)}
+.shot-phone.shot-pendiente .shot-ph{aspect-ratio:390/844}
+.shot-tablet.shot-pendiente .shot-ph{aspect-ratio:1180/820}
+.shot-desktop.shot-pendiente .shot-ph{aspect-ratio:16/10}
+.shots{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end}
+
+/* ---------- tutoriales: chip en cada sección, tarjeta con póster, reproductor ---------- */
+.tuto-chip{display:inline-flex;align-items:center;gap:.5rem;width:fit-content;padding:.45rem .85rem .45rem .45rem;border-radius:999px;background:var(--ink);color:var(--paper);font:600 .86rem/1.1 var(--f-body);text-decoration:none;transition:transform var(--t-fast) var(--ease),background var(--t-fast) ease}
+.tuto-chip svg{width:1.6rem;height:1.6rem;padding:.4rem;border-radius:50%;background:var(--blue);color:#fff;flex:none}
+.tuto-chip:hover{background:#000}
+.tuto-chip:active{transform:scale(.97)}
+.night .tuto-chip{background:var(--on-night);color:var(--night)}.night .tuto-chip:hover{background:#fff}
+.tuto-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:1.25rem}
+.tuto-card{display:grid;gap:.4rem;align-content:start;text-decoration:none;color:inherit}
+.tuto-poster{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:var(--shadow-sm)}
+.tuto-poster img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-slow) var(--ease)}
+.tuto-card:hover .tuto-poster img{transform:scale(1.03)}
+.tuto-dur{position:absolute;left:.6rem;bottom:.6rem;display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .55rem .35rem .4rem;border-radius:999px;background:rgba(18,20,24,.82);color:#fff;font:500 .78rem/1 var(--f-mono)}
+.tuto-dur svg{width:.9rem;height:.9rem}
+.tuto-capa{margin-top:.35rem;font:500 .7rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tuto-title{font:700 var(--step-1)/1.15 var(--f-display);letter-spacing:-.015em}
+.tuto-card:hover .tuto-title{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.tuto-q{font-size:.92rem;color:var(--ink-2);line-height:1.4}
+.tuto-band{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+
+/* página de cada tutorial */
+.crumbs{margin-bottom:1.2rem;font:500 var(--step--1)/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.crumbs a{color:inherit}
+.tuto-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);grid-template-areas:"head player" "body player";gap:1.5rem clamp(1.5rem,5vw,4.5rem);align-items:start}
+.tuto-head{grid-area:head}
+.tuto-head h1{font-size:var(--step-4)}
+.tuto-player{grid-area:player;position:sticky;top:calc(var(--hd-h) + 1rem);margin:0;width:100%;max-width:22rem;justify-self:center}
+.tuto-player video{width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:var(--night);box-shadow:var(--shadow-lg)}
+.tuto-body{grid-area:body;display:grid;gap:1rem;max-width:40rem}
+.tuto-body h2{font-size:var(--step-2);margin-top:.8rem}
+.tuto-body .fine{font-size:.88rem;color:var(--ink-3)}
+@media (max-width:860px){.tuto-layout{grid-template-columns:1fr;grid-template-areas:"head" "player" "body"}.tuto-player{position:static;max-width:20rem}}
+.tuto-prevnext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3.5rem)}
+.tuto-prevnext a{display:grid;gap:.3rem;padding:1rem 1.2rem;border-radius:14px;border:1px solid var(--line-2);text-decoration:none;font-weight:600;background:rgba(255,255,255,.5)}
+.tuto-prevnext a:hover{border-color:var(--ink)}
+.tuto-prevnext .tuto-next{text-align:right}
