@@ -35,7 +35,8 @@
 .forma .bi{width:2.8rem;height:2.8rem;border-radius:12px;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:.2rem .2rem 0 var(--ink)}
 .forma .bi svg{width:1.35rem;height:1.35rem}
 .formas-copy .tuto-chip{margin-top:1.2rem}
-.formas-shots{align-self:center}
+.formas-shots{align-self:center;max-width:26rem}
+/* mesa-menu mide 390 px: a 26rem cada celular queda en unos 200 px y no se agranda de más */
 
 /* ---------- M3 un pedido de la mesa 4 ---------- */
 .pedido-grid{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:clamp(2rem,5vw,4.5rem);align-items:start}
@@ -51,6 +52,10 @@
   .estado .shot-phone{width:15rem}
 }
 @media (max-width:700px){.estado{grid-template-columns:1fr}.estado .shot-phone{width:min(15rem,70vw);justify-self:center}}
+
+/* ---------- M4 cobro ---------- */
+.cobro-shot{justify-self:center;width:min(100%,17rem)}
+.cobro-shot .shot-phone{width:100%}
 
 /* ---------- M6 que vuelvan ---------- */
 .mw-vuelvan .benefits{grid-template-columns:repeat(3,minmax(0,1fr))}

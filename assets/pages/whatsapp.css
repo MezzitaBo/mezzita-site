@@ -34,21 +34,16 @@
 .sample .sample-k{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .wa-how .steps-n>li p{color:var(--on-night);font-size:var(--step-0);line-height:1.45;padding-top:.3rem}
 .how-mock .wa-board{grid-template-columns:repeat(2,minmax(0,1fr))}
-.how-shots{display:grid;grid-template-columns:auto minmax(0,36rem);justify-content:center;gap:clamp(1rem,3vw,2.5rem);align-items:end;margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid rgba(244,243,238,.16)}
+.how-shots{display:grid;grid-template-columns:minmax(0,40rem);justify-content:center;margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid rgba(244,243,238,.16)}
 .how-shot{display:grid;gap:.9rem;justify-items:start;min-width:0}
-.how-shot .shot-phone{width:14rem}
-.how-shot-wide .shot-tablet{width:min(100%,36rem)}
+.how-shot-wide .shot-tablet{width:100%}
 .shot-cap{display:flex;gap:.6rem;align-items:center;font:500 .78rem/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--on-night-2)}
 .shot-cap b{width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font:700 .8rem/1 var(--f-display);flex:none}
 @media (max-width:1100px){
   .how-grid{grid-template-columns:1fr}
   .how-steps{position:static}
 }
-@media (max-width:640px){
-  .how-shots{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);justify-content:stretch;gap:.9rem}
-  .how-shot .shot-phone{width:100%}
-  .shot-cap{font-size:.68rem}
-}
+@media (max-width:640px){.shot-cap{font-size:.68rem}}
 
 /* ---------- W4 el tablero ---------- */
 .board-shots{position:relative;padding-bottom:4rem;padding-right:3.5rem}
