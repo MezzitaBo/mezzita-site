@@ -1,0 +1,198 @@
+<!--{"title":"Tu asistente de WhatsApp con IA · Mezzita","desc":"Un asistente con IA contesta en el WhatsApp de tu local con tu carta y tus precios, y arma pedidos. Tu número sigue en tu WhatsApp Business. Nada entra a cocina hasta que tu equipo acepta.","path":"/whatsapp/","nav":"whatsapp","scripts":["features.js"],"css":["capas.css","pages/whatsapp.css"]}-->
+<section class="capa-hero wa-hero"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">Capa 1 · Tu asistente de WhatsApp</p>
+    <h1>El WhatsApp de tu local, atendido <span class="sticker sun">siempre.</span></h1>
+    <p class="lede">Un asistente con IA contesta en tu mismo número, de día y de noche, con tu carta y tus precios. Arma el pedido, le avisa a tu equipo y, en Crece y Escala, toma reservas. Tú decides qué entra a cocina.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (whatsapp). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu web hoy gratis, sin compromisos</a>
+      <a class="btn btn-ghost btn-lg" href="/demo/">Ver la demo <span class="arr">→</span></a>
+    </div>
+    <div class="tags hero-tags"><span class="pill">Todos los planes · se enciende cuando tú quieras</span></div>
+    {{tutorial:pedido-por-whatsapp}}
+  </div>
+  <div class="hero-visual">
+    {{captura:whatsapp-chat|Chat de WhatsApp de un cliente con el asistente con IA, visto en el panel de un local de ejemplo|phone}}
+  </div>
+</div></section>
+
+<section class="sec wa-does" id="que-hace" aria-labelledby="que-hace-h"><div class="wrap">
+  <div class="sec-head rv"><h2 id="que-hace-h">Lo que hace. Y lo que <span class="sticker">no</span> hace.</h2></div>
+  <div class="does-grid rv">
+    <div class="does">
+      <h3>Lo que hace</h3>
+      <ul>
+        <li>Responde al momento con tu carta, tus precios, tu horario y tus zonas de envío.</li>
+        <li>Arma el pedido con variantes y extras, y le pide al cliente que lo confirme.</li>
+        <li>Toma reservas por chat para que tu equipo las confirme. <span class="plan-tag">Crece y Escala</span></li>
+        <li>Contesta «¿cómo va mi pedido?» y avisa cuando está listo o cuando salió.</li>
+        <li>Le pasa el chat a tu equipo si el cliente pide una persona o si no está seguro.</li>
+      </ul>
+    </div>
+    <div class="doesnt">
+      <h3>Lo que no hace</h3>
+      <ul>
+        <li>No inventa precios ni platos: solo lee tu carta.</li>
+        <li>No manda nada a cocina: el pedido espera en «Pedidos por confirmar» hasta que tu equipo lo acepta.</li>
+        <li>No cambia tu número: sigue en tu WhatsApp Business y lo sigues usando desde tu celular.</li>
+        <li>No escribe promociones a quien no dio permiso.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec night wa-how" id="como-funciona"><div class="wrap">
+  <div class="sec-head rv"><h2>Un pedido de las 23:10, paso a <span class="sticker sun">paso.</span></h2></div>
+  <div class="how-grid">
+    <div class="how-steps rv">
+      <p class="sample"><span class="sample-k">Pedido a domicilio</span><span>Sopocachi</span><span>2 pizzas</span></p>
+      <ol class="steps-n">
+        <li><p>Tu cliente escribe a tu WhatsApp, como siempre.</p></li>
+        <li><p>El asistente responde con tu carta, pregunta lo que falta (tamaño, dirección, nombre) y arma el pedido.</p></li>
+        <li><p>El pedido aparece en tu panel, en «Pedidos por confirmar», con una alerta. Tu equipo lo acepta.</p></li>
+        <li><p>Cocina lo prepara. Tu cliente recibe el aviso cuando está listo y cuando sale.</p></li>
+      </ol>
+      {{tutorial:pedido-por-whatsapp}}
+    </div>
+    <div class="wa-grid how-mock" data-wa-mock>
+      <div class="phone wa-phone" role="img" aria-label="Ejemplo: Lucía pregunta por WhatsApp a las 23:07 si hacen delivery a Sopocachi. El asistente con IA le responde con la promo del día, arma un pedido de dos pizzas familiares, le manda el resumen de 175 Bs con el envío y le pide que confirme. Lucía confirma y el pedido queda por confirmar en el panel del local.">
+        <div class="screen">
+          <div class="chat-hd"><span class="av">LE</span><div><b>Pizzería La Esquina</b><small>Asistente con IA · en línea</small></div></div>
+          <div class="chat" data-wa-chat>
+            <span class="day">Hoy</span>
+            <div class="bub early me">Hola, ¿hacen delivery a Sopocachi?<span class="time">23:07</span></div>
+            <div class="bub early them" data-ai>¡Hola! Sí, llegamos a Sopocachi. Hoy la Familiar de pepperoni está a 85 Bs. ¿Te armo una?<span class="time">23:07</span></div>
+            <div class="bub early me">Sí, una de pepperoni y otra de jamón<span class="time">23:08</span></div>
+            <div class="bub them" data-ai>Listo, dos familiares. Pásame tu dirección y a nombre de quién va.<span class="time">23:08</span></div>
+            <div class="bub me">Rosendo Gutiérrez 410, a nombre de Lucía<span class="time">23:09</span></div>
+            <div class="bub them" data-ai>Tu pedido:<div class="lines"><div><span>1 × Familiar pepperoni</span><span>85</span></div><div><span>1 × Familiar jamón</span><span>80</span></div><div><span>Envío Sopocachi</span><span>10</span></div><div class="tot"><span>Total</span><span>175 Bs</span></div></div>¿Confirmas?<span class="time">23:09</span></div>
+            <div class="bub me">Sí, confirmo<span class="time">23:10</span></div>
+            <div class="bub them" data-ai>Recibido. El local lo confirma y te aviso por aquí.<span class="time">23:10</span></div>
+          </div>
+          <div class="chat-in"><span>Mensaje</span><i></i></div>
+        </div>
+      </div>
+      <div class="wa-side">
+        <p class="wa-cap">Tu tablero de WhatsApp, en el panel</p>
+        <div class="wa-board" data-wa-board role="img" aria-label="Tablero de WhatsApp: el chat de Lucía pasa por Nuevo cliente, En conversación, Pedido en curso, Pedido listo, En camino y Entregado.">
+          <div class="wa-col"><b>Nuevo cliente <span class="n">1</span></b><div class="wa-slot" data-st="nuevo"><article class="wa-card ghost"><span class="av">AV</span><div><b>Andrés V.</b><small>¿Hasta qué hora atienden?</small></div></article></div></div>
+          <div class="wa-col"><b>En conversación <span class="n">0</span></b><div class="wa-slot" data-st="conversando"></div></div>
+          <div class="wa-col"><b>Pedido en curso <span class="n">0</span></b><div class="wa-slot" data-st="pedido"></div></div>
+          <div class="wa-col"><b>Pedido listo <span class="n">0</span></b><div class="wa-slot" data-st="listo"></div></div>
+          <div class="wa-col"><b>En camino <span class="n">1</span></b><div class="wa-slot" data-st="en_camino"><article class="wa-card ghost"><span class="av">CP</span><div><b>Carla P.</b><small>Pedido 479</small></div></article></div></div>
+          <div class="wa-col"><b>Entregado <span class="n">1</span></b><div class="wa-slot" data-st="entregado"><article class="wa-card" data-wa-card><span class="av">LM</span><div><b>Lucía M.</b><small data-wa-note>Pedido 482 · Entregado</small></div><span class="ia">IA</span></article></div></div>
+        </div>
+        <div class="ticket wa-ticket" role="img" aria-label="Pedido 482 de Lucía por WhatsApp: dos pizzas familiares, 175 Bs con el envío a Sopocachi. Entra por confirmar y pasa a aceptado, listo, en camino y entregado, igual que su tarjeta en el tablero.">
+          <div class="ticket-head"><span>Pedido #482 · WhatsApp</span><span>23:10</span></div>
+          <div class="ticket-row"><span>1 × Familiar pepperoni</span><span>85</span></div>
+          <div class="ticket-row"><span>1 × Familiar jamón</span><span>80</span></div>
+          <div class="ticket-row"><span>Envío Sopocachi</span><span>10</span></div>
+          <div class="ticket-total"><span>Total</span><span>175 Bs</span></div>
+          <div>Por WhatsApp · Lucía M.</div>
+          <div>Delivery · Sopocachi</div>
+          <span class="stamp" data-wa-stamp>ENTREGADO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="how-shots rv">
+    <div class="how-shot">{{captura:pedidos-por-confirmar|Pedidos por confirmar en el panel: el pedido que armó el asistente espera que tu equipo lo acepte|phone}}<p class="shot-cap"><b>3</b> En tu panel: «Pedidos por confirmar»</p></div>
+    <div class="how-shot how-shot-wide">{{captura:cocina|Pantalla de cocina con los pedidos en orden de llegada y sus notas|tablet}}<p class="shot-cap"><b>4</b> En la pantalla de cocina</p></div>
+  </div>
+</div></section>
+
+<section class="sec wa-board-sec" id="tablero"><div class="wrap split">
+  <div class="sec-head rv" style="margin:0">
+    <h2>Todos tus chats, ordenados por en qué <span class="sticker">están.</span></h2>
+    <p class="lede">Cada conversación es una tarjeta: nuevo cliente, en conversación, pedido en curso, pedido listo, en camino, entregado. Un número rojo te dice qué espera. Cuando quieras, tu equipo toma el chat y responde desde el panel.</p>
+    {{tutorial:pedido-por-whatsapp}}
+  </div>
+  <div class="board-shots rv">
+    {{captura:whatsapp-tablero|Tablero de chats de WhatsApp en el panel, con cada conversación en su etapa|desktop}}
+    {{captura:whatsapp-quien-responde|Interruptor «Quién responde» de un chat, para que conteste el asistente con IA o tu equipo|phone}}
+  </div>
+</div></section>
+
+<section class="sec wa-base foodbg" id="clientes"><div class="wrap split">
+  <div class="sec-head rv" style="margin:0">
+    <h2>Vuelve a llenar un martes <span class="sticker sun">flojo.</span></h2>
+    <p class="lede">Cada cliente que pide queda en tu base, con su permiso. Eliges a quién escribirle (los que más compran, los que cumplen años, los que dejaron de venir) y mandas tu promoción.</p>
+    <p class="fine">Solo a clientes que dieron permiso. Tu plan trae un saldo inicial de {{precio:promo_arranca}} Bs (Arranca) o {{precio:promo_crece}} Bs (Crece y Escala), que vence a los {{precio:promo_days}} días. Después, {{precio:wa_msg}} Bs por mensaje.</p>
+    <a class="link" href="/funciones/#clientes">Ver clientes en la lista de funciones</a>
+  </div>
+  <div class="base-mock rv">
+    <div class="camp-card" data-camp role="img" aria-label="Nueva campaña por WhatsApp para «Los que más consumen»: le llega a 184 clientes que dieron permiso y se paga con tu saldo de promociones de {{precio:promo_crece}} Bs.">
+      <div class="camp-hd"><b>Nueva campaña por WhatsApp</b><span class="fp-plan">Solo con permiso</span></div>
+      <div><p class="plan-sub">¿A quién le llega?</p>
+      <ul class="camp-segs"><li class="on" data-pick>Los que más consumen</li><li>Cumpleaños este mes</li><li>Dejaron de venir</li><li>Por etiqueta</li></ul></div>
+      <div class="stats camp-stats">
+        <div class="stat"><b class="num" data-count="184">184</b><span>clientes con permiso</span></div>
+        <div class="stat"><b class="num" data-count="{{precio:promo_crece}}">{{precio:promo_crece}}</b><span>Bs de saldo para promociones</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec night wa-connect"><div class="wrap split">
+  <div class="sec-head rv" style="margin:0">
+    <h2>No es un chat aparte. Es la puerta de tu <span class="sticker sun">caja.</span></h2>
+    <ul class="connect">
+      <li><a href="/menu-web/">Lee tu carta del mismo lugar que tu menú web: cambias un precio una vez.<span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="/caja/">El pedido aceptado es un pedido más en tu caja y en tu cocina.<span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="/caja/#cobrar">Si cobras con tu QR, el cliente avisa «ya pagué» en el chat y tu caja lo revisa.<span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+  <ol class="capas-strip rv" aria-label="Las tres piezas de Mezzita">
+    <li class="is-here"><a href="/whatsapp/" aria-current="page">{{captura:whatsapp-chat|Chat de WhatsApp atendido por el asistente con IA|phone}}<span>Tu asistente de WhatsApp</span></a></li>
+    <li><a href="/menu-web/">{{captura:menu-web|Menú web de un local de ejemplo en el celular|phone}}<span>Tu menú web</span></a></li>
+    <li><a href="/caja/">{{captura:pedido-nuevo|Pantalla de nuevo pedido en la caja|phone}}<span>Tu caja e inventario</span></a></li>
+  </ol>
+</div></section>
+
+<section class="sec wa-incl"><div class="wrap incl-grid">
+  <div class="incl-col rv">
+    <h2>Lo que necesitas</h2>
+    <ul class="incl">
+      <li>Un número con WhatsApp Business.</li>
+      <li>Tu celular a mano unos minutos el día que lo conectamos.</li>
+      <li>Tu carta cargada (la cargamos nosotros).</li>
+    </ul>
+  </div>
+  <div class="incl-col rv">
+    <h2>Lo que incluye tu plan</h2>
+    <ul class="incl">
+      <li>Tablero de chats y asistente con IA: todos los planes.</li>
+      <li>Reservas por WhatsApp: Crece y Escala.</li>
+      <li>Avisos de estado del pedido: incluidos.</li>
+      <li>Hasta 3.000 respuestas del asistente al mes por cuenta; después, los chats pasan a tu equipo.</li>
+    </ul>
+    <a class="link" href="/planes/">Ver precios</a>
+  </div>
+</div></section>
+
+<section class="sec" id="preguntas" style="padding-top:0"><div class="wrap grid-2">
+  <div class="sec-head" style="margin:0"><h2>Preguntas frecuentes</h2></div>
+  <div class="faq faq-links">
+    <details><summary>¿Mis clientes tienen que hacer algo distinto?</summary><p>No. Escriben a tu número de siempre y reciben respuesta al momento, con tu carta.</p><a class="link faq-go" href="/demo/">Probar la demo</a></details>
+    <details><summary>¿Puedo responder yo?</summary><p>Sí. Tu equipo toma cualquier chat desde el panel, o tú desde tu celular.</p><a class="link faq-go" href="/funciones/#whatsapp">Ver en funciones</a></details>
+    <details><summary>¿Y si el asistente no sabe algo?</summary><p>Le pasa el chat a tu equipo con una nota. No inventa.</p><a class="link faq-go" href="/funciones/#whatsapp">Ver en funciones</a></details>
+    <details><summary>¿Tiene costo extra?</summary><p>El asistente y los avisos de pedido van en tu plan. Las promociones a tu base usan tu saldo.</p><a class="link faq-go" href="/planes/#no-incluido">Ver lo que no incluye</a></details>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="cta-card">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div style="display:grid;gap:1.2rem">
+      <h2>Que el próximo pedido de las 23:00 no se <span class="sticker">pierda.</span></h2>
+      {{include:riesgos}}
+    </div>
+    <div class="cta-end">
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (whatsapp). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu web hoy gratis, sin compromisos</a>
+        <a class="link" href="/planes/">Ver precios</a>
+      </div>
+{{include:hoy}}
+    </div>
+  </div>
+</div></section>
