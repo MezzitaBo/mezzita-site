@@ -66,6 +66,7 @@
       document.addEventListener('click', function(e){ if(!sheet.hidden && !header.contains(e.target)) setOpen(false); });
       window.addEventListener('resize', function(){ if(window.innerWidth > 980 && !sheet.hidden) setOpen(false); }, {passive:true});
     }
+    setupMenus(header);
     if(!capsule || reduce || !canHover) return;
     var raf = null;
     header.addEventListener('mousemove', function(e){
@@ -85,6 +86,54 @@
       });
     });
     nav.addEventListener('mouseleave', function(){ lens.style.opacity = '0'; shown = false; });
+  }
+
+  /* ---------------------------------------------------------- Menús «Producto» y «Recursos» del header
+     Sin JavaScript, el botón es un enlace a la primera opción y el CSS abre el menú con :hover y :focus-within.
+     Aquí: clic o toque abre y cierra; con mouse se abre al pasar; Esc cierra; flechas, Inicio y Fin recorren. */
+  function setupMenus(header){
+    var dds = [].slice.call(header.querySelectorAll('[data-dd]'));
+    if(!dds.length) return;
+    function set(dd, open){
+      dd.classList.toggle('open', open);
+      dd.querySelector('[data-dd-btn]').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) dd.hovered = false;
+    }
+    function closeAll(except){ dds.forEach(function(d){ if(d !== except && d.classList.contains('open')) set(d, false); }); }
+    dds.forEach(function(dd){
+      var btn = dd.querySelector('[data-dd-btn]'), menu = dd.querySelector('.nav-dd-menu'), timer = null;
+      if(!btn || !menu) return;
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', menu.id);
+      function items(){ return [].slice.call(menu.querySelectorAll('a')); }
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        // abierto al pasar el mouse: el clic lo deja fijo; si no, abre o cierra
+        if(dd.hovered){ dd.hovered = false; return; }
+        var open = !dd.classList.contains('open'); closeAll(dd); set(dd, open);
+      });
+      btn.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowDown' || e.key === ' '){ e.preventDefault(); closeAll(dd); set(dd, true); items()[0].focus(); }
+      });
+      menu.addEventListener('keydown', function(e){
+        var list = items(), i = list.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){ e.preventDefault(); list[(i + 1) % list.length].focus(); }
+        else if(e.key === 'ArrowUp'){ e.preventDefault(); if(i <= 0) btn.focus(); else list[i - 1].focus(); }
+        else if(e.key === 'Home'){ e.preventDefault(); list[0].focus(); }
+        else if(e.key === 'End'){ e.preventDefault(); list[list.length - 1].focus(); }
+      });
+      dd.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dd.classList.contains('open')){ set(dd, false); btn.focus(); } });
+      dd.addEventListener('focusout', function(e){ if(!dd.contains(e.relatedTarget)) set(dd, false); });
+      if(canHover){
+        dd.addEventListener('mouseenter', function(){
+          clearTimeout(timer);
+          if(!dd.classList.contains('open')){ closeAll(dd); set(dd, true); dd.hovered = true; }
+        });
+        dd.addEventListener('mouseleave', function(){ clearTimeout(timer); timer = setTimeout(function(){ set(dd, false); }, 180); });
+      }
+    });
+    document.addEventListener('click', function(e){ if(!(e.target.closest && e.target.closest('[data-dd]'))) closeAll(); });
   }
 
   document.querySelectorAll('[data-year]').forEach(function(n){ n.textContent = new Date().getFullYear(); });

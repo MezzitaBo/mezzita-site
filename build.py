@@ -111,6 +111,64 @@ MARK = '<img src="/assets/logo-mark.svg" alt="" width="518" height="417">'
 NAV = [("funciones", "/funciones/", "Funciones"), ("planes", "/planes/", "Precios"),
        ("demo", "/demo/", "Demo"), ("diagnostico", "/diagnostico/", "Radiografía gratis")]
 
+# --- Rediseño 2026-12-17: las tres capas (contrato para las páginas en README, «Contrato del rediseño») ---
+# clave, página, nombre, subtítulo del menú. Orden del dueño: WhatsApp, menú web, caja.
+CAPAS = [("whatsapp", "/whatsapp/", "Tu asistente de WhatsApp", "Contesta y arma pedidos en tu mismo número"),
+         ("menu-web", "/menu-web/", "Tu menú web", "Tu carta, pedidos y QR de mesa"),
+         ("caja", "/caja/", "Tu caja e inventario", "Pedidos, cobros, cierre y stock")]
+CAPA = {k: (href, nombre) for k, href, nombre, _ in CAPAS}
+NAV_PRODUCTO = [(href, nombre, sub) for _, href, nombre, sub in CAPAS] + [("/funciones/", "Todas las funciones", "La lista completa")]
+NAV_RECURSOS = [("/diagnostico/", "Radiografía gratis", "Revisa tu ficha de Google en 2 minutos"),
+                ("/calculadora/", "Calculadora", "Cuánto se queda la app de delivery"),
+                ("/empezar/", "Qué necesitas mandar", "Tres cosas por WhatsApp"),
+                ("/blog/", "Blog", "Guías por tipo de negocio")]
+CHEVRON = '<svg class="nav-dd-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# Rutas del build (las llena build() antes de escribir las páginas). Las guardas leen de aquí: el header nuevo sale solo
+# con las tres páginas de capa, «Tutoriales» solo con el hub, y el footer no enlaza páginas que no existen.
+BUILT = set()
+
+
+def capas_listas():
+    return all(href in BUILT for _, href, _, _ in CAPAS)
+
+
+def es_actual(href, path):
+    return path == href or (href in ("/blog/", "/tutoriales/") and path.startswith(href))
+
+
+def header_nav(path):
+    """Header nuevo (§2): «Producto ▾», Precios, Demo, Tutoriales (con hub), «Recursos ▾». Sin JavaScript, el botón de
+    cada menú es un enlace a su primera opción y el menú se abre con :hover y :focus-within."""
+    cur = lambda href: ' aria-current="page"' if es_actual(href, path) else ""
+
+    def menu(key, label, items, extra=""):
+        hijos = "".join(f'<a href="{h}"{cur(h)}><b>{n}</b><span>{s}</span></a>' for h, n, s in items)
+        actual = " is-current" if any(es_actual(h, path) for h, _, _ in items) else ""
+        return (f'<div class="nav-dd{extra}" data-dd><a class="pill nav-dd-btn{actual}" href="{items[0][0]}" data-dd-btn>{label}{CHEVRON}</a>'
+                f'<div class="nav-dd-menu" id="dd-{key}">{hijos}</div></div>')
+    pills = [menu("producto", "Producto", NAV_PRODUCTO),
+             f'<a class="pill" href="/planes/"{cur("/planes/")}>Precios</a>', f'<a class="pill" href="/demo/"{cur("/demo/")}>Demo</a>']
+    if "/tutoriales/" in BUILT:
+        pills.append(f'<a class="pill" href="/tutoriales/"{cur("/tutoriales/")}>Tutoriales</a>')
+    pills.append(menu("recursos", "Recursos", NAV_RECURSOS, " nav-dd-end"))
+    nav = "".join(pills)
+    a = lambda h, n: f'<a href="{h}"{cur(h)}>{n}</a>'
+    grupo = lambda key, titulo, items: (f'<div class="mnav-g" role="group" aria-labelledby="mnav-{key}"><p class="mnav-h" id="mnav-{key}">{titulo}</p>'
+                                        + "".join(a(h, n) for h, n, _ in items) + "</div>")
+    medio = a("/planes/", "Precios") + a("/demo/", "Demo") + (a("/tutoriales/", "Tutoriales") if "/tutoriales/" in BUILT else "")
+    mnav = grupo("producto", "Producto", NAV_PRODUCTO) + f'<div class="mnav-g">{medio}</div>' + grupo("recursos", "Recursos", NAV_RECURSOS)
+    return nav, mnav
+
+
+def footer_cols():
+    """Columnas «Producto» y «Aprende» del footer (§2). Un enlace a una página del sitio sale solo si esa página está en el build."""
+    ok = lambda items: "".join(f'<a href="{h}">{n}</a>' for h, n in items if h in BUILT)
+    producto = ok([(h, n) for _, h, n, _ in CAPAS] + [("/funciones/", "Todas las funciones"), ("/planes/", "Precios"), ("/demo/", "Demo")])
+    aprende = ok([("/tutoriales/", "Tutoriales"), ("/blog/", "Blog"), ("/diagnostico/", "Radiografía de tu ficha"),
+                  ("/calculadora/", "Calculadora de pérdida"), ("/empezar/", "Qué necesitas mandar")])
+    return (f'<div><h4>Producto</h4>{producto}</div>'
+            f'<div><h4>Aprende</h4>{aprende}<a href="https://app.mezzita.com/login">Ingresar a mi panel</a></div>')
+
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>')
 
 # Oferta del 2026-12-09: el botón principal y el primer mensaje de WhatsApp. El mensaje dice de qué página viene el
@@ -119,12 +177,15 @@ CTA_OFERTA = "Tu web hoy gratis, sin compromisos"
 CTA_CONFIANZA = "Te respondemos al momento, de día o de noche · Sin compromiso"
 CTA_CONFIANZA_BARRA = "Antes de las 18:00, la ves hoy · Sin compromiso"  # una línea a 360 px
 FUENTES = {"/": "inicio", "/planes/": "precios", "/empezar/": "empezar", "/demo/": "demo", "/garantias/": "garantías",
-           "/calculadora/": "calculadora", "/diagnostico/": "diagnóstico", "/funciones/": "funciones"}
+           "/calculadora/": "calculadora", "/diagnostico/": "diagnóstico", "/funciones/": "funciones",
+           "/whatsapp/": "whatsapp", "/menu-web/": "menú web", "/caja/": "caja", "/tutoriales/": "tutoriales"}
 
 
 def wa_oferta(path, resto="Mi local: ___"):
-    """Primer mensaje del botón principal: «Hola, vengo de mezzita.com (precios). Quiero mi web gratis…»."""
-    fuente = "blog" if path.startswith("/blog/") else FUENTES.get(path, "web")
+    """Primer mensaje del botón principal: «Hola, vengo de mezzita.com (precios). Quiero mi web gratis…».
+    Blog y tutoriales van por prefijo: toda página bajo /blog/ es «blog» y toda página bajo /tutoriales/ es «tutoriales»."""
+    fuente = ("blog" if path.startswith("/blog/") else "tutoriales" if path.startswith("/tutoriales/")
+              else FUENTES.get(path, "web"))
     return f"Hola, vengo de mezzita.com ({fuente}). Quiero mi web gratis, sin compromiso. {resto}".strip()
 
 
@@ -161,13 +222,26 @@ def site_ld(meta):
     return "".join(jsonld(b) for b in blocks)
 
 
+def css_links(meta):
+    """Metadato "css": ["capas.css", "pages/home.css"] → un <link> por archivo de assets/, después de site.css."""
+    out = []
+    for c in meta.get("css", []):
+        if not re.fullmatch(r"[a-z0-9-]+(/[a-z0-9-]+)*\.css", c) or not os.path.isfile(os.path.join(ASSETS, c)):
+            sys.exit(f'{meta["path"]}: "css" pide assets/{c}, que no existe (rutas relativas a assets/, en minúsculas)')
+        out.append(f'<link rel="stylesheet" href="/assets/{c}">')
+    return "".join(out)
+
+
 def layout(meta, body):
-    nav = "".join(
-        '<a class="pill" href="%s"%s>%s</a>' % (href, ' aria-current="page"' if meta.get("nav") == key else "", label)
-        for key, href, label in NAV)
-    mnav = "".join(
-        '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if meta.get("nav") == key else "", label)
-        for key, href, label in NAV) + '<a href="/blog/">Blog</a>'
+    if capas_listas():
+        nav, mnav = header_nav(meta["path"])
+    else:  # header de siempre, hasta que existan las tres páginas de capa
+        nav = "".join(
+            '<a class="pill" href="%s"%s>%s</a>' % (href, ' aria-current="page"' if meta.get("nav") == key else "", label)
+            for key, href, label in NAV)
+        mnav = "".join(
+            '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if meta.get("nav") == key else "", label)
+            for key, href, label in NAV) + '<a href="/blog/">Blog</a>'
     scripts = "".join('<script src="/assets/%s" defer></script>' % s for s in meta.get("scripts", []))
     if any(x.startswith("demo-vivo/") for x in meta.get("scripts", [])):  # el demo lee el mismo interruptor
         scripts = '<script>window.MZ_EVENTOS=%s</script>' % ("true" if EVENTOS else "false") + scripts
@@ -207,7 +281,7 @@ def layout(meta, body):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">{css_links(meta)}
 {site_ld(meta)}
 {meta.get("head","")}
 </head>
@@ -229,8 +303,8 @@ def layout(meta, body):
 </main>
 <footer class="ft"><div class="wrap">
 <div><a class="logo" href="/" aria-label="Mezzita, inicio">{LOGO}</a>
-<p style="margin-top:.8rem;max-width:22rem">Pedidos en mesa y delivery, cobrados por QR, para restaurantes, pizzerías, bares, cafés y heladerías de Bolivia. Del equipo detrás de Levisoft.</p></div>
-<div><h4>Sitio</h4><a href="/funciones/">Funciones</a><a href="/planes/">Precios</a><a href="/demo/">Demo de pedidos</a><a href="/diagnostico/">Radiografía de tu ficha</a><a href="/calculadora/">Calculadora de pérdida</a><a href="/empezar/">Qué necesitas entregar</a><a href="/blog/">Blog</a><a href="https://app.mezzita.com/login">Ingresar a mi panel</a></div>
+<p style="margin-top:.8rem;max-width:22rem">Un asistente con IA en tu WhatsApp, tu menú web y tu caja con inventario, para restaurantes, pizzerías, bares, cafés y heladerías de Bolivia. 0 % de comisión. Del equipo detrás de Levisoft.</p></div>
+{footer_cols()}
 <div><h4>Legal</h4><a href="/terminos/">Términos del servicio</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a><a href="/garantias/">Garantías</a><a href="/assets/docs/contrato-modelo-mezzita.pdf" target="_blank" rel="noopener">Contrato modelo (PDF)</a></div>
 <div><h4>Hablemos</h4><a data-wa="{wa_hola}" href="https://wa.me/59162506518">WhatsApp +591 62506518</a><a href="mailto:hola@mezzita.com">hola@mezzita.com</a><h4 class="ft-sub">Síguenos</h4><a href="https://www.instagram.com/mezzita.bolivia/" target="_blank" rel="noopener">Instagram @mezzita.bolivia</a><a href="https://www.tiktok.com/@mezzita.bo" target="_blank" rel="noopener">TikTok @mezzita.bo</a></div>
 <div><h4>Socios</h4><a class="ft-levi" href="https://levisoft.pro" target="_blank" rel="noopener"><span class="muted">Ingeniería de</span><img src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393" loading="lazy"></a></div>
@@ -260,6 +334,157 @@ def precios(text):
     return re.sub(r"\{\{precio:([a-z_]+)\}\}", lambda m: str(PRECIOS[m.group(1)]), text)
 
 
+def webp_size(path):
+    """Ancho y alto de un .webp (VP8, VP8L o VP8X) leyendo su cabecera, sin dependencias."""
+    with open(path, "rb") as f:
+        h = f.read(30)
+    if len(h) < 30 or h[:4] != b"RIFF" or h[8:12] != b"WEBP":
+        sys.exit(f"{os.path.relpath(path, ROOT)}: no es un WebP válido")
+    kind = h[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(h[24:27], "little"), 1 + int.from_bytes(h[27:30], "little")
+    if kind == b"VP8L":
+        b = int.from_bytes(h[21:25], "little")
+        return 1 + (b & 0x3FFF), 1 + ((b >> 14) & 0x3FFF)
+    if kind == b"VP8 ":
+        return int.from_bytes(h[26:28], "little") & 0x3FFF, int.from_bytes(h[28:30], "little") & 0x3FFF
+    sys.exit(f"{os.path.relpath(path, ROOT)}: WebP de tipo desconocido {kind!r}")
+
+
+# --- Tutoriales: src/_data/tutoriales.json (forma en README, «Manifiesto de tutoriales») ---
+ROLES = ["owner", "admin", "cashier", "waiter", "kitchen", "bar"]  # los roles del panel
+TUTO_ASSETS = os.path.join(ASSETS, "tutoriales")  # <slug>.webp (póster) y <slug>.vtt (subtítulos)
+
+
+def leer_tutoriales():
+    """Valida el manifiesto y devuelve la lista en su orden. Falla el build con un mensaje si algo no cuadra.
+    Un tutorial publicado necesita video, duracion_s, fecha, y su póster y sus subtítulos en assets/tutoriales/."""
+    f = os.path.join(SRC, "_data", "tutoriales.json")
+    if not os.path.exists(f):
+        return []
+    lista = json.load(open(f, encoding="utf8")).get("tutoriales")
+    if not isinstance(lista, list):
+        sys.exit("tutoriales.json: «tutoriales» debe ser una lista")
+    vistos = set()
+    for i, t in enumerate(lista, 1):
+        ref = f"tutoriales.json: tutorial {i}" + (f" «{t.get('slug')}»" if isinstance(t, dict) and t.get("slug") else "")
+        if not isinstance(t, dict):
+            sys.exit(f"{ref}: debe ser un objeto")
+        slug = t.get("slug")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug) or slug in vistos:
+            sys.exit(f"{ref}: «slug» falta, tiene otro formato (minúsculas y guiones) o está repetido")
+        vistos.add(slug)
+        for k in ("titulo", "pregunta", "despues"):
+            if not isinstance(t.get(k), str) or not t[k].strip():
+                sys.exit(f"{ref}: falta «{k}»")
+            if re.search(r'["<>]', t[k]):  # van a <title> y a atributos: comillas «», nunca " ni etiquetas
+                sys.exit(f"{ref}: «{k}» no puede llevar \" ni < >; usa «»")
+        if t.get("capa") not in CAPA:
+            sys.exit(f"{ref}: «capa» debe ser una de {list(CAPA)}")
+        if not isinstance(t.get("roles"), list) or not t["roles"] or any(r not in ROLES for r in t["roles"]) or len(set(t["roles"])) != len(t["roles"]):
+            sys.exit(f"{ref}: «roles» debe ser una lista sin repetir con valores de {ROLES}")
+        if not isinstance(t.get("pantalla"), str) or not t["pantalla"].startswith("/"):
+            sys.exit(f"{ref}: «pantalla» es la ruta del panel que enseña, por ejemplo «/shift»")
+        for k in ("palabras", "pasos"):
+            if not isinstance(t.get(k), list) or not t[k] or not all(isinstance(x, str) and x.strip() for x in t[k]):
+                sys.exit(f"{ref}: «{k}» debe ser una lista de textos")
+        if not isinstance(t.get("publicado"), bool):
+            sys.exit(f"{ref}: «publicado» debe ser true o false")
+        if t["publicado"]:
+            v = t.get("video")
+            if not isinstance(v, str) or not re.fullmatch(r"(https://[a-z0-9.-]+|/assets/tutoriales)/[^\s\"'<>]+\.mp4", v):
+                sys.exit(f"{ref}: publicado sin «video» (URL https://… o /assets/tutoriales/….mp4)")
+            if not isinstance(t.get("duracion_s"), int) or isinstance(t["duracion_s"], bool) or t["duracion_s"] <= 0:
+                sys.exit(f"{ref}: publicado sin «duracion_s» (segundos, entero)")
+            try:
+                datetime.date.fromisoformat(t.get("fecha") or "")
+            except ValueError:
+                sys.exit(f"{ref}: publicado sin «fecha» AAAA-MM-DD (el día que se publicó)")
+            for ext in ("webp", "vtt"):
+                if not os.path.isfile(os.path.join(TUTO_ASSETS, f"{slug}.{ext}")):
+                    sys.exit(f"{ref}: publicado sin assets/tutoriales/{slug}.{ext}")
+    return lista
+
+
+TUTORIALES = leer_tutoriales()
+TUTO = {t["slug"]: t for t in TUTORIALES}
+TUTO_PUB = [t for t in TUTORIALES if t["publicado"]]  # con al menos uno, el build arma /tutoriales/ (el hub)
+PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>'
+
+
+def duracion(s):
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def tutorial(slug):
+    if slug not in TUTO:
+        sys.exit(f"{{{{tutorial:{slug}}}}}: no hay un tutorial con ese slug en src/_data/tutoriales.json")
+    return TUTO[slug]
+
+
+def tuto_chip(slug):
+    """{{tutorial:slug}} → «▶ Mira cómo se hace · 1:20», solo si el video está publicado (si no, nada)."""
+    t = tutorial(slug)
+    if not t["publicado"]:
+        return ""
+    return f'<a class="tuto-chip" href="/tutoriales/{slug}/">{PLAY}Mira cómo se hace · {duracion(t["duracion_s"])}</a>'
+
+
+def tuto_card(slug, con_capa=True):
+    """{{tutorial-card:slug}} → tarjeta con póster, capa, título, pregunta y duración, solo si está publicado."""
+    t = tutorial(slug)
+    if not t["publicado"]:
+        return ""
+    w, h = webp_size(os.path.join(TUTO_ASSETS, f"{slug}.webp"))
+    capa = f'<span class="tuto-capa">{esc(CAPA[t["capa"]][1])}</span>' if con_capa else ""
+    return (f'<a class="tuto-card" href="/tutoriales/{slug}/"><span class="tuto-poster">'
+            f'<img src="/assets/tutoriales/{slug}.webp" width="{w}" height="{h}" loading="lazy" alt="">'
+            f'<span class="tuto-dur">{PLAY}{duracion(t["duracion_s"])}</span></span>{capa}'
+            f'<span class="tuto-title">{esc(t["titulo"])}</span><span class="tuto-q">{esc(t["pregunta"])}</span></a>')
+
+
+def tutoriales_link(label):
+    """{{tutoriales-link}} o {{tutoriales-link|Texto}} → enlace al hub, solo si el hub existe."""
+    if not TUTO_PUB:
+        return ""
+    return f'<a class="link" href="/tutoriales/">{esc(label or "Ver todos los tutoriales →")}</a>'
+
+
+MARCOS = ("phone", "tablet", "desktop")
+CAPTURAS = os.path.join(ASSETS, "app")
+
+
+def captura(arg):
+    """{{captura:nombre|alt|marco}} → <figure class="shot shot-<marco>"> con assets/app/<nombre>.webp, con su ancho y alto.
+    marco: phone (por defecto), tablet o desktop. Si falta el archivo el build falla; con CAPTURAS_PENDIENTES=1 dibuja
+    una caja neutra (solo para trabajar en local, nunca en un deploy)."""
+    partes = arg.split("|")
+    nombre, alt = partes[0].strip(), (partes[1].strip() if len(partes) > 1 else "")
+    marco = partes[2].strip() if len(partes) > 2 and partes[2].strip() else "phone"
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nombre) or not alt or marco not in MARCOS or len(partes) > 3:
+        sys.exit(f"{{{{captura:{arg}}}}}: se escribe {{{{captura:nombre|texto alternativo|marco}}}}, marco = {', '.join(MARCOS)}")
+    f = os.path.join(CAPTURAS, nombre + ".webp")
+    if not os.path.isfile(f):
+        if os.environ.get("CAPTURAS_PENDIENTES") == "1":
+            print(f"AVISO captura pendiente: assets/app/{nombre}.webp (caja neutra; no hagas deploy así)")
+            return f'<figure class="shot shot-{marco} shot-pendiente"><span class="shot-ph" role="img" aria-label="{esc(alt)}"></span></figure>'
+        sys.exit(f"{{{{captura:{arg}}}}}: falta assets/app/{nombre}.webp (para trabajar sin ella: CAPTURAS_PENDIENTES=1)")
+    w, h = webp_size(f)
+    return f'<figure class="shot shot-{marco}"><img src="/assets/app/{nombre}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}"></figure>'
+
+
+def macros(html):
+    """{{tutorial:…}}, {{tutorial-card:…}}, {{tutoriales-link}} y {{captura:…}}. Un macro mal escrito hace fallar el build."""
+    html = re.sub(r"\{\{tutorial:([^{}]*)\}\}", lambda m: tuto_chip(m.group(1)), html)
+    html = re.sub(r"\{\{tutorial-card:([^{}]*)\}\}", lambda m: tuto_card(m.group(1)), html)
+    html = re.sub(r"\{\{tutoriales-link(?:\|([^{}|]+))?\}\}", lambda m: tutoriales_link(m.group(1)), html)
+    html = re.sub(r"\{\{captura:([^{}]*)\}\}", lambda m: captura(m.group(1)), html)
+    resto = re.search(r"\{\{(tutorial|captura)[^{}]*\}\}", html)
+    if resto:
+        sys.exit(f"macro mal escrito: {resto.group(0)}")
+    return html
+
+
 def include(html):
     """Sustituye {{include:nombre}} por src/_partials/nombre.html (una pasada basta)."""
     def rep(m):
@@ -270,6 +495,7 @@ def include(html):
     html = re.sub(r"\{\{include:([a-z0-9_-]+)\}\}", rep, html)
     html = precios(eventos(html))
     html = html.replace("{{promociones}}", promociones_html(PROMOS, PROMOS_PROXIMAS))
+    html = macros(html)
     return re.sub(r"\{\{icon:([a-z]+)\}\}", lambda m: icon_svg(m.group(1)), html)
 
 
@@ -483,6 +709,94 @@ def render_rubro_index(rubro, posts):
     return meta, body
 
 
+def cta_final(path):
+    """Tarjeta de cierre de las páginas generadas: el botón principal (mensaje con la fuente de la página) y la línea de «hoy»."""
+    return (f'<section class="sec"><div class="wrap"><div class="cta-card">'
+            f'<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>'
+            f'<div style="display:grid;gap:1rem"><p class="eyebrow">0 % de comisión · Nosotros lo configuramos</p>'
+            f'<h2>Todo esto, listo en tu local con <span class="sticker">nuestro equipo.</span></h2>'
+            f'<p class="lede">Mándanos tu carta, tus redes y los datos de tu local. Nuestro equipo de expertos te arma tu web y te la muestra, gratis. '
+            f'Si te encanta, la activamos: lista en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión.</p></div>'
+            f'<div class="cta-row" style="justify-content:flex-end"><a class="btn btn-primary btn-lg" data-wa="{esc(wa_oferta(path))}" href="https://wa.me/59162506518">{CTA_OFERTA}</a>'
+            f'<a class="link" href="/demo/">o prueba la demo primero</a></div>'
+            f'<p class="cta-sub"><span class="ok">✓</span>{CTA_CONFIANZA}</p>{{{{include:hoy}}}}</div></div></section>')
+
+
+def render_tutoriales_hub():
+    """/tutoriales/ (§3.6): los tutoriales publicados, por capa en el orden del dueño. Una capa sin ninguno no sale."""
+    grupos = []
+    for key, href, nombre, _ in CAPAS:
+        mios = [t for t in TUTO_PUB if t["capa"] == key]
+        if not mios:
+            continue
+        ver = f'<a class="link" href="{href}">Ver la capa completa →</a>' if href in BUILT else ""
+        cards = "".join(f"<li>{tuto_card(t['slug'], con_capa=False)}</li>" for t in mios)
+        grupos.append(f'<section class="sec-tight" id="{key}"><div class="wrap"><div class="sec-head row"><h2>{esc(nombre)}</h2>{ver}</div>'
+                      f'<ul class="tuto-grid">{cards}</ul></div></section>')
+    pedir = esc("Hola, vengo de mezzita.com (tutoriales). Quiero ver un tutorial de: ___")
+    body = (f'<section class="page-head" style="padding-bottom:0"><div class="wrap"><div class="hero-copy" style="max-width:52rem">'
+            f'<p class="eyebrow">Tutoriales</p><h1>Cómo se usa Mezzita, en videos de un <span class="sticker">minuto.</span></h1>'
+            f'<p class="lede">Para ti y para tu equipo. Cada video responde una pregunta: qué tocas y qué pasa después. Grabados en nuestro local de ejemplo.</p>'
+            f'</div></div></section>{"".join(grupos)}'
+            f'<section class="sec-tight"><div class="wrap"><div class="tuto-band"><p><b>¿Falta un tutorial?</b> Escríbenos y lo grabamos.</p>'
+            f'<a class="link" data-wa="{pedir}" href="https://wa.me/59162506518">Pedir un tutorial por WhatsApp</a></div></div></section>'
+            + cta_final("/tutoriales/"))
+    todos = len(TUTO_PUB) == len(TUTORIALES)  # la lista de temas solo cuando están todos (nada se anuncia antes de existir)
+    desc = ("Videos cortos para tu equipo: cómo tomar un pedido, cobrar con QR, cerrar la caja, registrar una compra, contar el stock, atender pedidos de WhatsApp y cambiar tu carta."
+            if todos else "Videos cortos para ti y tu equipo: qué tocas en tu panel de Mezzita y qué pasa después. Grabados en nuestro local de ejemplo.")
+    meta = {"title": "Tutoriales de Mezzita: cómo usar tu panel, paso a paso", "desc": desc, "path": "/tutoriales/", "nav": "tutoriales",
+            "css": ["capas.css"], "head": jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Tutoriales de Mezzita",
+                                                  "url": SITE + "/tutoriales/", "inLanguage": "es-BO"})}
+    return meta, body
+
+
+def render_tutorial(t, prev, sig):
+    """/tutoriales/<slug>/ (§3.6): video vertical (sin autoplay, preload none, subtítulos), pasos, qué pasa después."""
+    slug, (capa_href, capa_nombre) = t["slug"], CAPA[t["capa"]]
+    w, h = webp_size(os.path.join(TUTO_ASSETS, f"{slug}.webp"))
+    video = t["video"] if t["video"].startswith("https://") else SITE + BASE + t["video"]
+    capa_link = f'<a href="{capa_href}">{esc(capa_nombre)}</a>' if capa_href in BUILT else esc(capa_nombre)
+    ver = f'<a class="link" href="{capa_href}">Ver {esc(capa_nombre[0].lower() + capa_nombre[1:])} →</a>' if capa_href in BUILT else ""
+    pasos = "".join(f"<li>{esc(p)}</li>" for p in t["pasos"])
+    nav = "".join(f'<a class="tuto-{k}" href="/tutoriales/{x["slug"]}/"><span class="eyebrow">{lab}</span>{esc(x["titulo"])}</a>'
+                  for k, lab, x in (("prev", "← Anterior", prev), ("next", "Siguiente →", sig)) if x)
+    prevnext = f'<nav class="tuto-prevnext" aria-label="Más tutoriales">{nav}</nav>' if nav else ""
+    body = (f'<section class="page-head"><div class="wrap">'
+            f'<nav class="crumbs" aria-label="Ruta"><a href="/tutoriales/">Tutoriales</a> · {capa_link}</nav>'
+            f'<div class="tuto-layout"><div class="tuto-head hero-copy"><h1>{esc(t["titulo"])}</h1><p class="lede">{esc(t["pregunta"])}</p></div>'
+            f'<figure class="tuto-player"><video controls playsinline preload="none" width="{w}" height="{h}" poster="/assets/tutoriales/{slug}.webp">'
+            f'<source src="{esc(video)}" type="video/mp4"><track kind="captions" src="/assets/tutoriales/{slug}.vtt" srclang="es" label="Español" default>'
+            f'</video></figure>'
+            f'<div class="tuto-body"><h2>Paso a paso</h2><ol class="steps-n">{pasos}</ol>'
+            f'<h2>Lo que pasa después</h2><p>{esc(t["despues"])}</p>'
+            f'<p class="fine">Grabado en nuestro local de ejemplo, con datos de ejemplo.</p>{ver}</div></div>'
+            f'{prevnext}</div></section>'
+            + cta_final(f"/tutoriales/{slug}/"))
+    desc = f'{t["pregunta"]} {t["despues"]}'
+    ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": t["titulo"], "description": desc,
+          "thumbnailUrl": f"{SITE}{BASE}/assets/tutoriales/{slug}.webp", "uploadDate": t["fecha"],
+          "duration": f"PT{t['duracion_s'] // 60}M{t['duracion_s'] % 60}S", "contentUrl": video, "inLanguage": "es-BO",
+          "publisher": {"@id": SITE + "/#org"}}
+    meta = {"title": f"{t['titulo']} · Tutoriales de Mezzita", "desc": desc, "path": f"/tutoriales/{slug}/", "nav": "tutoriales",
+            "css": ["capas.css"], "date": t["fecha"], "head": jsonld(ld)}
+    return meta, body
+
+
+ALIAS = [("/ayuda", "/tutoriales/"), ("/videos", "/tutoriales/"), ("/tutorial", "/tutoriales/"), ("/asistente", "/whatsapp/"),
+         ("/menu", "/menu-web/"), ("/inventario", "/caja/"), ("/pos", "/caja/")]
+
+
+def tutoriales_json():
+    """dist/tutoriales.json (§5.6): los publicados, para la ayuda del panel y el asistente del equipo. Lista vacía si no hay."""
+    out = []
+    for t in TUTO_PUB:
+        video = t["video"] if t["video"].startswith("https://") else SITE + BASE + t["video"]
+        out.append({"slug": t["slug"], "titulo": t["titulo"], "pregunta": t["pregunta"], "capa": t["capa"], "roles": t["roles"],
+                    "pantalla": t["pantalla"], "palabras": t["palabras"], "pasos": t["pasos"], "url": f"{SITE}{BASE}/tutoriales/{t['slug']}/",
+                    "video": video, "poster": f"{SITE}{BASE}/assets/tutoriales/{t['slug']}.webp", "duracion_s": t["duracion_s"]})
+    return json.dumps({"generado": datetime.date.today().isoformat(), "tutoriales": out}, ensure_ascii=False, indent=1) + "\n"
+
+
 def read_pages():
     pages = []
     for name in sorted(os.listdir(SRC)):
@@ -532,6 +846,15 @@ def build():
                 pages.append(render_rubro_index(r, metas))
         for m, b in raw_posts:
             pages.append((m, include(render_post(m, b, metas))))
+    BUILT.update(m["path"] for m, _ in pages)
+    if TUTO_PUB:  # el hub y una página por tutorial publicado; con cero publicados no se arma nada
+        gen = [render_tutoriales_hub()] + [render_tutorial(t, TUTO_PUB[i - 1] if i else None, TUTO_PUB[i + 1] if i + 1 < len(TUTO_PUB) else None)
+                                           for i, t in enumerate(TUTO_PUB)]
+        pages += [(m, include(b)) for m, b in gen]
+        BUILT.update(m["path"] for m, _ in gen)
+    rutas = [m["path"] for m, _ in pages]
+    if len(rutas) != len(set(rutas)):
+        sys.exit("dos páginas con la misma ruta: " + ", ".join(sorted({r for r in rutas if rutas.count(r) > 1})))
     for target in ("dist", "preview"):
         d = os.path.join(ROOT, target)
         shutil.rmtree(d, ignore_errors=True)
@@ -560,10 +883,15 @@ def build():
     urls = "".join(f"<url><loc>{SITE}{BASE}{m['path']}</loc><lastmod>{lastmod(m)}</lastmod></url>" for m, _ in pages if not m.get("noindex"))
     open(os.path.join(ROOT, "dist", "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-    open(os.path.join(ROOT, "dist", "_redirects"), "w").write("/experiencia / 301\n/experiencia/ / 301\n/casos / 301\n/casos/ / 301\n/servicios /funciones/ 301\n/servicios/ /funciones/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas/ /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n")  # Cloudflare Pages
+    # alias del rediseño: cada uno sale solo cuando su página existe (guarda)
+    alias = "".join(f"{a} {b} 301\n{a}/ {b} 301\n" for a, b in ALIAS if b in BUILT)
+    open(os.path.join(ROOT, "dist", "_redirects"), "w").write("/experiencia / 301\n/experiencia/ / 301\n/casos / 301\n/casos/ / 301\n/servicios /funciones/ 301\n/servicios/ /funciones/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n/blog/restaurantes/comision-pedidosya-yango-bolivia-cuanto-pagas/ /blog/restaurantes/comision-apps-delivery-bolivia-cuanto-pagas/ 301\n" + alias)  # Cloudflare Pages
     open(os.path.join(ROOT, "dist", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}{BASE}/sitemap.xml\n")
     open(os.path.join(ROOT, "dist", "llms.txt"), "w", encoding="utf8").write(llms_txt(pages))
     open(os.path.join(ROOT, "dist", "agente.json"), "w", encoding="utf8").write(agente_json(pages, [m for m, _ in raw_posts]))
+    open(os.path.join(ROOT, "dist", "tutoriales.json"), "w", encoding="utf8").write(tutoriales_json())
+    # el commit que está en vivo: Cloudflare Pages define CF_PAGES_COMMIT_SHA; en local, «local»
+    open(os.path.join(ROOT, "dist", "version.txt"), "w").write((os.environ.get("CF_PAGES_COMMIT_SHA") or "local") + "\n")
     revisar_sitio()
     print("ok:", ", ".join(m["path"] for m, _ in pages))
 
@@ -589,10 +917,17 @@ def llms_txt(pages):
 
 # --- agente.json: datos públicos para el asistente de WhatsApp (ver README, «agente.json») ---
 AGENTE_PAGINAS = ["/", "/planes/", "/funciones/", "/garantias/", "/empezar/", "/calculadora/", "/diagnostico/"]
+# Páginas del rediseño (2026-12-17): cada una entra, en este orden, solo cuando está en el build (guarda), así cada
+# merge intermedio deja un archivo válido. Las páginas de cada tutorial no entran: Sofía manda el hub.
+AGENTE_PAGINAS_SI_EXISTEN = ["/whatsapp/", "/menu-web/", "/caja/", "/tutoriales/"]
 # tope de caracteres por página; las demás van completas (la home es sobre todo gancho; de la radiografía basta la
-# presentación, las 10 preguntas son para quien la hace)
-AGENTE_TEXTO_MAX = {"/": 1500, "/diagnostico/": 320}
+# presentación, las 10 preguntas son para quien la hace; de la calculadora, su presentación)
+AGENTE_TEXTO_MAX = {"/": 1500, "/diagnostico/": 320, "/calculadora/": 700, "/whatsapp/": 1400, "/menu-web/": 1200,
+                    "/caja/": 1600, "/tutoriales/": 600}
 AGENTE_TEXTO_DEFAULT = 12500
+# /funciones/ pasa a 5.500 solo con /caja/ en el build (su versión de catálogo llega con /caja/; antes no se corta)
+AGENTE_FUNCIONES_CON_CAJA = 5500
+AGENTE_DESC_MAX = 200  # descripción de cada página del rediseño (la cuenta de bytes del plan supone este tope)
 # tope del archivo; si lo pasan las guías, entran por turnos entre rubros hasta llenarlo (el límite de entrega es 60 KB)
 AGENTE_MAX_BYTES = 55_000
 # Términos que nunca pueden salir en este archivo público (minúsculas). «plan noche» solo con eventos_publico true.
@@ -632,6 +967,8 @@ def texto_plano(html):
     html = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
     # Las promociones viajan en «promociones» (con fechas); el bloque de /planes/ no entra al texto: se quedaría viejo hasta el próximo build.
     html = re.sub(r'<div class="promo-now"[^>]*>.*?</ul></div>', " ", html, flags=re.S)
+    # «▶ Mira cómo se hace · 1:20» es un botón, no texto de la página: no gasta los caracteres que lee el asistente.
+    html = re.sub(r'<a class="tuto-chip"[^>]*>.*?</a>', " ", html, flags=re.S)
     html = re.sub(r"<br\s*/?>|</(p|li|h[1-6]|div|section|summary|details|tr|ul|ol|table|figure|article)>", "\n", html, flags=re.I)
     lines = (re.sub(r"[ \t\r\f\v]+", " ", htmllib.unescape(l)).strip() for l in re.sub(r"<[^>]+>", " ", html).split("\n"))
     return "\n".join(l for l in lines if l)
@@ -644,14 +981,18 @@ def agente_json(pages, posts):
     built = {m["path"] for m, _ in pages}
     por_path = {m["path"]: (m, b) for m, b in pages}
     paginas = []
-    for path in AGENTE_PAGINAS:
+    for path in AGENTE_PAGINAS + [p for p in AGENTE_PAGINAS_SI_EXISTEN if p in por_path]:
         if path not in por_path:
             sys.exit(f"agente.json: la página clave {path} no está en el build")
         meta, body = por_path[path]
         txt = texto_plano(body)
         if not txt:
             sys.exit(f"agente.json: el texto de la página clave {path} quedó vacío")
+        if path in AGENTE_PAGINAS_SI_EXISTEN and len(meta["desc"]) > AGENTE_DESC_MAX:
+            sys.exit(f"agente.json: la descripción de {path} tiene {len(meta['desc'])} caracteres; el tope es {AGENTE_DESC_MAX}")
         tope = AGENTE_TEXTO_MAX.get(path, AGENTE_TEXTO_DEFAULT)
+        if path == "/funciones/" and "/caja/" in por_path:
+            tope = AGENTE_FUNCIONES_CON_CAJA
         if len(txt) > tope:
             txt = txt[:tope].rsplit(None, 1)[0] + " […]"  # corta en el último espacio o salto de línea
         paginas.append({"url": url(path), "titulo": meta["title"].split(" · ")[0].split(" | ")[0], "descripcion": meta["desc"], "texto": txt})

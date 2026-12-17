@@ -1760,3 +1760,33 @@ main>section[id]{scroll-margin-top:var(--hd-h)}
 .hoy-fine{margin-top:.6rem;font-size:.85rem;color:var(--ink-2);max-width:40rem}
 .night .hoy-fine,.night-card .hoy-fine,.cta-card .hoy-fine,.glass-dark .hoy-fine{color:inherit;opacity:.8}
 .glass-dark .hoy-fine{color:rgba(255,255,255,.78);opacity:1}
+
+/* ---------- rediseño 2026-12-17: header con menús «Producto» y «Recursos», menú móvil por grupos, footer de 6 columnas ---------- */
+/* Sin JavaScript el botón de cada menú es un enlace a su primera opción y el menú se abre con :hover y :focus-within;
+   con JavaScript (site.js) se abre con clic, toque o teclado (clase .open). */
+.nav-dd{position:relative}
+.nav .nav-dd-btn{display:inline-flex;align-items:center;gap:.3rem}
+.nav-dd-ic{width:12px;height:12px;flex:none;transition:transform var(--t-fast) var(--ease)}
+.nav-dd.open .nav-dd-ic{transform:rotate(180deg)}
+.nav .pill.is-current{color:var(--ink);background:var(--g-hover)}
+.nav.has-lens .pill.is-current{background:transparent}
+.nav.has-lens:not(:hover) .pill.is-current{background:var(--g-hover)}
+.nav-dd-menu{position:absolute;top:calc(100% + 13px);left:-.4rem;z-index:5;display:none;gap:2px;width:max-content;min-width:17rem;max-width:21rem;padding:.4rem;border-radius:16px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--line);box-shadow:var(--g-shadow),var(--shadow);transform-origin:top left;animation:sheet var(--t) var(--ease)}
+.nav-dd-end .nav-dd-menu{left:auto;right:-.4rem;transform-origin:top right}
+.nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-15px;height:15px}
+html:not(.js) .nav-dd:hover .nav-dd-menu,html:not(.js) .nav-dd:focus-within .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:grid}
+.nav-dd-menu a{display:grid;gap:.15rem;padding:.62rem .8rem;border-radius:10px;text-decoration:none;color:var(--ink);transition:background var(--t-fast) ease}
+.nav-dd-menu b{font-weight:600;font-size:.93rem;line-height:1.25}
+.nav-dd-menu span{font-size:.82rem;line-height:1.3;color:var(--ink-3)}
+.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible,.nav-dd-menu a[aria-current="page"]{background:var(--g-hover)}
+.nav-dd-menu a:focus-visible{outline-offset:-2px}
+@media (prefers-reduced-transparency:reduce){.nav-dd-menu{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+.mnav{max-height:calc(100vh - var(--hd-h) - 12px);max-height:calc(100dvh - var(--hd-h) - env(safe-area-inset-top,0px) - 12px);overflow-y:auto;overscroll-behavior:contain}
+.mnav-g{display:grid;gap:1px}
+.mnav-g+.mnav-g{border-top:1px solid var(--line);margin-top:.3rem;padding-top:.3rem}
+.mnav-g a:not(.btn){padding:.62rem 1rem}
+.mnav-h{position:relative;z-index:3;padding:.55rem 1rem .2rem;font:500 .72rem/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+/* con el menú móvil abierto, la barra fija y el botón flotante no lo tapan */
+body:has(.mnav:not([hidden])) .mbar,body:has(.mnav:not([hidden])) .wa-float{visibility:hidden}
+@media (min-width:1100px){.ft .wrap{grid-template-columns:minmax(0,1.35fr) repeat(5,minmax(0,1fr));gap:2rem 1.6rem}}
+@media (max-width:640px){.ft .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.2rem}.ft .wrap>div:first-child{grid-column:1/-1}}
