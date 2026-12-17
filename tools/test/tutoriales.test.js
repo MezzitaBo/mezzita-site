@@ -95,8 +95,11 @@ function fixture() {
   fs.mkdirSync(path.join(dir, 'assets/tutoriales'), { recursive: true });
   const m = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   for (const t of m.tutoriales) {
-    if (!PUBLICADOS.includes(t.slug)) continue;
-    Object.assign(t, { publicado: true, video: `https://videos.example.com/${t.slug}.mp4`, duracion_s: 75, fecha: '2026-12-20' });
+    // the fixture decides what is published, whatever the real manifest says today
+    if (!PUBLICADOS.includes(t.slug)) { Object.assign(t, { publicado: false, video: null, duracion_s: null, fecha: null }); continue; }
+    // one video is a file of the site itself (/assets/tutoriales/…), the others live elsewhere (https://…)
+    const video = t.slug === 'tomar-un-pedido' ? `/assets/tutoriales/${t.slug}.mp4` : `https://videos.example.com/${t.slug}.mp4`;
+    Object.assign(t, { publicado: true, video, duracion_s: 75, fecha: '2026-12-20' });
     fs.writeFileSync(path.join(dir, 'assets/tutoriales', t.slug + '.webp'), webp);
     fs.writeFileSync(path.join(dir, 'assets/tutoriales', t.slug + '.vtt'), 'WEBVTT\n\n00:00.000 --> 00:02.000\nPrueba\n');
   }
@@ -144,16 +147,22 @@ test('fixture: with the three layer pages and three published tutorials, everyth
   assert.match(hub, /Quiero ver un tutorial de: ___/);
   assert.match(hub, /data-wa="Hola, vengo de mezzita.com \(tutoriales\). Quiero mi web gratis, sin compromiso. Mi local: ___"/);
 
-  // página de un tutorial: video sin autoplay, preload none, subtítulos encendidos, JSON-LD VideoObject
+  // página de un tutorial: video sin autoplay, preload none, JSON-LD VideoObject; el .vtt va apagado (el video ya trae sus subtítulos)
   const tp = d('tutoriales/cobrar-con-qr/index.html');
   assert.match(tp, /<video controls playsinline preload="none" width="720" height="1280" poster="\/assets\/tutoriales\/cobrar-con-qr.webp">/);
   assert.doesNotMatch(tp, /autoplay/);
-  assert.match(tp, /<track kind="captions" src="\/assets\/tutoriales\/cobrar-con-qr.vtt" srclang="es" label="Español" default>/);
+  assert.match(tp, /<track kind="captions" src="\/assets\/tutoriales\/cobrar-con-qr.vtt" srclang="es" label="Español">/);
+  assert.doesNotMatch(tp, /<track[^>]* default/, 'captions are burned in: the track stays off');
   assert.match(tp, /"@type": "VideoObject".*"duration": "PT1M15S".*"contentUrl": "https:\/\/videos.example.com\/cobrar-con-qr.mp4"/);
-  assert.match(tp, /<ol class="steps-n"><li>Abre el pedido y toca Cobrar.<\/li>/);
+  const paso1 = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).tutoriales.find((x) => x.slug === 'cobrar-con-qr').pasos[0]; // the manifest's own words
+  assert.ok(tp.includes(`<ol class="steps-n"><li>${paso1.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`), 'first step of cobrar-con-qr');
   assert.match(tp, /Grabado en nuestro local de ejemplo, con datos de ejemplo./);
   assert.match(tp, /class="tuto-prev" href="\/tutoriales\/tomar-un-pedido\/"/);
   assert.match(tp, /vengo de mezzita.com \(tutoriales\)/);
+  // a video of the site itself plays from the page's own build (a Pages preview too); JSON-LD keeps the absolute URL
+  const tp1 = d('tutoriales/tomar-un-pedido/index.html');
+  assert.match(tp1, /<source src="\/assets\/tutoriales\/tomar-un-pedido.mp4" type="video\/mp4">/);
+  assert.match(tp1, /"contentUrl": "https:\/\/mezzita.com\/assets\/tutoriales\/tomar-un-pedido.mp4"/);
 
   // tutoriales.json (§5.6)
   const tj = JSON.parse(d('tutoriales.json'));
@@ -162,6 +171,7 @@ test('fixture: with the three layer pages and three published tutorials, everyth
     ['slug', 'titulo', 'pregunta', 'capa', 'roles', 'pantalla', 'palabras', 'pasos', 'url', 'video', 'poster', 'duracion_s']);
   assert.equal(tj.tutoriales[0].url, 'https://mezzita.com/tutoriales/tomar-un-pedido/');
   assert.equal(tj.tutoriales[0].poster, 'https://mezzita.com/assets/tutoriales/tomar-un-pedido.webp');
+  assert.equal(tj.tutoriales[0].video, 'https://mezzita.com/assets/tutoriales/tomar-un-pedido.mp4');
 
   // alias, sitemap, version.txt, llms.txt
   const red = d('_redirects');
