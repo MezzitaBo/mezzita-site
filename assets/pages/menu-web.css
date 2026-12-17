@@ -1,0 +1,72 @@
+/* /menu-web/ · Capa 2, tu menú web. Solo la composición de esta página; las piezas compartidas de las capas
+   (.capa-hero, .connect, .incl, .faq-links, .shot, .plan-pill, .tuto-chip) viven en capas.css. */
+
+.fine{font-size:.88rem;color:var(--ink-2)}
+.sec-head .link{justify-self:start}
+.split-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media (max-width:900px){.split-flip{grid-template-columns:1fr}.split-flip>.sec-head{order:-1}}
+
+/* dos celulares, uno delante del otro */
+.duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start;max-width:30rem;justify-self:center;width:100%}
+.duo .shot-phone{width:100%}
+.duo .shot-phone:nth-child(2){margin-top:3.5rem}
+@media (max-width:560px){.duo{gap:.8rem}.duo .shot-phone:nth-child(2){margin-top:2.5rem}}
+
+/* ---------- M1 hero ---------- */
+.mw-hero{overflow-x:clip;padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+.mw-hero h1{font-size:var(--step-4)}
+.hero-copy .tuto-chip{margin-top:-.3rem}
+.mw-hero .capa-hero-visual{isolation:isolate;max-width:27rem;padding:1rem 0}
+.mw-hero .capa-hero-visual::before{content:"";position:absolute;z-index:-1;inset:10% -4% 0;border-radius:2.2rem;background:var(--blue);border:2px solid var(--ink);box-shadow:.5rem .5rem 0 var(--ink);transform:rotate(-3deg)}
+.mw-hero .capa-hero-visual .shot-phone:first-child{transform:rotate(-2deg)}
+.mw-hero .capa-hero-visual .shot-phone:nth-child(2){transform:rotate(2.5deg)}
+@media (max-width:900px){
+  .mw-hero .capa-hero-visual{max-width:24rem;padding:1rem .6rem}
+  .mw-hero .capa-hero-visual::before{inset:10% 3% 0}
+}
+
+/* ---------- M2 tres formas de pedir ---------- */
+.formas-copy{display:grid;gap:0;align-content:start}
+.formas{display:grid;gap:.9rem}
+.forma{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start;padding:1.1rem 1.2rem;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.forma h3{margin-bottom:.35rem}
+.forma p{color:var(--ink-2);font-size:.95rem}
+.forma .fine{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line-2)}
+.forma .bi{width:2.8rem;height:2.8rem;border-radius:12px;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:.2rem .2rem 0 var(--ink)}
+.forma .bi svg{width:1.35rem;height:1.35rem}
+.formas-copy .tuto-chip{margin-top:1.2rem}
+.formas-shots{align-self:center;max-width:26rem}
+/* mesa-menu mide 390 px: a 26rem cada celular queda en unos 200 px y no se agranda de más */
+
+/* ---------- M3 un pedido de la mesa 4 ---------- */
+.pedido-grid{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.flows-box{min-width:0}
+.estado{position:sticky;top:calc(var(--hd-h) + 1.5rem);display:grid;gap:1.4rem}
+.estado-copy{display:grid;gap:1.2rem;justify-items:start}
+.estado-copy .lede{color:var(--on-night);font-size:var(--step-1);font-family:var(--f-display);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.estado .shot-phone{width:100%}
+@media (max-width:1000px){
+  .pedido-grid{grid-template-columns:1fr}
+  .estado{position:static;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding-top:2rem;border-top:1px solid rgba(244,243,238,.16)}
+  .estado-copy .lede{font-size:var(--step-2)}
+  .estado .shot-phone{width:15rem}
+}
+@media (max-width:700px){.estado{grid-template-columns:1fr}.estado .shot-phone{width:min(15rem,70vw);justify-self:center}}
+
+/* ---------- M4 cobro ---------- */
+.cobro-shot{justify-self:center;width:min(100%,17rem)}
+.cobro-shot .shot-phone{width:100%}
+
+/* ---------- M6 que vuelvan ---------- */
+.mw-vuelvan .benefits{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mw-vuelvan .benefit{align-content:start;padding:1.3rem;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.mw-vuelvan .benefit .plan-pill{justify-self:start}
+@media (max-width:760px){.mw-vuelvan .benefits{grid-template-columns:1fr}}
+
+/* ---------- M7 cómo se conecta ---------- */
+.mw-connect .connect a{color:var(--on-night);text-decoration:none;line-height:1.4}
+.mw-connect .connect a:hover{text-decoration:underline;text-underline-offset:4px}
+.mw-map{margin-top:clamp(2.5rem,5vw,4rem)}
+
+/* ---------- M10 cierre ---------- */
+.cta-end{display:grid;gap:.4rem;justify-items:start}
