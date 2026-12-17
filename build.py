@@ -173,9 +173,9 @@ WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor
 
 # Oferta del 2026-12-09: el botón principal y el primer mensaje de WhatsApp. El mensaje dice de qué página viene el
 # lead, para que el asistente de ventas lo sepa sin preguntar. Las páginas escriben el suyo a mano con el mismo molde.
-CTA_OFERTA = "Tu web hoy gratis, sin compromisos"
+CTA_OFERTA = "Tu menú gratis"
 CTA_CONFIANZA = "Te respondemos al momento, de día o de noche · Sin compromiso"
-CTA_CONFIANZA_BARRA = "Antes de las 18:00, la ves hoy · Sin compromiso"  # una línea a 360 px
+CTA_CONFIANZA_BARRA = "Gratis por 12 meses · Antes de las 18:00, lo ves hoy"  # una línea a 360 px
 FUENTES = {"/": "inicio", "/planes/": "precios", "/empezar/": "empezar", "/demo/": "demo", "/garantias/": "garantías",
            "/calculadora/": "calculadora", "/diagnostico/": "diagnóstico", "/funciones/": "funciones",
            "/whatsapp/": "whatsapp", "/menu-web/": "menú web", "/caja/": "caja", "/tutoriales/": "tutoriales"}
@@ -293,7 +293,7 @@ def layout(meta, body):
 <div class="capsule" data-nav-capsule><div class="glass-layer" aria-hidden="true"></div>
 <nav class="nav" aria-label="Principal"><span class="nav-lens" data-nav-lens aria-hidden="true"></span>{nav}</nav></div>
 <a class="btn btn-ghost hd-login" href="https://app.mezzita.com/login" aria-label="Ingresar a tu panel de Mezzita">Ingresar</a>
-<a class="btn btn-primary hd-cta" data-wa="{wa}" href="https://wa.me/59162506518">Tu web gratis</a>
+<a class="btn btn-primary hd-cta" data-wa="{wa}" href="https://wa.me/59162506518">Tu menú gratis</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Menú móvil" hidden>{mnav}<a class="btn btn-ghost" href="https://app.mezzita.com/login">Ingresar a mi panel</a><a class="btn btn-primary" data-wa="{wa}" href="https://wa.me/59162506518">{CTA_OFERTA}</a></nav>
@@ -633,8 +633,8 @@ def render_post(meta, body, all_posts):
     rel_html = '<section class="related"><p class="eyebrow">Sigue leyendo</p><div class="pgrid">' + "".join(post_card(p) for p in related) + "</div></section>"
     cta_msg = wa_oferta("/blog/", f"Leí «{h1}». Rubro: ___ Ciudad: ___")
     cta_html = (f'<aside class="post-cta night-card"><div><p class="eyebrow">{esc(cta_label)}</p>'
-                f'<h2>Tu web, gratis y sin compromisos.</h2>'
-                f'<p>Nuestro equipo te la arma con tu carta y te la muestra: hoy, si nos mandas todo antes de las 18:00, cualquier día de la semana. Si te encanta, la activamos: nosotros la configuramos, lista en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión. Si no te encanta, no pagas nada.</p></div>'
+                f'<h2>Tu menú digital, gratis por 12 meses.</h2>'
+                f'<p>Nuestro equipo lo arma con tu carta y te lo muestra: hoy, si nos mandas todo antes de las 18:00, cualquier día de la semana. Queda gratis por 12 meses desde que lo activas. Si quieres los pedidos directo a tu caja y cocina, hay planes desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión: nosotros lo configuramos, listo en 7 días hábiles, normalmente en 72 horas hábiles o menos.</p></div>'
                 f'<div class="cta-row"><a class="btn btn-sun" data-wa="{esc(cta_msg)}" href="https://wa.me/59162506518">{CTA_OFERTA}</a>'
                 f'<a class="link-dark" href="{cta_href}">{"Probar la demo" if demo_key else "Revisar mi ficha gratis"}</a></div></aside>')
     toc = re.findall(r"<h2(?: id=\"([^\"]*)\")?>(.*?)</h2>", body)
@@ -715,8 +715,8 @@ def cta_final(path):
             f'<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>'
             f'<div style="display:grid;gap:1rem"><p class="eyebrow">0 % de comisión · Nosotros lo configuramos</p>'
             f'<h2>Todo esto, listo en tu local con <span class="sticker">nuestro equipo.</span></h2>'
-            f'<p class="lede">Mándanos tu carta, tus redes y los datos de tu local. Nuestro equipo de expertos te arma tu web y te la muestra, gratis. '
-            f'Si te encanta, la activamos: lista en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión.</p></div>'
+            f'<p class="lede">Mándanos tu carta, tus redes y los datos de tu local. Nuestro equipo de expertos te arma tu menú y te lo muestra, gratis por 12 meses desde que lo activas. '
+            f'Si quieres un plan, lo configuramos: listo en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {PRECIOS["plan_arranca"]} Bs al mes y 0 % de comisión.</p></div>'
             f'<div class="cta-row" style="justify-content:flex-end"><a class="btn btn-primary btn-lg" data-wa="{esc(wa_oferta(path))}" href="https://wa.me/59162506518">{CTA_OFERTA}</a>'
             f'<a class="link" href="/demo/">o prueba la demo primero</a></div>'
             f'<p class="cta-sub"><span class="ok">✓</span>{CTA_CONFIANZA}</p>{{{{include:hoy}}}}</div></div></section>')
@@ -905,6 +905,7 @@ def llms_txt(pages):
            "> Mezzita instala en negocios de comida de Bolivia un menú web propio donde el cliente pide y paga desde su celular: QR por mesa, delivery y recojo, cobro con el QR del banco del propio local, 0 % de comisión, y Panel de pedidos y caja. Es el equipo detrás de Levisoft, con diez años construyendo sitios y sistemas.", "",
            "## Producto y precio", "",
            f"- Producto: Pedidos con QR, para pizzerías, heladerías, restaurantes, bares, cafés y franquicias en Bolivia. Tres planes al mes: Arranca {PRECIOS['plan_arranca']} Bs, Crece {PRECIOS['plan_crece']} Bs (QR por mesa, plano de mesas, reservas e inventario por receta) y Escala {PRECIOS['plan_escala']} Bs ({PRECIOS['escala_locales']} sucursales incluidas y {PRECIOS['escala_extra']} Bs al mes por cada sucursal extra, factura electrónica al costo, gerente de cuenta)." + (f" Para discotecas y eventos, Plan Noche: {PRECIOS['plan_nightlife']} Bs al mes (eventos y entradas, relacionadores, puerta con carnet y lista de veto, manillas con saldo; las manillas físicas se cobran aparte, por unidad)." if EVENTOS else ""),
+           "- Menú digital gratis por 12 meses desde que el local lo activa, sin instalación ni mensualidad: el menú en su propia dirección (tulocal.mezzita.com), pedidos que llegan al WhatsApp del propio local, pantalla «Estoy en el local» para mostrar el pedido al mesero, tarjeta QR para las mesas (PDF), un cambio de carta al mes hecho por el equipo y una mención pequeña de Mezzita al pie. Después de los 12 meses el menú sigue en línea y se puede leer; los pedidos por WhatsApp y «Estoy en el local» se pausan, y vuelve el aviso de vista previa, hasta que el local elige un plan, con aviso 30 y 7 días antes. Los planes pagados suman pedidos directo a caja y pantalla de cocina, revisión del pago con QR en caja, asistente con IA en WhatsApp, inventario por receta (desde Crece), cambios de precios desde el panel y dominio .com propio (con el contrato de 12 meses).",
            f"- Instalación: {PRECIOS['install']} Bs, igual en todos los planes. Precios con IVA incluido.",
            "- Comisión: 0 % siempre, en la mesa, en el mostrador, para llevar y a domicilio. El cliente paga con el QR del banco del local o en efectivo; el dinero va directo a la cuenta del local y la caja confirma el pago en el panel.",
            f"- WhatsApp: tablero de chats y asistente con IA opcional que responde y arma pedidos; avisos de estado del pedido incluidos; saldo inicial de promociones de {PRECIOS['promo_arranca']} o {PRECIOS['promo_crece']} Bs (vence a los {PRECIOS['promo_days']} días) y recargas a {PRECIOS['wa_msg']} Bs por mensaje, solo a clientes que dieron permiso.",
