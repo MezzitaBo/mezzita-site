@@ -173,9 +173,9 @@ WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor
 
 # Oferta del 2026-12-09: el botón principal y el primer mensaje de WhatsApp. El mensaje dice de qué página viene el
 # lead, para que el asistente de ventas lo sepa sin preguntar. Las páginas escriben el suyo a mano con el mismo molde.
-CTA_OFERTA = "Tu menú gratis por 12 meses"
+CTA_OFERTA = "Tu menú gratis"
 CTA_CONFIANZA = "Te respondemos al momento, de día o de noche · Sin compromiso"
-CTA_CONFIANZA_BARRA = "Antes de las 18:00, lo ves hoy · Sin compromiso"  # una línea a 360 px
+CTA_CONFIANZA_BARRA = "Gratis por 12 meses · Antes de las 18:00, lo ves hoy"  # una línea a 360 px
 FUENTES = {"/": "inicio", "/planes/": "precios", "/empezar/": "empezar", "/demo/": "demo", "/garantias/": "garantías",
            "/calculadora/": "calculadora", "/diagnostico/": "diagnóstico", "/funciones/": "funciones",
            "/whatsapp/": "whatsapp", "/menu-web/": "menú web", "/caja/": "caja", "/tutoriales/": "tutoriales"}
