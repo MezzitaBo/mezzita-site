@@ -33,3 +33,9 @@ main>.fx-group[id],.fx-group [id]{scroll-margin-top:calc(var(--hd-h) + 1rem)}
 @media (max-width:700px){.fx-list{grid-template-columns:minmax(0,1fr)}}
 .fx-list .plan-pill{display:flex;width:fit-content;margin-top:.55rem}
 .fx-note{margin-top:.4rem;font-size:.88rem;color:var(--ink-3)}
+
+/* Animaciones de funciones (escenas en SVG) en la cabecera de cada grupo */
+.fx-grid:has(.mz-anim){grid-template-columns:minmax(0,22rem) minmax(0,1fr)}
+.fx-head .mz-anim{justify-self:stretch;margin:.4rem 0 0;max-width:26rem}
+@media (max-width:1100px) and (min-width:901px){.fx-grid:has(.mz-anim) .fx-list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.fx-head .mz-anim{justify-self:center;width:100%}}
