@@ -1,342 +1,191 @@
-<!--{"title":"Mezzita · Pedidos con QR para restaurantes en Bolivia","desc":"Tu restaurante vende solo desde la web: el cliente escanea el QR de la mesa o entra desde Google, pide y paga en el navegador, y el pedido cae en tu Panel de pedidos y caja. Sin app de delivery. Para pizzerías, heladerías, restaurantes, bares y franquicias en Bolivia. Desde {{precio:plan_arranca}} Bs al mes y 0 % de comisión, en la mesa, para llevar y a domicilio.","path":"/","nav":"","scripts":["order.js","features.js"]}-->
-<section class="wrap hero">
-  <p class="callout hero-callout"><span class="pill">0 % de comisión</span> Nosotros lo configuramos por ti</p>
-  <h1>Tu restaurante vende <span class="sticker">solo.</span><span class="l2">Tus clientes piden en tu propia web y por tu WhatsApp. Tú no pagas comisión.</span></h1>
+<!--{"title":"Mezzita · WhatsApp con IA, menú web y caja para restaurantes en Bolivia","desc":"Un asistente con IA en tu WhatsApp, tu menú web y tu caja con inventario, conectados. El pedido entra por WhatsApp o por tu web, cae en tu caja y se cobra con el QR de tu banco. Para pizzerías, heladerías, restaurantes, bares y franquicias en Bolivia. Desde {{precio:plan_arranca}} Bs al mes y 0 % de comisión.","path":"/","nav":"","css":["capas.css","pages/home.css"]}-->
+<section class="wrap hero h-hero">
+  <h1>Tu restaurante vende <span class="sticker">solo.</span><span class="l2">Un asistente con IA en tu WhatsApp, tu menú web y tu caja con inventario, conectados. 0 % de comisión.</span></h1>
+  <div class="hero-media" data-slot="intro"></div>
   <div class="hero-side">
-    <p class="lede">Las apps de delivery se quedan con el 20 a 30 % de cada pedido. Con Mezzita es 0 %. Tu web toma el pedido y tu cliente lo paga con el QR de tu banco; tu equipo confirma el pago. Y tu WhatsApp con IA contesta al momento, también de noche. <b style="color:var(--ink)">Nosotros lo configuramos todo: listo en 7 días hábiles, normalmente en 72 horas hábiles o menos.</b></p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu menú gratis</a>
-      <a class="btn btn-ghost btn-lg" href="/demo/">Pedir en la demo <span class="arr">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="/demo/">Abrir la demo <span class="arr">→</span></a>
     </div>
-<p class="cta-sub"><span class="ok">✓</span>Nuestro equipo de expertos te lo arma con tu carta y te lo muestra.</p>
-{{include:hoy}}
-    <span class="doodle" aria-hidden="true"><svg viewBox="0 0 80 60"><path d="M4 8c18 2 44 14 56 42M60 50l-14-6M60 50l2-15"/></svg></span>
+    <p class="cta-sub"><span class="ok">✓</span>Gratis por 12 meses desde que activas tu menú</p>
   </div>
 </section>
 
-<section class="wrap pains" aria-label="Lo que resuelve Mezzita">
-  <div class="benefits">
-    <div class="benefit"><span class="bi" aria-hidden="true">{{icon:qr}}</span><h3>0 % de comisión</h3><p>Un pedido de 100 Bs por app te deja 70 a 80 Bs. Por tu web te deja los 100. En los tres planes, siempre.</p></div>
-    <div class="benefit"><span class="bi" aria-hidden="true">{{icon:whatsapp}}</span><h3>Tu WhatsApp contesta solo</h3><p>¿Cuántos pedidos se van porque nadie contestó a tiempo? Si lo enciendes, un asistente con IA responde al momento con tu carta y tus precios, de día y de noche, y arma el pedido. Tú solo lo aceptas.</p></div>
-    <div class="benefit"><span class="bi" aria-hidden="true">{{icon:lapiz}}</span><h3>Nosotros lo configuramos por ti</h3><p>Nos mandas tu carta, tus redes y los datos del local. Nuestro equipo arma tu web, tu panel y tus QR; para tu WhatsApp solo necesitas tu celular a mano unos minutos. Listo en 7 días hábiles, normalmente en 72 horas hábiles o menos.</p></div>
+<section class="wrap h-layers" aria-label="Las tres piezas de Mezzita">
+  <div class="layers">
+    <article class="layer-card"><h2><a href="/whatsapp/"><span class="h-n wa">1</span><span class="h-sep"> · </span>Tu asistente de WhatsApp<svg class="h-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p>Un asistente con IA contesta en tu mismo número, de día y de noche, con tu carta y tus precios. Arma el pedido y, en Crece y Escala, toma reservas. Tu número sigue en tu WhatsApp Business y nada entra a cocina hasta que tu equipo acepta.</p></article>
+    <article class="layer-card"><h2><a href="/menu-web/"><span class="h-n web">2</span><span class="h-sep"> · </span>Tu menú web<svg class="h-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p>Tu carta con fotos en tu propia página. Tu cliente pide para llevar, a domicilio o, en Crece y Escala, desde la mesa con su QR. Paga con el QR de tu banco y tu equipo confirma el pago.</p></article>
+    <article class="layer-card"><h2><a href="/caja/"><span class="h-n">3</span><span class="h-sep"> · </span>Tu caja e inventario<svg class="h-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p>Pedidos, mesas, meseros, cocina y cobros en un solo panel. Al cerrar, la caja te dice cuánto debería haber y cuánto contaste. Desde Crece, cada venta descuenta sus insumos y ves tu ganancia real.</p></article>
+  </div>
+  <div class="h-flow h-swipe">
+    <div>{{captura:whatsapp-chat|Chat de WhatsApp de ejemplo: el asistente con IA contesta con la carta y arma el pedido|phone}}<p class="h-cap"><span class="h-n wa">1</span>Te piden por WhatsApp</p><span class="h-arrow" aria-hidden="true"><svg viewBox="0 0 100 40"><path d="M4 26C30 4 64 4 94 22"/><path d="M94 22l-13-1M94 22l-6-11"/></svg></span></div>
+    <div>{{captura:menu-web|Menú web de un local de ejemplo en el celular, con fotos y precios|phone}}<p class="h-cap"><span class="h-n web">2</span>o desde tu menú web</p><span class="h-arrow" aria-hidden="true"><svg viewBox="0 0 100 40"><path d="M4 14C32 36 66 36 94 16"/><path d="M94 16l-12 6M94 16l-1 13"/></svg></span></div>
+    <div>{{captura:pedido-nuevo|El pedido nuevo en la caja de Mezzita, listo para mandar a cocina|phone}}<p class="h-cap"><span class="h-n">3</span>y el pedido llega a tu caja</p></div>
   </div>
 </section>
 
-<section class="wrap" style="padding-bottom:clamp(3rem,6vw,5rem)">
-  <div class="stage">
-    <div class="stage-bar"><i></i><i></i><i></i><span>Pizzería La Esquina · Mesa 12 · sábado 21:15</span></div>
-    <div class="stage-grid">
-      <div class="listing glass" data-flip data-state="after">
-        <span class="flip-tag" aria-hidden="true"></span>
-        <div class="face before" aria-label="La ficha hoy: abandonada">
-          <div class="listing-photos" aria-hidden="true"><span style="background-image:url(/assets/maps/rest-3.webp)"></span></div>
-          <div class="listing-body">
-            <div class="listing-name">Pizzería La Esquina</div>
-            <div class="stars"><b>2,0</b> <i aria-hidden="true">★★★★★</i> <span>(2) · Pizzería</span></div>
-            <div class="open-now"><b>Horario no disponible</b> · Sin menú · 1 foto · 2019</div>
-            <div class="q">«¿Tienen delivery?» · hace 3 semanas · sin respuesta</div>
+<section class="sec night h-leaks"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Por eso crecemos</p><h2>Un restaurante no pierde plata en la cocina. La pierde en los huecos.</h2><p class="lede">Entre el cliente y tu caja hay tres huecos por donde se va la venta. Mezzita los tapa con tres piezas que se hablan entre sí.</p></div>
+  <div class="leaks h-swipe">
+    <article class="h-leak"><span class="bi" aria-hidden="true">{{icon:whatsapp}}</span><h3>El WhatsApp que nadie contestó.</h3><p class="h-hole">Son las 23:00, escriben para pedir y nadie responde. Ese pedido se fue a otro lado.</p><p class="h-fix"><span aria-hidden="true">→</span>Tu asistente contesta al momento y deja el pedido armado.</p><p class="h-links"><a class="link" href="/whatsapp/">Ver tu asistente de WhatsApp</a></p></article>
+    <article class="h-leak"><span class="bi" aria-hidden="true">{{icon:moto}}</span><h3>La app que se queda con tu margen.</h3><p class="h-hole">De un pedido de 100 Bs por app te quedan 70 a 80, y el cliente es de la app.</p><p class="h-fix"><span aria-hidden="true">→</span>Por tu menú web te quedan los 100, y el cliente es tuyo.</p><p class="h-links"><a class="link" href="/menu-web/">Ver tu menú web</a><a class="link" href="/calculadora/">Calcular cuánto pierdo</a></p></article>
+    <article class="h-leak"><span class="bi" aria-hidden="true">{{icon:factura}}</span><h3>La caja que no cuadra.</h3><p class="h-hole">Pedidos anotados en papel, cobros por QR que nadie revisó, compras sin registrar. A fin de mes no sabes cuánto ganaste.</p><p class="h-fix"><span aria-hidden="true">→</span>Cada pedido, cada cobro y cada compra quedan en un solo panel.</p><p class="h-links"><a class="link" href="/caja/">Ver tu caja e inventario</a></p></article>
+  </div>
+  <p class="h-closing">Eso es lo que arreglamos todos los días. Por eso crecemos.</p>
+</div></section>
+
+<section class="sec h-day"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Cómo se conectan</p><h2>Un sábado en tu local, de la apertura al cierre.</h2><p class="lede">El mismo pedido pasa por las tres piezas sin que nadie lo copie. Así se ve un día en Pizzería La Esquina, nuestro local de ejemplo.</p></div>
+  <ol class="dayline h-swipe" tabindex="0" aria-label="Un sábado en Pizzería La Esquina, hora por hora">
+    <li class="dayline-stop" data-capa="caja"><p class="h-when"><time>11:30</time><span class="h-tag">Caja</span></p><p>Tu panel pregunta «¿Abrimos caja?». Cuentas el efectivo inicial y empiezas.</p>{{tutorial:cerrar-la-caja}}{{captura:caja-abrir|La caja pregunta si abrimos caja y pide el efectivo inicial|phone}}</li>
+    <li class="dayline-stop" data-capa="menu"><p class="h-when"><time>12:40</time><span class="h-tag web">Menú web</span><span class="plan-pill">Crece y Escala</span></p><p>La mesa 4 escanea su QR, pide desde el celular y el pedido llega a tu panel con el número de mesa.</p>{{tutorial:pedir-desde-el-menu-web}}{{captura:mesa-menu|El menú web abierto desde el QR de una mesa|phone}}</li>
+    <li class="dayline-stop" data-capa="caja"><p class="h-when"><time>13:15</time><span class="h-tag">Caja</span></p><p>La mesa paga con el QR de tu banco y toca «Ya pagué». En tu caja suena el aviso; tu equipo revisa y confirma.</p>{{tutorial:cobrar-con-qr}}{{captura:pagos-por-verificar|Pagos por verificar en la caja: el equipo revisa su banca y confirma el pago|phone}}</li>
+    <li class="dayline-stop" data-capa="inventario"><p class="h-when"><time>16:00</time><span class="h-tag inv">Inventario</span><span class="plan-pill">Crece y Escala</span></p><p>Llega la compra del mercado. La registras en un minuto y el stock sube.</p>{{tutorial:registrar-una-compra}}{{captura:compra|Registro de una compra de insumos en el inventario|phone}}</li>
+    <li class="dayline-stop" data-capa="caja"><p class="h-when"><time>20:30</time><span class="h-tag">Caja</span></p><p>Local lleno. Cocina y barra ven cada pedido en orden de llegada, con sus notas.</p>{{tutorial:tomar-un-pedido}}{{captura:cocina|La pantalla de cocina con los pedidos en orden de llegada y sus notas|tablet}}</li>
+    <li class="dayline-stop" data-capa="whatsapp"><p class="h-when"><time>23:10</time><span class="h-tag wa">WhatsApp</span></p><p>Escriben para pedir a domicilio. Tu asistente contesta con tu carta, arma el pedido y lo deja en «Pedidos por confirmar». Tu equipo lo acepta y recién entra a cocina.</p>{{tutorial:pedido-por-whatsapp}}{{captura:whatsapp-chat|Chat de WhatsApp de ejemplo: el asistente contesta con la carta y arma el pedido|phone}}</li>
+    <li class="dayline-stop" data-capa="caja"><p class="h-when"><time>23:45</time><span class="h-tag">Caja</span></p><p>Cierras caja: el panel te muestra el efectivo esperado, cuentas el tuyo y ves si cuadra.</p>{{tutorial:cerrar-la-caja}}{{captura:caja-cierre|El cierre de caja con el efectivo esperado y el contado|phone}}</li>
+  </ol>
+  <p class="h-hint" aria-hidden="true"></p>
+  <p class="h-demo">Todo esto lo puedes tocar tú: <a class="link" href="/demo/">Abrir la demo →</a></p>
+</div></section>
+
+<section class="sec h-pieces-sec"><div class="wrap h-pieces">
+  <div class="h-piece">
+    <div class="h-copy">
+      <h2>Deja de perder los pedidos que llegan cuando nadie contesta.</h2>
+      <p class="lede">Tus clientes ya te escriben por WhatsApp. Tu asistente con IA responde al momento con tu carta y tus precios, y arma el pedido. Tú decides si entra.</p>
+      <ul class="h-list"><li>Tu número y tu app de WhatsApp Business se quedan igual.</li><li>Nunca inventa un precio: solo lee tu carta.</li><li>Si el cliente pide hablar con una persona, le pasa el chat a tu equipo.</li></ul>
+      <span class="plan-pill">Todos los planes</span>
+      <a class="link" href="/whatsapp/">Ver cómo funciona tu asistente →</a>
+      {{tutorial:pedido-por-whatsapp}}
+    </div>
+    <div class="h-vis h-vis-wa">
+      <div class="phone wa-phone h-chat rv" role="img" aria-label="Ejemplo: Lucía pregunta por WhatsApp si hacen delivery a Sopocachi. El asistente con IA le responde con la promo y el precio, arma el pedido de 113 Bs con el envío y le pide que confirme. El local lo confirma y le avisa por ahí.">
+        <div class="screen">
+          <div class="chat-hd"><span class="av">LE</span><div><b>Pizzería La Esquina</b><small>Asistente con IA · en línea</small></div></div>
+          <div class="chat">
+            <span class="day">Hoy</span>
+            <div class="bub me" style="--d:0">Hola, ¿hacen delivery a Sopocachi?<span class="time">20:41</span></div>
+            <div class="bub them" style="--d:1">¡Hola! Sí, llegamos a Sopocachi. Hoy la Familiar de pepperoni está a 85 Bs. ¿Te armo una?<span class="time">20:41</span></div>
+            <div class="bub me" style="--d:2">Sí, una familiar y una Coca 2 L<span class="time">20:42</span></div>
+            <div class="bub them" style="--d:3">Listo. ¿Delivery o pasas a recoger? Si es delivery, pásame tu dirección.<span class="time">20:42</span></div>
+            <div class="bub me" style="--d:4">Delivery, Rosendo Gutiérrez 410<span class="time">20:43</span></div>
+            <div class="bub them" style="--d:5">Tu pedido:<div class="lines"><div><span>1 × Familiar pepperoni</span><span>85</span></div><div><span>1 × Coca-Cola 2 L</span><span>18</span></div><div><span>Envío Sopocachi</span><span>10</span></div><div class="tot"><span>Total</span><span>113 Bs</span></div></div>¿Confirmas?<span class="time">20:43</span></div>
+            <div class="bub me" style="--d:6">Sí, confirmo<span class="time">20:43</span></div>
+            <div class="bub them" style="--d:7">Recibido. El local lo confirma y te aviso por aquí.<span class="time">20:43</span></div>
           </div>
-        </div>
-        <div class="face after" aria-label="La ficha con tu menú enlazado y reseñas nuevas que piden tus propios clientes">
-          <div class="listing-photos" aria-hidden="true"><span style="background-image:url(/assets/maps/rest-0.webp)"></span><span style="background-image:url(/assets/maps/rest-1.webp)"></span><span style="background-image:url(/assets/maps/rest-2.webp)"></span></div>
-          <div class="listing-body">
-            <div class="listing-name">Pizzería La Esquina</div>
-            <div class="stars"><b>4,7</b> <i aria-hidden="true">★★★★★</i> <span>(14) · Pizzería</span></div>
-            <div class="open-now"><b>Abierto ahora</b> · Cierra 00:00 · Pide en línea</div>
-            <div class="listing-actions" aria-hidden="true"><span>Menú</span><span>Pedir</span><span>Cómo llegar</span><span>Llamar</span></div>
-          </div>
+          <div class="chat-in"><span>Mensaje</span><i></i></div>
         </div>
       </div>
-      <div class="phone-wrap"><a class="try-tag auto" href="/demo/"><i></i>Se reproduce sola · prueba la demo interactiva →</a>
-        <div class="phone" data-mode="auto" aria-label="Ejemplo: un cliente en la mesa 12 arma su pedido en el menú web, paga con QR y el pedido entra a cocina">
-          <div class="screen"></div>
-        </div>
-      </div>
-      <div class="receipt-col">
-        <div class="ticket glass" role="img" aria-label="Comanda de la mesa 12 de 115 bolivianos, pagada con el QR del local y confirmada por la caja a las 21:19">
-          <div class="ticket-head"><span>Mesa 12 · #482193</span><span>21:19</span></div>
-          <div class="ticket-row"><span>1 × Pizza Tarijeña (fam.)</span><span>65</span></div>
-          <div class="ticket-row"><span>2 × Limonada 1 L</span><span>50</span></div>
-          <div class="ticket-row"><span>Nota: sin aceitunas</span><span></span></div>
-          <div class="ticket-total"><span>Total</span><span>115 Bs</span></div>
-          <div>Pago: QR del local · confirmado en caja</div>
-          <span class="stamp">PAGADO</span>
-        </div>
-        <div class="kpis glass-dark">
-          <div><b class="num">21:15</b><span>escaneó el QR</span></div>
-          <div><b class="num">4 min</b><span>hasta el pago</span></div>
-          <div><b class="num">0</b><span>viajes del mesero</span></div>
-          <div><b class="num">0 %</b><span>de comisión</span></div>
-        </div>
-      </div>
+      {{captura:whatsapp-tablero|El tablero de WhatsApp en el panel: cada chat en su columna, del primer mensaje a la entrega|desktop}}
     </div>
   </div>
-  <div class="hero-foot">
-    <span><a href="https://levisoft.pro" target="_blank" rel="noopener"><b>Del equipo detrás de Levisoft</b></a> · 10 años · proyectos en EE.UU. y México</span>
-    <span><b>Garantía</b> firmada en tu contrato</span>
-    <span><b>0 % de comisión</b> en los tres planes</span>
-  </div>
-</section>
 
-<section class="sec night feat-wa" data-wa-mock><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">WhatsApp con IA</p><h2>Tu WhatsApp atiende <span class="sticker sun">solo.</span></h2><p class="lede">Te escriben a las 23:00, nadie contesta y ese pedido se va a otro lado. Si lo enciendes, un asistente con IA contesta al momento con tu carta y tus precios, arma el pedido y lo deja en tu panel. Nada entra a cocina hasta que tú lo aceptas. Si el cliente pide hablar con alguien, el chat pasa a tu equipo.</p></div>
-  <div class="wa-grid">
-    <div class="phone wa-phone" role="img" aria-label="Ejemplo: Lucía pregunta por WhatsApp si hacen delivery a Sopocachi. El asistente con IA le responde con la promo y el precio, le pregunta cómo lo recibe, le manda el resumen de 113 Bs con el envío y le pide que confirme. Lucía confirma y el pedido queda por confirmar en el panel del local.">
-      <div class="screen">
-        <div class="chat-hd"><span class="av">LE</span><div><b>Pizzería La Esquina</b><small>Asistente con IA · en línea</small></div></div>
-        <div class="chat" data-wa-chat>
-          <span class="day">Hoy</span>
-          <div class="bub early me">Hola, ¿hacen delivery a Sopocachi?<span class="time">20:41</span></div>
-          <div class="bub early them" data-ai>¡Hola! Sí, llegamos a Sopocachi. Hoy la Familiar de pepperoni está a 85 Bs. ¿Te armo una?<span class="time">20:41</span></div>
-          <div class="bub early me">Sí, una familiar y una Coca 2 L<span class="time">20:42</span></div>
-          <div class="bub them" data-ai>Listo. ¿Delivery o pasas a recoger? Si es delivery, pásame tu dirección.<span class="time">20:42</span></div>
-          <div class="bub me">Delivery, Rosendo Gutiérrez 410<span class="time">20:43</span></div>
-          <div class="bub them" data-ai>Tu pedido:<div class="lines"><div><span>1 × Familiar pepperoni</span><span>85</span></div><div><span>1 × Coca-Cola 2 L</span><span>18</span></div><div><span>Envío Sopocachi</span><span>10</span></div><div class="tot"><span>Total</span><span>113 Bs</span></div></div>¿Confirmas?<span class="time">20:43</span></div>
-          <div class="bub me">Sí, confirmo<span class="time">20:43</span></div>
-          <div class="bub them" data-ai>Recibido. El local lo confirma y te aviso por aquí.<span class="time">20:43</span></div>
-        </div>
-        <div class="chat-in"><span>Mensaje</span><i></i></div>
-      </div>
+  <div class="h-piece flip">
+    <div class="h-copy">
+      <h2>Tu carta deja de ser una foto y empieza a vender.</h2>
+      <p class="lede">Tu propia página con tu carta, tus fotos y tus precios. Tu cliente pide y paga desde su celular, sin bajar ninguna app, y tú no pagas comisión.</p>
+      <ul class="h-list"><li>Para llevar y a domicilio, con tus zonas y tus precios de envío.</li><li><span>QR en cada mesa: pide, llama al mesero o pide la cuenta. <span class="plan-pill">Crece y Escala</span></span></li><li>Cambias un precio o marcas algo agotado desde tu celular.</li></ul>
+      <a class="link" href="/menu-web/">Ver cómo funciona tu menú web →</a>
+      {{tutorial:pedir-desde-el-menu-web}}
     </div>
-    <div class="wa-side">
-      <p class="wa-cap">Tu tablero de WhatsApp, en el panel</p>
-      <div class="wa-board" data-wa-board role="img" aria-label="Tablero de WhatsApp: el chat de Lucía pasa por Nuevo lead, En conversación, Pedido en curso, Pedido listo, En camino y Entregado.">
-        <div class="wa-col"><b>Nuevo cliente <span class="n">1</span></b><div class="wa-slot" data-st="nuevo"><article class="wa-card ghost"><span class="av">AV</span><div><b>Andrés V.</b><small>¿Hasta qué hora atienden?</small></div></article></div></div>
-        <div class="wa-col"><b>En conversación <span class="n">0</span></b><div class="wa-slot" data-st="conversando"></div></div>
-        <div class="wa-col"><b>Pedido en curso <span class="n">0</span></b><div class="wa-slot" data-st="pedido"></div></div>
-        <div class="wa-col"><b>Pedido listo <span class="n">0</span></b><div class="wa-slot" data-st="listo"></div></div>
-        <div class="wa-col"><b>En camino <span class="n">1</span></b><div class="wa-slot" data-st="en_camino"><article class="wa-card ghost"><span class="av">CP</span><div><b>Carla P.</b><small>Pedido 479</small></div></article></div></div>
-        <div class="wa-col"><b>Entregado <span class="n">1</span></b><div class="wa-slot" data-st="entregado"><article class="wa-card" data-wa-card><span class="av">LM</span><div><b>Lucía M.</b><small data-wa-note>Pedido 482 · Entregado</small></div><span class="ia">IA</span></article></div></div>
-      </div>
-      <div class="ticket wa-ticket" role="img" aria-label="Pedido 482 de Lucía por WhatsApp: una familiar de pepperoni y una Coca-Cola de 2 litros, 113 Bs con el envío a Sopocachi. Entra por confirmar y pasa a aceptado, listo, en camino y entregado, igual que su tarjeta en el tablero.">
-        <div class="ticket-head"><span>Pedido #482 · WhatsApp</span><span>20:43</span></div>
-        <div class="ticket-row"><span>1 × Familiar pepperoni</span><span>85</span></div>
-        <div class="ticket-row"><span>1 × Coca-Cola 2 L</span><span>18</span></div>
-        <div class="ticket-row"><span>Envío Sopocachi</span><span>10</span></div>
-        <div class="ticket-total"><span>Total</span><span>113 Bs</span></div>
-        <div>Por WhatsApp · Lucía M.</div>
-        <div>Delivery · Sopocachi</div>
-        <span class="stamp" data-wa-stamp>ENTREGADO</span>
-      </div>
+    <div class="h-vis">
+      {{captura:menu-web|Menú web de un local de ejemplo, con fotos, categorías y precios|phone}}
+      {{captura:menu-web-articulo|Un plato abierto en el menú web, con sus opciones y el botón para agregarlo|phone}}
     </div>
   </div>
-  <div class="wa-camp">
-    <div><b>Campañas a tu base, solo a quien dio permiso.</b><p>Eliges a quién le llega la promo. La instalación trae un saldo de {{precio:promo_arranca}} a {{precio:promo_crece}} Bs para promociones, que vence a los {{precio:promo_days}} días.</p></div>
-    <ul class="wa-segs" aria-label="Grupos para tus campañas"><li>Los que más consumen</li><li>Cumpleaños este mes</li><li>Dejaron de venir</li><li>Por etiqueta</li></ul>
-  </div>
-</div></section>
 
-<section class="sec foodbg" style="padding-top:0"><div class="wrap">
-  <div class="sec-head row"><div><p class="eyebrow">Para quién</p><h2>Cinco tipos de local. Una demo para cada uno.</h2></div><p class="muted">Solo trabajamos con negocios de comida. Por eso lo hacemos bien.</p></div>
-  <div class="niches food">
-    <a class="niche food" href="/demo/?rubro=pizzeria"><span class="ni">{{icon:pizza}}</span><span class="k">Delivery y mesa</span><h3>Pizzerías</h3><p>Pedidos de viernes a las 23:00 sin app y sin perder 20 a 30 % en comisiones.</p><span class="go">Ver demo →</span></a>
-    <a class="niche food" href="/demo/?rubro=heladeria"><span class="ni">{{icon:helado}}</span><span class="k">Mostrador y mesa</span><h3>Heladerías</h3><p>Cola corta: el cliente elige sabores desde la mesa y llega al mostrador a pagar.</p><span class="go">Ver demo →</span></a>
-    <a class="niche food" href="/demo/?rubro=restaurante"><span class="ni">{{icon:plato}}</span><span class="k">Mesa y menú del día</span><h3>Restaurantes</h3><p>Más rotación al mediodía: la mesa pide al sentarse y paga sin pedir la cuenta.</p><span class="go">Ver demo →</span></a>
-    <a class="niche food" href="/demo/?rubro=bar"><span class="ni">{{icon:copa}}</span><span class="k">Rondas desde la mesa</span><h3>Bares y cafés</h3><p>Rondas que no se pierden entre la gente y cuentas que no se escapan.</p><span class="go">Ver demo →</span></a>
-    <a class="niche food" href="/demo/?rubro=franquicia"><span class="ni">{{icon:burger}}</span><span class="k">Varias sucursales</span><h3>Franquicias</h3><p>Un menú, un precio, una caja consolidada para todas las sucursales.</p><span class="go">Ver demo →</span></a>
-  </div>
-</div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="sec-head row"><div><p class="eyebrow">Lo que cambia</p><h2>Hoy, y en <span class="sticker sun">7 días hábiles.</span></h2></div><a class="link" href="/calculadora/">¿Cuánto te cuesta y cuánto te ahorras? Calcúlalo</a></div>
-  <div class="compare">
-    <div class="col bad">
-      <h3>Hoy</h3>
-      <div class="row"><i>✕</i><div>El mesero toma nota, va a cocina, vuelve con la cuenta, vuelve con el vuelto.<small>Cuatro viajes por mesa. En hora pico, la mesa espera y se enoja.</small></div></div>
-      <div class="row"><i>✕</i><div>Los pedidos de delivery entran por una app que se queda con el 20 a 30 %.<small>Y el cliente es de la app, no tuyo.</small></div></div>
-      <div class="row"><i>✕</i><div>Cada pedido que entra por la app paga comisión.<small>También el del cliente que ya te conocía.</small></div></div>
-      <div class="row"><i>✕</i><div>Te buscan en Google y aparece una ficha vieja sin menú.<small>«¿Tienen delivery?» sin respuesta desde hace semanas.</small></div></div>
+  <div class="h-piece wide">
+    <div class="h-copy">
+      <div>
+        <h2>Que la noche cuadre, y que sepas cuánto ganaste.</h2>
+        <p class="lede">Un solo panel para tomar pedidos, mandar a cocina, cobrar y cerrar caja. Con inventario por receta, cada venta descuenta lo que usó.</p>
+      </div>
+      <div>
+        <ul class="h-list"><li>Varias cajas, cada una con su apertura, su cierre y su diferencia.</li><li>Meseros con su PIN; tú decides qué ve cada rol.</li><li><span>Compras, conteos y ganancia real. <span class="plan-pill">Crece y Escala</span></span></li></ul>
+        <a class="link" href="/caja/">Ver cómo funciona tu caja →</a>
+        {{tutorial:tomar-un-pedido}}
+      </div>
     </div>
-    <div class="col good">
-      <h3>En 7 días hábiles</h3>
-      <div class="row"><i>✓</i><div>El cliente pide y paga desde su celular, en tu menú web.<small>Por nombre en el mostrador o con QR en cada mesa. El pedido cae en tu Panel de pedidos y caja, con las notas.</small></div></div>
-      <div class="row"><i>✓</i><div>Delivery y recojo por tu propio menú web, sin app.<small>0 % de comisión. Lo que vendes es tuyo, y el cliente también.</small></div></div>
-      <div class="row"><i>✓</i><div>Cobras con el QR de tu banco o en efectivo, y la plata va directo a tu cuenta.<small>El cliente toca «Ya pagué» y tu caja lo confirma en el panel. 0 % de comisión.</small></div></div>
-      <div class="row"><i>✓</i><div>Reseñas nuevas cada semana y tu menú enlazado en Google.<small>Después de comer, el cliente recibe por WhatsApp el enlace a tu reseña. El 74 % de los consumidores busca reseñas de los últimos 3 meses (BrightLocal 2026, EE. UU.).</small></div></div>
+    <div class="h-vis">
+      {{captura:en-vivo-desktop|El panel En vivo del dueño: la ganancia real del día y de los últimos 7 días|desktop}}
     </div>
   </div>
 </div></section>
 
-<section class="sec night"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">El camino del cliente</p><h2>El QR de la mesa, Google e Instagram llevan a tu menú web. Tu menú toma el pedido, cobra y lo manda a tu panel.</h2><p class="lede" style="margin-top:.8rem">Cada punto es un cliente moviéndose. Nosotros construimos cada tramo del camino.</p></div>
-  {{include:flowmap}}
-  <div class="stats" style="margin-top:3rem">
-    <div class="stat"><b class="num">7</b><span>días hábiles para estar en línea</span></div>
-    <div class="stat"><b class="num">0 %</b><span>de comisión, en la mesa, para llevar y a domicilio</span></div>
-    <div class="stat"><b class="num">{{precio:plan_arranca}} Bs</b><span>al mes para empezar, con IVA incluido</span></div>
-    <a class="stat stat-link" href="https://levisoft.pro" target="_blank" rel="noopener"><b class="num">+10</b><span>años de ingeniería <img class="stat-logo" src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393" loading="lazy"></span></a>
+<section class="sec foodbg h-niches"><div class="wrap">
+  <div class="sec-head row"><h2>Cinco tipos de local. Una demo para cada uno.</h2><p class="muted">Solo trabajamos con negocios de comida. Por eso lo hacemos bien.</p></div>
+  <div class="niches food h-swipe">
+    <a class="niche food" href="/demo/?rubro=pizzeria"><span class="ni">{{icon:pizza}}</span><h3>Pizzerías</h3><p>Pedidos de viernes a las 23:00 sin app y sin perder 20 a 30 % en comisiones.</p><span class="go">Ver demo →</span></a>
+    <a class="niche food" href="/demo/?rubro=heladeria"><span class="ni">{{icon:helado}}</span><h3>Heladerías</h3><p>Cola corta: el cliente elige sabores desde la mesa y paga con QR.</p><span class="go">Ver demo →</span></a>
+    <a class="niche food" href="/demo/?rubro=restaurante"><span class="ni">{{icon:plato}}</span><h3>Restaurantes</h3><p>Más rotación al mediodía: la mesa pide al sentarse y paga sin pedir la cuenta.</p><span class="go">Ver demo →</span></a>
+    <a class="niche food" href="/demo/?rubro=bar"><span class="ni">{{icon:copa}}</span><h3>Bares y cafés</h3><p>Rondas que no se pierden entre la gente y cuentas que no se escapan.</p><span class="go">Ver demo →</span></a>
+    <a class="niche food" href="/demo/?rubro=franquicia"><span class="ni">{{icon:burger}}</span><h3>Franquicias</h3><p>Un menú, un precio, una caja consolidada para todas las sucursales.</p><span class="go">Ver demo →</span></a>
   </div>
 </div></section>
 
-
-<section class="sec feat-plan"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Plano y QR</p><h2>Tu local, <span class="sticker ink">tal cual es.</span></h2><p class="lede">Tu salón con sus medidas reales, o el plano del arquitecto en PDF o foto. En el panel ves cada mesa libre, reservada u ocupada, con su mesero.</p></div>
-  <div class="fp-grid">
-    <div class="fp-card" data-fp>
-      <div class="tabs fp-tabs" role="group" aria-label="Elige la zona del local">
-        <button type="button" data-zone="salon" aria-pressed="true">Salón</button><button type="button" data-zone="terraza" aria-pressed="false">Terraza</button><button type="button" data-zone="piso2" aria-pressed="false">Piso 2</button>
-      </div>
-      <svg class="fp-svg" viewBox="0 0 432 260" role="img" aria-label="Plano del local con medidas en metros, la barra y cada mesa con su número: libres, reservadas y ocupadas. Las sillas se pintan cuando la mesa está ocupada.">
-<g class="fp-zone" data-zone="salon" data-on><path class="fp-floor" d="M24 24 H396 V236 H24 Z"/><path class="fp-wall" pathLength="1" d="M200 236 H24 V24 H396 V236 H252"/><text class="fp-dim" x="210" y="16">12 m</text><text class="fp-dim" x="408" y="134">8 m</text><g class="fp-bar"><rect x="286" y="40" width="92" height="24" rx="6"/><text x="332" y="52">Barra</text></g><g class="fp-t occ" style="--i:0"><circle class="fp-ch" style="--c:0" cx="87" cy="57" r="5"/><circle class="fp-ch" style="--c:1" cx="87" cy="91" r="5"/><circle class="fp-ch" style="--c:2" cx="53" cy="91" r="5"/><circle class="fp-ch" style="--c:3" cx="53" cy="57" r="5"/><circle class="fp-tb" cx="70" cy="74" r="15"/><text x="70" y="74">1</text></g><g class="fp-t occ" style="--i:1"><circle class="fp-ch" style="--c:0" cx="157" cy="57" r="5"/><circle class="fp-ch" style="--c:1" cx="157" cy="91" r="5"/><circle class="fp-ch" style="--c:2" cx="123" cy="91" r="5"/><circle class="fp-ch" style="--c:3" cx="123" cy="57" r="5"/><circle class="fp-tb" cx="140" cy="74" r="15"/><text x="140" y="74">2</text></g><g class="fp-t free" style="--i:2" data-live><circle class="fp-ch" style="--c:0" cx="227" cy="57" r="5"/><circle class="fp-ch" style="--c:1" cx="227" cy="91" r="5"/><circle class="fp-ch" style="--c:2" cx="193" cy="91" r="5"/><circle class="fp-ch" style="--c:3" cx="193" cy="57" r="5"/><circle class="fp-tb" cx="210" cy="74" r="15"/><text x="210" y="74">3</text></g><g class="fp-t res" style="--i:3"><circle class="fp-ch" style="--c:0" cx="87" cy="143" r="5"/><circle class="fp-ch" style="--c:1" cx="87" cy="177" r="5"/><circle class="fp-ch" style="--c:2" cx="53" cy="177" r="5"/><circle class="fp-ch" style="--c:3" cx="53" cy="143" r="5"/><circle class="fp-tb" cx="70" cy="160" r="15"/><text x="70" y="160">4</text></g><g class="fp-t free" style="--i:4"><circle class="fp-ch" style="--c:0" cx="157" cy="143" r="5"/><circle class="fp-ch" style="--c:1" cx="157" cy="177" r="5"/><circle class="fp-ch" style="--c:2" cx="123" cy="177" r="5"/><circle class="fp-ch" style="--c:3" cx="123" cy="143" r="5"/><circle class="fp-tb" cx="140" cy="160" r="15"/><text x="140" y="160">5</text></g><g class="fp-t occ" style="--i:5"><circle class="fp-ch" style="--c:0" cx="227" cy="143" r="5"/><circle class="fp-ch" style="--c:1" cx="227" cy="177" r="5"/><circle class="fp-ch" style="--c:2" cx="193" cy="177" r="5"/><circle class="fp-ch" style="--c:3" cx="193" cy="143" r="5"/><circle class="fp-tb" cx="210" cy="160" r="15"/><text x="210" y="160">6</text></g><g class="fp-t occ" style="--i:6"><circle class="fp-ch" style="--c:0" cx="300" cy="97" r="5"/><circle class="fp-ch" style="--c:1" cx="300" cy="143" r="5"/><circle class="fp-ch" style="--c:2" cx="320" cy="97" r="5"/><circle class="fp-ch" style="--c:3" cx="320" cy="143" r="5"/><circle class="fp-ch" style="--c:4" cx="340" cy="97" r="5"/><circle class="fp-ch" style="--c:5" cx="340" cy="143" r="5"/><rect class="fp-tb" x="290" y="105" width="60" height="30" rx="5"/><text x="320" y="120">7</text></g><g class="fp-t res" style="--i:7"><circle class="fp-ch" style="--c:0" cx="319" cy="174" r="5"/><circle class="fp-ch" style="--c:1" cx="319" cy="218" r="5"/><circle class="fp-ch" style="--c:2" cx="341" cy="174" r="5"/><circle class="fp-ch" style="--c:3" cx="341" cy="218" r="5"/><rect class="fp-tb" x="308" y="182" width="44" height="28" rx="5"/><text x="330" y="196">8</text></g></g>
-<g class="fp-zone" data-zone="terraza"><path class="fp-floor" d="M24 24 H396 V236 H24 Z"/><path class="fp-wall" pathLength="1" d="M24 236 V24 H396 M396 70 V236 H24"/><text class="fp-dim" x="210" y="16">10 m</text><text class="fp-dim" x="408" y="150">6 m</text><g class="fp-t occ" style="--i:0"><circle class="fp-ch" style="--c:0" cx="80" cy="56" r="5"/><circle class="fp-ch" style="--c:1" cx="80" cy="104" r="5"/><circle class="fp-tb" cx="80" cy="80" r="15"/><text x="80" y="80">9</text></g><g class="fp-t free" style="--i:1" data-live><circle class="fp-ch" style="--c:0" cx="160" cy="56" r="5"/><circle class="fp-ch" style="--c:1" cx="160" cy="104" r="5"/><circle class="fp-tb" cx="160" cy="80" r="15"/><text x="160" y="80">10</text></g><g class="fp-t res" style="--i:2"><circle class="fp-ch" style="--c:0" cx="240" cy="56" r="5"/><circle class="fp-ch" style="--c:1" cx="240" cy="104" r="5"/><circle class="fp-tb" cx="240" cy="80" r="15"/><text x="240" y="80">11</text></g><g class="fp-t occ" style="--i:3"><circle class="fp-ch" style="--c:0" cx="320" cy="56" r="5"/><circle class="fp-ch" style="--c:1" cx="320" cy="104" r="5"/><circle class="fp-tb" cx="320" cy="80" r="15"/><text x="320" y="80">12</text></g><g class="fp-t occ" style="--i:4"><circle class="fp-ch" style="--c:0" cx="98" cy="153" r="5"/><circle class="fp-ch" style="--c:1" cx="98" cy="197" r="5"/><circle class="fp-ch" style="--c:2" cx="122" cy="153" r="5"/><circle class="fp-ch" style="--c:3" cx="122" cy="197" r="5"/><rect class="fp-tb" x="85" y="161" width="50" height="28" rx="5"/><text x="110" y="175">13</text></g><g class="fp-t free" style="--i:5"><circle class="fp-ch" style="--c:0" cx="218" cy="153" r="5"/><circle class="fp-ch" style="--c:1" cx="218" cy="197" r="5"/><circle class="fp-ch" style="--c:2" cx="242" cy="153" r="5"/><circle class="fp-ch" style="--c:3" cx="242" cy="197" r="5"/><rect class="fp-tb" x="205" y="161" width="50" height="28" rx="5"/><text x="230" y="175">14</text></g><g class="fp-t free" style="--i:6"><circle class="fp-ch" style="--c:0" cx="357" cy="158" r="5"/><circle class="fp-ch" style="--c:1" cx="357" cy="192" r="5"/><circle class="fp-ch" style="--c:2" cx="323" cy="192" r="5"/><circle class="fp-ch" style="--c:3" cx="323" cy="158" r="5"/><circle class="fp-tb" cx="340" cy="175" r="15"/><text x="340" y="175">15</text></g></g>
-<g class="fp-zone" data-zone="piso2"><path class="fp-floor" d="M24 24 H396 V236 H24 Z"/><path class="fp-wall" pathLength="1" d="M24 236 V24 H396 V236 H140"/><text class="fp-dim" x="210" y="16">9 m</text><text class="fp-dim" x="408" y="130">7 m</text><g class="fp-bar"><rect x="40" y="196" width="84" height="24" rx="6"/><text x="82" y="208">Barra VIP</text></g><g class="fp-t res" style="--i:0"><circle class="fp-ch" style="--c:0" cx="70" cy="57" r="5"/><circle class="fp-ch" style="--c:1" cx="70" cy="103" r="5"/><circle class="fp-ch" style="--c:2" cx="90" cy="57" r="5"/><circle class="fp-ch" style="--c:3" cx="90" cy="103" r="5"/><circle class="fp-ch" style="--c:4" cx="110" cy="57" r="5"/><circle class="fp-ch" style="--c:5" cx="110" cy="103" r="5"/><rect class="fp-tb" x="60" y="65" width="60" height="30" rx="5"/><text x="90" y="80">16</text></g><g class="fp-t occ" style="--i:1"><circle class="fp-ch" style="--c:0" cx="190" cy="57" r="5"/><circle class="fp-ch" style="--c:1" cx="190" cy="103" r="5"/><circle class="fp-ch" style="--c:2" cx="210" cy="57" r="5"/><circle class="fp-ch" style="--c:3" cx="210" cy="103" r="5"/><circle class="fp-ch" style="--c:4" cx="230" cy="57" r="5"/><circle class="fp-ch" style="--c:5" cx="230" cy="103" r="5"/><rect class="fp-tb" x="180" y="65" width="60" height="30" rx="5"/><text x="210" y="80">17</text></g><g class="fp-t free" style="--i:2" data-live><circle class="fp-ch" style="--c:0" cx="310" cy="57" r="5"/><circle class="fp-ch" style="--c:1" cx="310" cy="103" r="5"/><circle class="fp-ch" style="--c:2" cx="330" cy="57" r="5"/><circle class="fp-ch" style="--c:3" cx="330" cy="103" r="5"/><circle class="fp-ch" style="--c:4" cx="350" cy="57" r="5"/><circle class="fp-ch" style="--c:5" cx="350" cy="103" r="5"/><rect class="fp-tb" x="300" y="65" width="60" height="30" rx="5"/><text x="330" y="80">18</text></g><g class="fp-t occ" style="--i:3"><circle class="fp-ch" style="--c:0" cx="267" cy="163" r="5"/><circle class="fp-ch" style="--c:1" cx="267" cy="197" r="5"/><circle class="fp-ch" style="--c:2" cx="233" cy="197" r="5"/><circle class="fp-ch" style="--c:3" cx="233" cy="163" r="5"/><circle class="fp-tb" cx="250" cy="180" r="15"/><text x="250" y="180">19</text></g><g class="fp-t res" style="--i:4"><circle class="fp-ch" style="--c:0" cx="357" cy="163" r="5"/><circle class="fp-ch" style="--c:1" cx="357" cy="197" r="5"/><circle class="fp-ch" style="--c:2" cx="323" cy="197" r="5"/><circle class="fp-ch" style="--c:3" cx="323" cy="163" r="5"/><circle class="fp-tb" cx="340" cy="180" r="15"/><text x="340" y="180">20</text></g></g>
-      </svg>
-      <ul class="fp-legend" aria-label="Estado de las mesas"><li><i class="free"></i>Libre</li><li><i class="res"></i>Reservada</li><li><i class="occ"></i>Ocupada</li></ul>
-      <ul class="fp-notes">
-        <li>Sube el plano del arquitecto en PDF o una foto.</li>
-        <li>Medidas reales, en metros.</li>
-        <li>Cada mesa con su número, su barra y su mesero.</li>
-        <li>Otra distribución para una fecha especial.</li>
-      </ul>
-      <span class="fp-plan">Plano y mesas: Crece y Escala</span>
-    </div>
-    <div class="fp-qr">
-      <div class="qrkit"><div class="qr" aria-hidden="true"><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i></div><div><span class="mesa-tag">{{icon:mesa}} Mesa 12</span><b>QR de mesa</b><p>El cliente pide desde la mesa, llama al mesero o pide la cuenta. Todo llega a tu panel con el número de mesa.</p><span class="fp-plan">Crece y Escala</span></div></div>
-      <div class="qrkit"><div class="qr" aria-hidden="true"><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i></div><div><span class="mesa-tag">{{icon:persona}} Te atiende Beto</span><b>QR del mesero</b><p>Lo que se pide con su QR queda a su nombre: la venta, su comisión y su propina. En su celular ve «Mis ventas de hoy».</p><span class="fp-plan">Todos los planes</span></div></div>
-    </div>
-  </div>
+<section class="sec h-how"><div class="wrap">
+  <div class="sec-head row"><h2>Tu parte son 15 minutos. El resto lo configuramos nosotros.</h2><p class="muted">Sin visitas ni instalación física. Todo a distancia, desde tu celular.</p></div>
+  <ol class="steps-n">
+    <li><p>Nos mandas por WhatsApp tu carta como la tengas, tus redes y los datos del local. <b>15 minutos.</b> <a class="link" href="/empezar/">Ver la lista →</a></p></li>
+    <li><p>Nuestro equipo arma tu menú con tu carta, tus fotos y tus variantes, y te lo muestra. Queda gratis por 12 meses desde que lo activas.</p></li>
+    <li><p>Si quieres un plan, conectamos el cobro con el QR de tu banco, activamos tu caja y te ayudamos a conectar tu WhatsApp. <b>Listo en 7 días hábiles</b>, normalmente en 72 horas hábiles o menos.</p></li>
+  </ol>
 </div></section>
 
-<section class="sec band feat-num"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Panel en vivo</p><h2>La noche, <span class="sticker sun">en números.</span></h2><p class="lede">Ventas por hora, por caja, por mesa y por mesero, mientras pasan. Y al cerrar, cada caja con lo que debería tener y lo que tiene.</p></div>
-  <div class="num-grid">
-    <div class="stage num-live" data-num role="img" aria-label="Panel En vivo de un sábado a las 23:40: 18.420 Bs en ventas netas, 214 tickets y 86 Bs de ticket promedio. Ventas por hora de 18:00 a 02:00, con la hora pico a las 23:00 resaltada. Ranking por caja, por mesa y por mesero.">
-      <div class="stage-bar"><i></i><i></i><i></i><span>En vivo · sábado 23:40</span></div>
-      <div class="kpis num-kpis">
-        <div><b class="num" data-count="18420">18.420</b><span>Bs en ventas netas</span></div>
-        <div><b class="num" data-count="214">214</b><span>tickets</span></div>
-        <div><b class="num" data-count="86">86</b><span>Bs de ticket promedio</span></div>
-        <div><b class="num">23:00</b><span>hora pico</span></div>
-      </div>
-      <div class="num-bars"><i style="--h:18;--k:0"></i><i style="--h:30;--k:1"></i><i style="--h:44;--k:2"></i><i style="--h:58;--k:3"></i><i style="--h:79;--k:4"></i><i class="pk" style="--h:100;--k:5"></i><i style="--h:86;--k:6"></i><i style="--h:52;--k:7"></i><i style="--h:24;--k:8"></i></div>
-      <div class="num-hours"><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>00</span><span>01</span><span>02</span></div>
-      <div class="num-ranks">
-        <div><b>Por caja</b><p><span>Caja 1</span><span class="num">9.860</span></p><p><span>Caja 2</span><span class="num">8.560</span></p></div>
-        <div><b>Por mesa</b><p><span>Mesa 7</span><span class="num">1.240</span></p><p><span>Mesa 3</span><span class="num">1.080</span></p></div>
-        <div><b>Por mesero</b><p><span>Beto</span><span class="num">3.980</span></p><p><span>Ana</span><span class="num">3.410</span></p></div>
-      </div>
-    </div>
-    <div class="num-side">
-      <div class="ticket num-close" data-close role="img" aria-label="Cierre de la noche: la Caja 1 cuadra y a la Caja 2 le faltan 150 Bs. Efectivo esperado 7.350 Bs, QR 11.070 Bs, total 18.420 Bs.">
-        <div class="ticket-head"><span>Cierre de la noche</span><span>03:10</span></div>
-        <div class="ticket-row"><span>Caja 1 · esperado 4.200</span><span>cuadra</span></div>
-        <div class="ticket-row num-diff"><span>Caja 2 · esperado 3.150</span><span>falta 150</span></div>
-        <div class="ticket-row"><span>Efectivo esperado</span><span>7.350</span></div>
-        <div class="ticket-row"><span>QR</span><span>11.070</span></div>
-        <div class="ticket-total"><span>Total de la noche</span><span>18.420 Bs</span></div>
-      </div>
-      <div class="num-tile"><b>Compara meses y fiestas</b><p>6 o 12 meses lado a lado, con tu mejor mes y tu mejor fiesta.</p></div>
-      <div class="num-tile"><b>Inventario por receta</b><p>Cada Fernet con Coca descuenta 60 ml de Fernet y 200 ml de Coca. Al cierre, la planilla te dice lo que debería quedar.</p><span class="fp-plan">Crece y Escala</span></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head row"><div><p class="eyebrow">Cómo funciona</p><h2>Tu parte son 15 minutos. El resto lo configuramos <span class="sticker ink">nosotros.</span></h2></div><p class="muted">Sin visitas ni instalación física. Todo a distancia, desde tu celular.</p></div>
-  <div class="lanes">
-    <div class="lane" aria-hidden="true"></div>
-    <div class="axis"><span>Hoy</span><span>Si te encanta</span><span class="hit">7 días hábiles como máximo</span><span>Desde ahí</span></div>
-    <div class="lane">Tu parte<small>lo que haces tú</small></div>
-    <div class="row">
-      <div class="cell you">Nos mandas por WhatsApp tu carta como la tengas, tus redes y los datos del local. <b>15 minutos.</b></div>
-      <div class="cell you">Ves tu web. Si te encanta, pagas por QR y nos mandas el QR de cobro de tu banco. Si no, no pagas nada.</div>
-      <div class="cell you">Imprimes el PDF con tus QR y los pegas. Pones el enlace de tu menú en tu ficha de Google.</div>
-      <div class="cell you">Abres el Panel de pedidos en el celular o la tablet de la caja. Las mesas piden solas.</div>
-    </div>
-    <div class="lane">Nuestra parte<small>lo que hacemos nosotros</small></div>
-    <div class="row">
-      <div class="cell us">Armamos tu web con tu carta, tus fotos y tus variantes, y te la mostramos. Gratis, sin compromiso.</div>
-      <div class="cell us">Conectamos el cobro con el QR de tu banco, activamos tu Panel de pedidos y caja, generamos tus QR y te ayudamos a conectar tu WhatsApp.</div>
-      <div class="cell hit">Todo en línea, normalmente en 72 horas hábiles o menos. Si pasan 7 días hábiles, tu primer mes es gratis.</div>
-      <div class="cell us">Avisos por WhatsApp, pedidos de reseña y sellos de fidelización trabajan solos. Reporte mensual de una página.</div>
-    </div>
-  </div>
-  <div class="sec-head row" style="margin:3rem 0 1rem"><div><p class="eyebrow">El recorrido completo</p><h2 style="font-size:var(--step-2)">Así pide, paga y vuelve tu cliente. Paso a paso.</h2></div><p class="muted">Dos recorridos. En los dos, WhatsApp solo avisa si el cliente lo pide.</p></div>
-  {{include:flows}}
-  <div class="qrkit" style="margin-top:2rem">
-    <div class="qr" aria-hidden="true"><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i></div>
-    <div><span class="mesa-tag">{{icon:mesa}} Mesa 12</span><b style="display:block;margin-top:.5rem">Un PDF con el QR de cada mesa, listo para imprimir.</b><p>Lo imprimes en cualquier papelería, lo pegas o lo pones en un acrílico (10 a 25 Bs en una imprenta). En los planes Crece y Escala, cada QR abre tu menú con el número de mesa ya cargado. En Arranca, el PDF trae el QR de tu menú y el de reseñas para el mostrador. Si cambias de mesas, te generamos otro PDF sin costo.</p></div>
-  </div>
-</div></section>
-
-
-<section class="sec band foodbg" id="planes"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">La oferta</p><h2>Tres planes. Una instalación. Y <span class="sticker">0 %</span> de comisión.</h2><p class="lede">Un delivery de 100 Bs por app te deja entre 70 y 80 Bs: las apps cobran entre 20 y 30 % según la región (revisa tu liquidación). Por tu propio menú web te deja los 100, en cualquier plan.</p></div>
-  <div class="offer">
-    <article class="offer-card">
-      <span class="tag">Pedidos con QR por Mezzita</span>
-      <h3 style="font-size:var(--step-2)">Menú web propio + delivery y recojo + cobro con el QR de tu banco + Panel de pedidos y caja + reseñas y fidelización</h3>
-      <div class="offer-price">
-        <div><small>Instalación</small><b>{{precio:install}} Bs</b><span>Pago único, igual en los tres planes.</span></div>
-        <div><small>Mensualidad</small><b>Desde {{precio:plan_arranca}} Bs</b><span>Arranca {{precio:plan_arranca}} Bs, Crece {{precio:plan_crece}} Bs, Escala {{precio:plan_escala}} Bs. Precios con IVA incluido.</span></div>
-        <div class="hot"><small>Comisión</small><b>0 %</b><span>En la mesa, para llevar y a domicilio. En los tres planes.</span></div>
-      </div>
-      <ul class="inc">
-        <li>Menú web propio con fotos, variantes y notas</li>
-        <li>Pedidos en el local por nombre o número; QR por mesa en Crece y Escala</li>
-        <li>Delivery y recojo con 0 % de comisión, cobrados con el QR de tu banco</li>
-        <li>Zonas de envío con su costo; el cliente paga el envío a tu repartidor</li>
-        <li>Panel de pedidos y caja en celular, tablet o computadora</li>
-        <li>Avisos de estado por WhatsApp: «tu pedido está listo», «salió el repartidor»</li>
-        <li>Saldo inicial de promociones por WhatsApp: {{precio:promo_arranca}} Bs en Arranca, {{precio:promo_crece}} Bs en Crece y Escala</li>
-        <li>QR de reseñas para el mostrador y enlace a Google por WhatsApp después de comer</li>
-        <li>Sellos digitales: «la décima pizza va por la casa»</li>
-        <li>Base de clientes exportable, con permiso pedido al ordenar</li>
-        <li>Cambios de carta ilimitados desde el panel, y además hechos por nosotros</li>
-        <li>Reporte mensual de una página y soporte por WhatsApp con nuestro equipo</li>
-      </ul>
-      <p class="guar" style="color:var(--paid);font-weight:600">Nosotros lo configuramos: listo en 7 días hábiles, normalmente en 72 horas hábiles o menos. Si pasan 7 días hábiles, tu primer mes es gratis.</p>
-      <div class="cta-row"><a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu menú gratis</a><a class="link" href="/planes/">Ver los tres planes en detalle</a></div>
-      <p class="cta-sub"><span class="ok">✓</span>Primero ves tu web · Pagas solo si te encanta · Pagas con QR</p>
-      {{include:hoy}}
-    </article>
-    <aside class="rebate">
-      <p class="eyebrow">Instalación de vuelta</p>
-      <h3>Firma 12 meses y la instalación vuelve a ti.</h3>
-      <p>Mes a mes, sin permanencia: avisas con 30 días y listo. Pero si firmas el contrato de 12 meses, te llevas tu dominio .com propio y recuperas lo que pagaste de instalación.</p>
-      <div class="steps">
-        <div><span>Firmas el contrato de 12 meses.<small>Incluye tu dominio .com propio.</small></span></div>
-        <div><span>Desde el mes 13, te acreditamos hasta {{precio:credit_month}} Bs por mes en tu mensualidad.<small>Hasta cubrir lo que pagaste de instalación.</small></span></div>
-        <div><span>Si cancelas antes de cumplir los 12 meses, pierdes el crédito.<small>Tu base de clientes te la entregamos en CSV igual. El dominio queda a tu nombre si pagas su renovación.</small></span></div>
-      </div>
-      <div class="ej">
-        <b>Ejemplo: instalación de {{precio:install}} Bs</b>
-        <div><span>Meses 1 a 12</span><span>tu plan normal</span></div>
-        <div><span>Desde el mes 13</span><span>{{precio:credit_month}} Bs menos al mes</span></div>
-        <div><span>Instalación recuperada completa</span><span>en el mes {{precio:recover_month}}</span></div>
-      </div>
-    </aside>
-  </div>
-  {{include:planes-cards}}
-  <p class="muted" style="margin-top:1rem">Precios con IVA incluido. 0 % de comisión en los tres planes: lo que cobras con tu QR o en efectivo va directo a tu cuenta. <a class="link" href="/planes/">Comparar los planes y ver lo que no incluyen</a></p>
+<section class="sec band foodbg h-plans" id="planes"><div class="wrap">
+  <div class="sec-head"><h2>Tres planes. Una instalación. Y <span class="h-nb">0 %</span> de comisión.</h2></div>
+  {{include:riesgos}}
+  <ul class="h-plan-rows">
+    <li><b class="h-pn">Arranca</b><span class="h-pp"><b>{{precio:plan_arranca}} Bs</b> al mes</span><span class="h-pl">Tu cliente pide por nombre o número: en el mostrador, para llevar o a domicilio.</span></li>
+    <li><b class="h-pn">Crece</b><span class="h-pp"><b>{{precio:plan_crece}} Bs</b> al mes</span><span class="h-pl">Un QR en cada mesa: el pedido llega a cocina con el número de mesa.</span></li>
+    <li><b class="h-pn">Escala</b><span class="h-pp"><b>{{precio:plan_escala}} Bs</b> al mes</span><span class="h-pl">Un menú central y una caja que suma todas tus sucursales.</span></li>
+  </ul>
+  <p class="h-plans-foot"><span>Instalación de {{precio:install}} Bs, una sola vez. Precios con IVA incluido. 0 % de comisión en los tres planes.</span><a class="link" href="/planes/">Ver planes →</a></p>
 </div></section>
 
 <section class="sec-tight"><div class="wrap">
   <div class="guarantee">
     {{include:seal}}
     <div>
-      <p class="eyebrow" style="margin-bottom:.6rem">Garantía «7 Días o No Pagas el Mes»</p>
+      <p class="h-glabel">Garantía «7 Días o No Pagas el Mes»</p>
       <blockquote>Tu menú, tus QR y tu panel activos en 7 días hábiles desde que recibimos tu pago y los datos del checklist. Si no, tu primer mes es gratis.</blockquote>
       <p class="fine">Apuntamos a 72 horas hábiles; garantizamos 7 días. Depende de nuestra velocidad, no de tus ventas. Va firmado en tu contrato. <a class="link" href="/garantias/">Leer las condiciones</a></p>
     </div>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="sec-head row"><div><p class="eyebrow">Por qué nosotros</p><h2>Tres razones, sin adornos.</h2></div><a class="levi" href="https://levisoft.pro" target="_blank" rel="noopener" aria-label="Levisoft, el equipo de ingeniería detrás de Mezzita"><span>Ingeniería de</span><img src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393"></a></div>
+<section class="sec h-why"><div class="wrap">
+  <div class="sec-head row"><h2>Tres razones, sin adornos.</h2><a class="levi" href="https://levisoft.pro" target="_blank" rel="noopener" aria-label="Levisoft, el equipo de ingeniería detrás de Mezzita"><span>Ingeniería de</span><img src="/assets/logos/levisoft-logo-light.webp" alt="Levisoft" width="1825" height="393"></a></div>
   <div class="benefits">
     <div class="benefit"><span class="bi" aria-hidden="true">{{icon:cocina}}</span><h3>Solo comida</h3><p>No hacemos webs para abogados ni para hoteles. Hacemos una sola cosa, para pizzerías, heladerías, restaurantes, bares y franquicias, y la mejoramos cada semana con lo que nos cuentan en cocina.</p></div>
     <div class="benefit"><span class="bi" aria-hidden="true">{{icon:qr}}</span><h3>0 % de comisión</h3><p>No cobramos por pedido. Ni en la mesa, ni para llevar, ni a domicilio. Pagas tu mensualidad y lo que vendes es tuyo, completo. La plata va directo a tu cuenta.</p></div>
     <div class="benefit"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-6h4v6"/></svg></span><h3>Diez años construyendo</h3><p>El equipo de Levisoft lleva una década haciendo sitios y plataformas para empresas de Estados Unidos, México y Latinoamérica. No empezamos en Bolivia desde cero.</p></div>
   </div>
-  <figure class="quote-card" style="margin:2.5rem 0 0;max-width:46rem">
+  <figure class="quote-card">
     <blockquote>Ha sido la mejor experiencia que hemos tenido hasta ahora. Trabajar con Levisoft fue un placer, 10/10, lo volvería a hacer.</blockquote>
     <cite><b>Kevin Alarcón</b>Head of Operations, Inmerso · cliente de Levisoft</cite>
   </figure>
 </div></section>
 
-<section class="sec-tight"><div class="wrap">
-  <div class="sec-head row"><div><p class="eyebrow">Guías</p><h2>Lo que hacemos, explicado para que puedas <span class="sticker sun">hacerlo tú.</span></h2></div><a class="link" href="/blog/">Ver las 76 guías</a></div>
+<section class="sec h-faq"><div class="wrap">
+  <div class="split">
+    <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq faq-links">
+      <details><summary>¿Cuánto cuesta?</summary><p>Tu menú digital es gratis por 12 meses desde que lo activas. Si quieres un plan, la instalación es de {{precio:install}} Bs, una sola vez, y la mensualidad va desde {{precio:plan_arranca}} Bs. No cobramos comisión por pedido, en ningún plan.</p><a class="go" href="/planes/">Ver precios</a></details>
+      <details><summary>¿Tengo que cambiar mi número de WhatsApp?</summary><p>No. Tu número sigue en tu WhatsApp Business y lo sigues usando desde tu celular. El asistente contesta en ese mismo número.</p><a class="go" href="/whatsapp/">Ver tu asistente de WhatsApp</a></details>
+      <details><summary>¿Quién recibe la plata?</summary><p>Tú. Tu cliente paga con el QR de tu banco y el dinero va directo a tu cuenta. Tu equipo revisa y confirma cada pago en la caja.</p><a class="go" href="/caja/#cobrar">Ver cómo se cobra</a></details>
+      <details><summary>¿Es difícil de usar?</summary><p>Nuestro equipo lo configura todo y carga tu carta. Tu equipo entra con un PIN y cada rol ve solo lo suyo.</p><a class="go" href="/demo/">Probar la demo</a>{{tutoriales-link|Ver los tutoriales}}</details>
+      <details><summary>¿Qué equipos necesito?</summary><p>Los celulares o tablets que ya tienes. Si se corta el internet, los pedidos y los cobros en efectivo se guardan y se envían cuando vuelve.</p><a class="go" href="/funciones/#preguntas">Ver preguntas de funciones</a></details>
+      <details><summary>¿Y si no me gusta?</summary><p>Primero te mostramos tu web gratis. Solo pagas si te encanta. Y si no dejamos tu menú, tus QR y tu panel activos en 7 días hábiles, el primer mes es gratis.</p><a class="go" href="/garantias/">Ver la garantía</a></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec-tight h-guides"><div class="wrap">
+  <div class="sec-head row"><h2>Lo que hacemos, explicado para que puedas hacerlo tú.</h2><a class="link" href="/blog/">Ver todas las guías</a></div>
+  <div class="h-tutos h-swipe">{{tutorial-card:tomar-un-pedido}}{{tutorial-card:cobrar-con-qr}}{{tutorial-card:pedido-por-whatsapp}}</div>
+  <p class="h-tutos-all">{{tutoriales-link|Ver todos los tutoriales →}}</p>
   <div class="hubs">
     <a href="/blog/pizzerias/"><span class="cover r-pizzerias" aria-hidden="true">{{icon:pizza}}</span><b>Pizzerías</b><span>Pedidos de noche, delivery propio sin app, promos que funcionan, el video del horno.</span></a>
     <a href="/blog/heladerias/"><span class="cover r-heladerias" aria-hidden="true">{{icon:helado}}</span><b>Heladerías</b><span>Colas de domingo, sabores del día, tortas por encargo con anticipo, temporada baja.</span></a>
@@ -347,26 +196,18 @@
   </div>
 </div></section>
 
-<div class="marquee tagmarquee" aria-label="Lo que incluye">
-  <div class="marquee-track">
-    <span>Menú web propio</span><span>Panel de pedidos y caja</span><span>IA en WhatsApp</span><span>0 % de comisión</span><span>QR por mesa<small>Crece y Escala</small></span><span>QR por mesero</span><span>Plano de tu local<small>Crece y Escala</small></span><span>Panel en vivo</span><span>Inventario por receta<small>Crece y Escala</small></span><span>Delivery propio</span><span>Recojo sin fila</span><span>Cobro con el QR de tu banco</span><span>Sellos de fidelización</span><span>QR de reseñas</span><span>Avisos por WhatsApp</span><span>Reporte mensual</span><span>Cambios de carta ilimitados</span>
-    <span>Menú web propio</span><span>Panel de pedidos y caja</span><span>IA en WhatsApp</span><span>0 % de comisión</span><span>QR por mesa<small>Crece y Escala</small></span><span>QR por mesero</span><span>Plano de tu local<small>Crece y Escala</small></span><span>Panel en vivo</span><span>Inventario por receta<small>Crece y Escala</small></span><span>Delivery propio</span><span>Recojo sin fila</span><span>Cobro con el QR de tu banco</span><span>Sellos de fidelización</span><span>QR de reseñas</span><span>Avisos por WhatsApp</span><span>Reporte mensual</span><span>Cambios de carta ilimitados</span>
-  </div>
-</div>
-
-<section class="sec"><div class="wrap">
+<section class="sec h-final"><div class="wrap">
   <div class="cta-card">
-    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-    <div style="display:grid;gap:1rem">
-      <p class="eyebrow">0 % de comisión · Nosotros lo configuramos</p>
+    <div>
       <h2>Tus clientes ya tienen el celular en la mano. <span class="sticker">Dales</span> tu web.</h2>
-      <p class="lede">Mándanos tu carta, tus redes y los datos de tu local. Nuestro equipo de expertos te arma tu menú y te lo muestra, gratis por 12 meses desde que lo activas. Si quieres un plan, lo configuramos: listo en 7 días hábiles, normalmente en 72 horas hábiles o menos. Desde {{precio:plan_arranca}} Bs al mes y 0 % de comisión.</p>
+      {{include:riesgos}}
     </div>
-    <div class="cta-row" style="justify-content:flex-end">
-      <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu menú gratis</a>
-      <a class="link" href="/demo/">o prueba la demo primero</a>
-    </div>
-<p class="cta-sub"><span class="ok">✓</span>Te respondemos al momento, de día o de noche · Sin compromiso</p>
+    <div>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg btn-pulse" data-wa="Hola, vengo de mezzita.com (inicio). Quiero mi web gratis, sin compromiso. Mi local: ___" href="https://wa.me/59162506518">Tu menú gratis</a>
+        <a class="link" href="/demo/">o prueba la demo primero</a>
+      </div>
 {{include:hoy}}
+    </div>
   </div>
 </div></section>

@@ -1,0 +1,230 @@
+/* Mezzita · inicio (/), solo esta página. Las piezas compartidas (.layers, .leaks, .dayline, .shot, .steps-n, .faq-links,
+   .riesgos, .plan-pill, .tuto-card) vienen de capas.css; aquí va solo cómo se acomodan en el inicio.
+   Celular (hasta 900 px): las capturas van en filas que se deslizan (.h-swipe), una a la vez, a unos 70 % del ancho. */
+
+/* ---------- filas que se deslizan en el celular ---------- */
+@media (max-width:900px){
+  .h-swipe{--pad:max(16px,env(safe-area-inset-left,0px));display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(72%,17rem);gap:1rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad) * -1);padding:.3rem var(--pad) 1rem;scrollbar-width:none}
+  .h-swipe::-webkit-scrollbar{display:none}
+  .h-swipe>*{scroll-snap-align:start;min-width:0}
+}
+
+/* ---------- hero: titular, una línea, dos botones; a la derecha (o debajo del titular en el celular) el video o la animación ---------- */
+.h-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t media" "side media";align-items:center;row-gap:1.8rem;padding-top:clamp(1.2rem,3vw,2.6rem)}
+.h-hero h1{grid-area:t;align-self:end}
+.h-hero .hero-side{grid-area:side;align-self:start;gap:.9rem}
+.h-hero .hero-media{grid-area:media;min-width:0;width:100%}
+.h-hero .hero-media:empty{display:none}
+/* mientras el espacio del video está vacío: el hero de siempre, titular a la izquierda y botones a la derecha */
+.h-hero:has(.hero-media:empty){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"t side";align-items:end}
+.h-hero:has(.hero-media:empty) .hero-side{align-self:end}
+.h-hero .cta-sub{font-size:.92rem}
+@media (max-width:900px){
+  .h-hero,.h-hero:has(.hero-media:empty){grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "media" "side";row-gap:1.4rem}
+}
+@media (max-width:560px){
+  .h-hero .cta-row{gap:.6rem}
+  .h-hero .cta-row .btn-lg{padding-inline:1.05rem;font-size:1rem}
+}
+
+/* ---------- las tres capas: tarjetas y, debajo, el mismo pedido en tres pantallas ---------- */
+.h-layers{padding-bottom:clamp(3.5rem,7vw,6rem);--g:clamp(1rem,2vw,1.6rem)}
+.h-layers .layers{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.h-layers .layer-card{gap:.7rem;padding:1.3rem 1.3rem 1.45rem;border:2px solid var(--ink);border-radius:20px;box-shadow:.4rem .4rem 0 var(--ink);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.h-layers .layer-card h2{font-size:var(--step-1);line-height:1.15;letter-spacing:-.015em;font-variation-settings:"opsz" 24,"wdth" 100}
+.h-layers .layer-card h2 a{display:flex;align-items:center;gap:.65rem;min-height:44px;text-decoration:none}
+.h-layers .layer-card h2 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.h-layers .layer-card p{font-size:.95rem}
+.h-layers .layer-card:has(a:focus-visible){outline:2px solid var(--blue);outline-offset:4px}
+.h-layers .layer-card a:focus-visible{outline:0}
+@media (hover:hover) and (pointer:fine){.h-layers .layer-card:hover{transform:translate(-2px,-2px);box-shadow:.6rem .6rem 0 var(--ink)}.h-layers .layer-card:hover .h-go{transform:translateX(3px)}}
+.h-nb{white-space:nowrap}
+.h-n{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--ink);font:700 .92rem/1 var(--f-mono);background:var(--sun);color:var(--ink)}
+.h-n.wa{background:var(--wa);color:#fff}.h-n.web{background:var(--blue);color:#fff}
+.h-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h-go{width:1.1rem;height:1.1rem;margin-left:auto;flex:none;color:var(--blue);transition:transform var(--t-fast) var(--ease)}
+.h-flow{display:grid;margin-top:clamp(1.6rem,3.5vw,2.8rem);align-items:start}
+@media (min-width:901px){.h-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}}
+.h-flow>div{position:relative;display:grid;justify-items:center;gap:.8rem}
+.h-flow>div:nth-child(2){margin-top:clamp(1rem,3vw,2.6rem)}
+.h-flow .shot{width:min(100%,13.5rem)}
+.h-cap{display:flex;align-items:center;gap:.55rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.h-cap .h-n{width:1.75rem;height:1.75rem;font-size:.8rem}
+.h-arrow{position:absolute;z-index:1;top:30%;left:calc(100% + var(--g) / 2);width:clamp(2rem,7vw,6.5rem);transform:translateX(-50%);color:var(--ink);pointer-events:none}
+.h-flow>div:nth-child(2) .h-arrow{top:22%}
+.h-arrow svg{width:100%;height:auto;overflow:visible}
+.h-arrow path{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){
+  .h-layers .layers{grid-template-columns:1fr}
+  .h-flow>div:nth-child(2){margin-top:0}
+  .h-flow .shot{width:100%}
+  .h-flow .shot img{aspect-ratio:390/640;object-fit:cover;object-position:top}
+  .h-arrow{display:none}
+}
+
+/* ---------- «Por eso crecemos» (banda oscura) ---------- */
+.h-leaks .sec-head{max-width:56rem}
+.h-leak{display:grid;grid-template-rows:auto auto auto 1fr auto;gap:.85rem;padding:1.5rem 1.4rem 1.4rem;border-radius:20px;background:var(--night-2);border:1px solid rgba(244,243,238,.1)}
+.h-leak .bi{width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;background:rgba(218,41,28,.16);color:#FF8A80;border:1px solid rgba(218,41,28,.4)}
+.h-leak .bi svg{width:1.4rem;height:1.4rem}
+.h-leak h3{font-size:var(--step-2);line-height:1.05;color:var(--on-night)}
+.h-leak .h-hole{color:var(--on-night-2);font-size:.97rem}
+.h-leak .h-fix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;align-items:start;padding-top:.9rem;border-top:1px dashed rgba(244,243,238,.22);color:var(--on-night);font-weight:500;font-size:.97rem}
+.h-leak .h-fix span{color:var(--sun);font-weight:700}
+.h-leak .h-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;font-size:.95rem}
+.h-leak .h-links a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:900px){.h-leaks .leaks.h-swipe{grid-auto-columns:min(86%,21rem);gap:.9rem}}
+.h-closing{margin-top:clamp(2rem,5vw,3.5rem);font:700 var(--step-2)/1.15 var(--f-display);letter-spacing:-.025em;max-width:44rem;text-wrap:balance;color:var(--sun)}
+@media (max-width:560px){
+  .h-leak{grid-template-columns:2.7rem minmax(0,1fr);grid-template-rows:none;column-gap:.9rem;gap:.7rem .9rem;padding:1.2rem}
+  .h-leak .bi{grid-row:1}
+  .h-leak h3{grid-column:2;align-self:center;font-size:var(--step-1)}
+  .h-leak>p{grid-column:1 / -1}
+}
+
+/* ---------- un sábado de servicio: 4 + 3 en la computadora, fila que se desliza en el celular ---------- */
+@media (min-width:901px){.h-day .dayline{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:2.4rem 1.4rem;overflow:visible;scroll-snap-type:none;padding:0}}
+.h-day .dayline::before{display:none}
+.h-day .dayline-stop{display:flex;flex-direction:column;gap:.6rem;padding:2rem 0 0}
+.h-day .dayline-stop::before{left:0;top:0;width:1.15rem;height:1.15rem;border:2px solid var(--ink);background:var(--sun);z-index:1}
+.h-day .dayline-stop::after{content:"";position:absolute;left:1.4rem;right:-1.4rem;top:.52rem;border-top:2px dashed var(--line-2)}
+.h-day .dayline-stop:nth-child(4)::after,.h-day .dayline-stop:last-child::after{display:none}
+.h-day .dayline-stop[data-capa="whatsapp"]::before{background:var(--wa)}
+.h-day .dayline-stop[data-capa="menu"]::before{background:var(--blue)}
+.h-day .dayline-stop[data-capa="inventario"]::before{background:var(--ink)}
+.h-day .dayline-stop p{font-size:.95rem;line-height:1.5}
+.h-day .dayline-stop .shot{margin-top:auto;width:min(100%,11.5rem)}
+.h-day .dayline-stop .shot img{aspect-ratio:390/560;object-fit:cover;object-position:top;border-width:5px;border-radius:22px}
+.h-day .dayline-stop .shot-tablet img{object-position:40% 0}
+.h-when{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem}
+.h-day .dayline-stop .h-when{color:var(--ink)}
+.h-when time{font:700 var(--step-1)/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.h-tag{font:500 .75rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:.34rem .55rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--sun);color:var(--ink)}
+.h-tag.wa{background:var(--wa);border-color:var(--wa);color:#fff}.h-tag.web{background:var(--blue);border-color:var(--blue);color:#fff}.h-tag.inv{background:var(--ink);color:var(--paper)}
+.h-hint{display:none}
+.h-demo{margin-top:clamp(1.4rem,3vw,2.4rem);font-size:var(--step-1);color:var(--ink-2)}
+.h-demo a{color:var(--ink);font-weight:700}
+@media (max-width:900px){
+  .h-day .dayline{grid-auto-columns:min(76%,18rem);gap:1.4rem;padding-bottom:1rem}
+  .h-day .dayline-stop:nth-child(4)::after{display:block}
+  .h-day .dayline-stop::after{right:-1.4rem}
+  .h-day .dayline-stop .shot{width:100%;order:-1;margin:0 0 .2rem}
+  .h-day .dayline-stop .h-when{order:-2}
+  .h-hint{display:block;margin-top:.2rem;font:500 .85rem/1.3 var(--f-mono);letter-spacing:.04em;color:var(--ink-3)}
+  .h-hint::before{content:"Desliza para ver el día completo →"}
+}
+
+/* ---------- las tres piezas, una por una (la caja a lo ancho, con el panel del dueño debajo) ---------- */
+.h-pieces-sec{padding-top:0}
+.h-pieces{display:grid;gap:clamp(3.5rem,8vw,7rem)}
+.h-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.h-piece.flip>.h-copy{order:2}
+.h-copy{display:grid;gap:1.05rem;justify-items:start;max-width:34rem}
+.h-copy h2{font-size:var(--step-3)}
+.h-copy .lede{font-size:var(--step-0);line-height:1.55}
+.h-piece.wide{grid-template-columns:minmax(0,1fr);gap:clamp(1.8rem,4vw,3rem)}
+.h-piece.wide .h-copy{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;max-width:none}
+.h-piece.wide .h-copy>div{display:grid;gap:1.05rem;justify-items:start}
+.h-piece.wide .h-vis .shot-desktop{width:min(100%,62rem)}
+.h-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.97rem}
+.h-list li{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.6rem;align-items:start}
+.h-list li::before{content:"✓";width:1.3rem;height:1.3rem;margin-top:.12rem;border-radius:50%;background:var(--paid);color:#fff;font:700 .75rem/1.3rem var(--f-body);text-align:center}
+.h-list .plan-pill{margin-left:.3rem}
+.h-copy .link{display:inline-flex;align-items:center;min-height:44px}
+.h-vis{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(.8rem,2vw,1.4rem)}
+.h-vis .shot-phone{width:min(47%,14.5rem)}
+.h-vis .shot-phone+.shot-phone{margin-top:clamp(2rem,5vw,3.6rem)}
+.h-vis-wa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+.h-vis-wa .phone{grid-column:1 / span 6;grid-row:1;z-index:2;width:16.5rem;justify-self:start}
+.h-vis-wa .shot-desktop{grid-column:5 / -1;grid-row:1;z-index:1}
+.h-chat .chat{gap:.4rem}
+.js .h-chat.rv:not(.in) .bub{opacity:0}
+.js .h-chat.rv.in .bub{animation:pop var(--t-slow) var(--ease) both;animation-delay:calc(var(--d,0) * 380ms)}
+@media (max-width:900px){
+  .h-piece,.h-piece.wide .h-copy{grid-template-columns:minmax(0,1fr)}
+  .h-piece.flip>.h-copy{order:0}
+  .h-copy{max-width:none}
+  .h-copy h2{font-size:var(--step-2)}
+  .h-vis{display:none} /* en el celular las pantallas ya se ven arriba, en las capas y en el sábado */
+}
+
+/* ---------- para quién: una línea por tipo de local ---------- */
+.h-niches .niches.food{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+@media (max-width:900px){
+  .h-niches .niches.food.h-swipe{grid-template-columns:none;grid-auto-columns:min(66%,15rem);gap:.9rem;border:0;border-radius:0}
+  .h-niches .niche.food{padding:1.1rem 1.1rem 1.2rem;box-shadow:.25rem .25rem 0 var(--ink)}
+  .h-niches .niche .ni{width:2.8rem;height:2.8rem}
+}
+
+/* ---------- cómo funciona: tres pasos ---------- */
+.h-how .steps-n{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.h-how .steps-n>li{padding:1.2rem 1.25rem;border-radius:18px;background:var(--surface);border:1px solid var(--line-2)}
+.h-how .steps-n p{color:var(--ink-2)}
+.h-how .steps-n b{color:var(--ink)}
+.h-how .steps-n .link{white-space:nowrap}
+@media (max-width:900px){.h-how .steps-n{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- planes: tres filas y el enlace a /planes/ ---------- */
+.h-plans .sec-head{margin-bottom:1.2rem}
+.h-plans .riesgos{margin-bottom:clamp(1.4rem,3vw,2rem)}
+.h-plan-rows{list-style:none;margin:0;padding:0;display:grid;border:2px solid var(--ink);border-radius:20px;background:var(--surface);box-shadow:.4rem .4rem 0 var(--ink);overflow:hidden}
+.h-plan-rows li{display:grid;grid-template-columns:9rem 11rem minmax(0,1fr);gap:.4rem 1.5rem;align-items:baseline;padding:1.15rem 1.4rem}
+.h-plan-rows li+li{border-top:1px solid var(--line-2)}
+.h-pn{font:700 var(--step-1)/1.1 var(--f-display);letter-spacing:-.02em}
+.h-pp{color:var(--ink-2);font-size:.95rem}
+.h-pp b{font:700 var(--step-1)/1 var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.h-pl{color:var(--ink-2)}
+.h-plans-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;margin-top:1rem;color:var(--ink-2);font-size:.92rem}
+.h-plans-foot .link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-0)}
+@media (max-width:700px){
+  .h-plan-rows li{grid-template-columns:minmax(0,1fr) auto;padding:1rem 1.1rem}
+  .h-pl{grid-column:1 / -1;font-size:.93rem}
+}
+
+/* ---------- garantía, por qué nosotros, preguntas ---------- */
+.h-glabel{font:700 var(--step-1)/1.2 var(--f-display);letter-spacing:-.015em;margin-bottom:.6rem}
+.h-why .quote-card{margin:2.5rem 0 0;max-width:46rem}
+@media (max-width:560px){
+  .h-why .benefits{gap:1.2rem}
+  .h-why .benefit{grid-template-columns:2.8rem minmax(0,1fr);gap:.3rem .9rem;align-items:center}
+  .h-why .benefit .bi{grid-row:1 / span 2;align-self:start}
+}
+.h-faq .split{align-items:start}
+.h-faq .faq-links details>.link{display:inline-flex;margin:0 1rem 1.3rem 0}
+
+/* ---------- guías y tutoriales: tarjeta horizontal, el póster no pasa de 9 rem ---------- */
+.h-tutos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-bottom:1rem}
+.h-tutos .tuto-card{grid-template-columns:minmax(0,9rem) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:1rem;align-items:start;padding:.8rem;border-radius:20px;background:var(--surface);border:1px solid var(--line-2)}
+.h-tutos .tuto-poster{grid-row:1 / span 3;border-radius:14px}
+.h-tutos .tuto-capa{margin-top:.2rem}
+.h-tutos:empty,.h-tutos-all:empty{display:none}
+.h-tutos-all{margin-bottom:2rem}
+@media (max-width:900px){.h-guides .h-tutos.h-swipe{grid-template-columns:none;grid-auto-columns:min(86%,21rem);gap:.9rem}}
+@media (max-width:560px){
+  .h-tutos .tuto-card{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr)}
+  .h-guides .hubs{gap:.6rem}
+  .h-guides .hubs a{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.9rem;padding:.75rem .9rem}
+  .h-guides .hubs a>span:last-child{display:none}
+}
+
+/* ---------- cierre ---------- */
+.h-final h2{margin-bottom:1rem}
+
+/* ---------- en el celular, menos aire entre secciones ---------- */
+@media (max-width:560px){
+  .h-leaks,.h-day,.h-niches,.h-how,.h-plans,.h-why,.h-faq,.h-final{padding-block:2.75rem}
+  .h-layers{padding-bottom:2.75rem}
+  .h-pieces-sec{padding-bottom:2.75rem}
+  .h-pieces{gap:2.75rem}
+}
+@media (max-width:700px){
+  .h-pieces .h-list,.h-pieces .h-copy>.plan-pill{display:none} /* en el celular cada pieza es titular, una frase y su página */
+}
+@media (max-width:560px){
+  .h-why .quote-card{display:none}
+  .h-how .steps-n{gap:1.1rem}
+  .h-how .steps-n>li{padding:0;background:none;border:0}
+  .h-guides .hubs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h-guides .hubs a{grid-template-columns:minmax(0,1fr);row-gap:.5rem;align-content:start}
+  .h-guides .hubs a>b{font-size:.95rem;line-height:1.25}
+}
