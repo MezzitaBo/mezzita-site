@@ -1,0 +1,58 @@
+/* Mezzita · animaciones de funciones: base compartida de las 9 escenas (src/_partials/anim-*.html).
+   Solo tokens de site.css. Cada escena es un SVG (el texto vive adentro y no gasta los caracteres del asistente).
+   El SVG trae el cuadro final; assets/anim/anim.js lo mueve (solo transform y opacity). */
+
+.mz-anim{position:relative;display:block;width:100%;max-width:var(--mz-w,30rem);margin:0 auto;border-radius:22px;background:var(--mz-stage,var(--paper-2));overflow:hidden;contain:layout paint}
+.mz-anim>svg{display:block;width:100%;height:auto;font-family:var(--f-body);-webkit-user-select:none;user-select:none}
+.night .mz-anim{--mz-stage:var(--paper)}
+
+/* texto */
+.mz-anim text{fill:var(--ink)}
+.mz-anim .w5{font-weight:500}.mz-anim .w6{font-weight:600}.mz-anim .w7{font-weight:700}
+.mz-anim .fd{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
+.mz-anim .fm{font-family:var(--f-mono);font-weight:500;letter-spacing:.04em}
+.mz-anim .up{text-transform:uppercase;letter-spacing:.08em}
+.mz-anim .tn{font-variant-numeric:tabular-nums}
+.mz-anim .ti{font-style:italic}
+
+/* color de relleno (texto y formas) */
+.mz-anim .k-ink{fill:var(--ink)}.mz-anim .k-ink2{fill:var(--ink-2)}.mz-anim .k-ink3{fill:var(--ink-3)}
+.mz-anim .k-paper{fill:var(--paper)}.mz-anim .k-paper2{fill:var(--paper-2)}.mz-anim .k-surf{fill:var(--surface)}
+.mz-anim .k-ticket{fill:var(--ticket)}.mz-anim .k-red{fill:var(--blue)}.mz-anim .k-sun{fill:var(--sun)}
+.mz-anim .k-paid{fill:var(--paid)}.mz-anim .k-paidsoft{fill:var(--paid-soft)}.mz-anim .k-wa{fill:var(--wa)}
+.mz-anim .k-white{fill:#fff}.mz-anim .k-alert{fill:var(--alert)}.mz-anim .k-night{fill:var(--night)}
+.mz-anim .k-line{fill:var(--line)}.mz-anim .k-line2{fill:var(--line-2)}
+.mz-anim .k-chat{fill:#EAE4D8}.mz-anim .k-redsoft{fill:#FBE3E0}.mz-anim .k-sunsoft{fill:#FFF2CC}
+.mz-anim .k-none{fill:none}
+
+/* trazo */
+.mz-anim .l-line{stroke:var(--line);stroke-width:1}.mz-anim .l-line2{stroke:var(--line-2);stroke-width:1}
+.mz-anim .l-ink{stroke:var(--ink);stroke-width:1.5}.mz-anim .l-ink2{stroke:var(--ink-2);stroke-width:1.5}
+.mz-anim .l-red{stroke:var(--blue);stroke-width:1.5}.mz-anim .l-paid{stroke:var(--paid);stroke-width:1.5}
+.mz-anim .l-white{stroke:#fff;stroke-width:1.5}.mz-anim .l-dash{stroke-dasharray:3 3}
+.mz-anim .l-round{stroke-linecap:round;stroke-linejoin:round}
+
+/* íconos del sitio (los mismos trazos que build.py ICONS), dibujados con currentColor */
+.mz-anim .ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.mz-anim .c-ink{color:var(--ink)}.mz-anim .c-white{color:#fff}.mz-anim .c-red{color:var(--blue)}
+.mz-anim .c-paid{color:var(--paid)}.mz-anim .c-wa{color:var(--wa)}.mz-anim .c-ink2{color:var(--ink-2)}
+
+/* movimiento: cada pieza se mueve desde su propio centro (o desde el borde que diga o-*) */
+.mz-anim [data-a],.mz-anim [data-m]{transform-box:fill-box;transform-origin:center}
+.mz-anim .o-l{transform-origin:left center}.mz-anim .o-r{transform-origin:right center}
+.mz-anim .o-t{transform-origin:center top}.mz-anim .o-b{transform-origin:center bottom}
+
+/* lo que solo existe en movimiento (estados intermedios) no se dibuja en el cuadro final */
+.mz-anim:not(.is-ready) .x{display:none}
+/* entre que la página pinta y anim.js arranca, lo animado espera escondido; si el script no llega, aparece igual a los 4 s */
+.mz-anim.is-live:not(.is-ready) [data-a]{animation:mz-failsafe 0s linear 4s both}
+@keyframes mz-failsafe{from{opacity:0}to{opacity:1}}
+
+/* pequeños bucles (escribiendo…, pulsos): solo corren mientras la escena se ve */
+.mz-anim .dot{transform-box:fill-box;transform-origin:center;animation:mz-dot 1.1s ease-in-out infinite paused}
+.mz-anim .dot+.dot{animation-delay:.15s}.mz-anim .dot+.dot+.dot{animation-delay:.3s}
+.mz-anim .pulse{transform-box:fill-box;transform-origin:center;animation:mz-pulse 1.6s cubic-bezier(.23,1,.32,1) infinite paused}
+.mz-anim.is-play .dot,.mz-anim.is-play .pulse{animation-play-state:running}
+@keyframes mz-dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-2.5px);opacity:1}}
+@keyframes mz-pulse{0%{transform:scale(.7);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mz-anim .dot,.mz-anim .pulse{animation:none}}
