@@ -138,6 +138,27 @@
 
   document.querySelectorAll('[data-year]').forEach(function(n){ n.textContent = new Date().getFullYear(); });
   setupHeader();
+
+  /* ---------------------------------------------------------- Barra fija móvil
+     Con botón principal en la primera sección, la barra aparece cuando ese botón sale por arriba y se va
+     cuando se ve el último botón principal de la página. Sin botón en la primera sección: siempre visible. */
+  (function(){
+    var bar = document.querySelector('.mbar');
+    var hero = document.querySelector('main > :first-child a.btn-primary[data-wa]');
+    if(!bar || !hero || !('IntersectionObserver' in window)){ if(bar) bar.classList.add('on'); return; }
+    var all = document.querySelectorAll('main a.btn-primary[data-wa]');
+    var last = all[all.length - 1];
+    var past = false, atEnd = false;
+    function paintBar(){ bar.classList.toggle('on', past && !atEnd); }
+    new IntersectionObserver(function(es){
+      var e = es[es.length - 1];
+      past = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+      paintBar();
+    }).observe(hero);
+    if(last && last !== hero){
+      new IntersectionObserver(function(es){ atEnd = es[es.length - 1].isIntersecting; paintBar(); }).observe(last);
+    }
+  })();
 })();
 /* pestañas de los diagramas de flujo */
 document.addEventListener('click', function(e){
