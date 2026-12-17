@@ -751,10 +751,12 @@ def render_tutoriales_hub():
 
 
 def render_tutorial(t, prev, sig):
-    """/tutoriales/<slug>/ (§3.6): video vertical (sin autoplay, preload none, subtítulos), pasos, qué pasa después."""
+    """/tutoriales/<slug>/ (§3.6): video vertical (sin autoplay, preload none), pasos, qué pasa después.
+    Los subtítulos ya vienen dentro del video; el .vtt queda para el botón CC, apagado, para no mostrarlos dos veces."""
     slug, (capa_href, capa_nombre) = t["slug"], CAPA[t["capa"]]
     w, h = webp_size(os.path.join(TUTO_ASSETS, f"{slug}.webp"))
     video = t["video"] if t["video"].startswith("https://") else SITE + BASE + t["video"]
+    src = t["video"]  # el <source> va relativo a la raíz: un preview de Pages reproduce su propio build; absoluto solo en el JSON-LD
     capa_link = f'<a href="{capa_href}">{esc(capa_nombre)}</a>' if capa_href in BUILT else esc(capa_nombre)
     ver = f'<a class="link" href="{capa_href}">Ver {esc(capa_nombre[0].lower() + capa_nombre[1:])} →</a>' if capa_href in BUILT else ""
     pasos = "".join(f"<li>{esc(p)}</li>" for p in t["pasos"])
@@ -765,7 +767,7 @@ def render_tutorial(t, prev, sig):
             f'<nav class="crumbs" aria-label="Ruta"><a href="/tutoriales/">Tutoriales</a> · {capa_link}</nav>'
             f'<div class="tuto-layout"><div class="tuto-head hero-copy"><h1>{esc(t["titulo"])}</h1><p class="lede">{esc(t["pregunta"])}</p></div>'
             f'<figure class="tuto-player"><video controls playsinline preload="none" width="{w}" height="{h}" poster="/assets/tutoriales/{slug}.webp">'
-            f'<source src="{esc(video)}" type="video/mp4"><track kind="captions" src="/assets/tutoriales/{slug}.vtt" srclang="es" label="Español" default>'
+            f'<source src="{esc(src)}" type="video/mp4"><track kind="captions" src="/assets/tutoriales/{slug}.vtt" srclang="es" label="Español">'
             f'</video></figure>'
             f'<div class="tuto-body"><h2>Paso a paso</h2><ol class="steps-n">{pasos}</ol>'
             f'<h2>Lo que pasa después</h2><p>{esc(t["despues"])}</p>'
