@@ -95,10 +95,11 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
       page.on("console", (m) => m.type() === "error" && !/fonts\.g|favicon/.test(m.text()) && errs.push(m.text()));
       try {
         await openShell(page, sc);
-        // first open: the «¿Cómo quieres verlo?» card
-        if (!(await page.isVisible(".mzd-modal"))) note(where, "the welcome card did not show");
-        await shot("guia");
-        await page.click('.mzd-modal .mzd-mf [data-act="explore"]');
+        // first open: the product, with the «Empieza aquí» card beside it and no modal in front (owner, 2026-12-17)
+        if (await page.isVisible(".mzd-modal")) note(where, "a modal covers the demo on arrival");
+        if (!(await page.isVisible(".mzd-coach"))) note(where, "the «Empieza aquí» card did not show");
+        await shot("inicio");
+        await page.click('.mzd-coach [data-act="explore"]');
         await page.waitForTimeout(250);
         await shot("");
         const ov = await overflow(page);
@@ -155,6 +156,12 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
           }
           const ov2 = await overflow(page);
           if (ov2 > 1) note(where, `horizontal scroll after the walk ${ov2}px`);
+          // «Salir de la demo» shows the close first; «Volver a la demo» keeps the visitor in
+          await page.click(".mzd-mbtn");
+          await page.click('.mzd-sheet [data-act="exit"]');
+          if (!(await page.isVisible(".mzd-modal .mzd-end [data-act=exit-now]"))) note(where, "«Salir de la demo» did not show the close");
+          await shot("salir");
+          await page.click('.mzd-modal [data-act="modal-close"]');
           await page.click(".mzd-seg [data-side=guest]");
           await page.click(".mzd-mbtn");
           await page.click('.mzd-sheet [data-item="whatsapp"]');
@@ -190,6 +197,10 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
             await shot("recorrido-7");
             await page.click('[data-act="tour-next"]');
             if (await page.isVisible(".mzd-rail")) note(where, "the recorrido did not end");
+            // a real ending: what they saw, «esto, con tu carta» and the WhatsApp button
+            if (!(await page.isVisible(".mzd-modal .mzd-end .mzd-end-want"))) note(where, "no closing card after the recorrido");
+            await shot("cierre");
+            await page.click('.mzd-modal [data-act="modal-close"]');
           } else note(where, "no WhatsApp recorrido");
           // the table recorrido puts kitchen and bar (or kitchen) on screen at step 4: two seats side by side
           await page.click('.mzd-top [data-act="guide"]');
@@ -219,7 +230,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
           await page.waitForSelector('.mzd[data-state="ready"]');
           const after = await page.evaluate(() => window.MezzitaDemo.__sandbox.sandbox);
           if (before === after) note(where, "Reiniciar did not build a new sandbox");
-          await page.click('.mzd-modal .mzd-mf [data-act="explore"]').catch(() => {});
+          await page.click('.mzd-coach [data-act="explore"]').catch(() => {});
           // expiry: the sandbox closes, the shell offers to open it again
           await page.evaluate(() => window.MezzitaDemo.__mock.act(window.MezzitaDemo.__sandbox, "expire"));
           await page.click('.mzd-menu [data-item="whatsapp"]'); // fast pulse

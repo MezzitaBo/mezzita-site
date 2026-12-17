@@ -39,6 +39,9 @@
     heladeria: 'Heladería', bar: 'Bar o pub', discoteca: 'Discoteca o boliche', eventos: 'Eventos y productoras',
   };
   var BUILDING = 'Armando tu demo: carta, mesas, ventas del mes, inventario y clientes de ejemplo…';
+  // The first scripted chat starts this many active seconds after the shell shows (owner, 2026-12-17: the lead sees
+  // the chat type itself right away, not an empty phone). Only a fresh demo is moved; a reload keeps its own clock.
+  var FIRST_CHAT_S = 2;
 
   var I = {
     whatsapp: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 9.2c.3 2.9 3 5.7 6 6l1.2-1.5-1.8-1-1 .9a4 4 0 0 1-2.6-2.6l.9-1-1-1.8z"/>',
@@ -334,6 +337,7 @@
     };
     var s = S;
     s.keep = opts.keep || null;
+    s.fresh = !opts.saved;
     var h = host();
     h.hidden = false;
     D.documentElement.classList.add('mz-demo-open');
@@ -498,6 +502,7 @@
           '<button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
           '<button type="button" class="btn btn-primary mzd-rail-next" data-act="tour-next">Siguiente</button></div></div></div>' +
         '<div class="mzd-toast" role="status" aria-live="polite" hidden></div>' +
+        '<div class="mzd-coach" hidden role="region" aria-label="Empieza aquí"></div>' +
       '</div>' +
       '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
         '<a class="btn btn-primary mzd-mwant" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
@@ -565,6 +570,7 @@
 
     // The 12 WhatsApp conversations: the shell owns the clock (active seconds) and fires each beat when due. It
     // starts ticking after the first pulse has brought the stored progress, so a reload never replays a beat.
+    if (S.fresh) S.clockMs = Math.max(S.clockMs || 0, firstChatLead(sb.wa_timeline));
     S.clock = new tours.ActiveClock({ from: S.clockMs, speed: speed() });
     if (!D.hidden) S.clock.start();
     S.timeline = new tours.WaTimeline(sb.wa_timeline || [], {
@@ -579,7 +585,16 @@
     S.convs.show(S.view);
     save();
     pulse();
-    if (!S.welcomeSeen) welcome();
+    // Open on the product (owner, 2026-12-17): no tour picker in front of it, a small «Empieza aquí» card beside it
+    if (!S.welcomeSeen) coach(true);
+  }
+
+  /** Active ms to start the clock at, so the earliest scripted chat begins FIRST_CHAT_S seconds after the shell shows. */
+  function firstChatLead(timeline) {
+    var starts = (timeline || []).filter(function (c) { return c.beats && c.beats.length; })
+      .map(function (c) { return Number(c.start_s) || 0; });
+    if (!starts.length) return 0;
+    return Math.max(0, (Math.min.apply(null, starts) - FIRST_CHAT_S) * 1000);
   }
 
   /** ?demo_speed=N (1–20) runs the clock faster, on the mock only: for the screenshot tool. */
@@ -709,15 +724,16 @@
     if (t.hasAttribute('data-plan')) { modal(null); return switchPlan(t.getAttribute('data-plan')); }
     var act = t.getAttribute('data-act');
     if (act === 'plans') { sheet(false); plansModal(); }
-    else if (act === 'guide') { sheet(false); welcome(); }
+    else if (act === 'guide') { sheet(false); coach(false); welcome(); }
     else if (act === 'restart') { sheet(false); confirmRestart(); }
     else if (act === 'do-restart') { modal(null); open(S.params).catch(noop); }
     else if (act === 'reopen') rebuild();
-    else if (act === 'exit') close();
+    else if (act === 'exit') { sheet(false); if ($('.mzd-modal')) closing(null, 'exit'); else close(); }
+    else if (act === 'exit-now') close();
     else if (act === 'exit-new') close({ forget: true });
     else if (act === 'board') toBoard();
     else if (act === 'back-chat') showGuest('whatsapp');
-    else if (act === 'explore') { modal(null); S.welcomeSeen = true; save(); }
+    else if (act === 'explore') { modal(null); coach(false); S.welcomeSeen = true; save(); }
     else if (act === 'modal-close') modal(null);
     else if (act === 'sheet') sheet(true);
     else if (act === 'sheet-close') sheet(false);
@@ -995,6 +1011,7 @@
     D.documentElement.classList.toggle('mz-demo-phone', !wide);
     if (S.sb && was !== S.root.getAttribute('data-layout') && S.team) showTeam(S.team, true);
     if (S.tour && S.tour.active) more($('.mzd-rail').classList.contains('is-more')); // re-measure, keep it open or folded
+    else railH();
     scale();
   }
 
@@ -1066,6 +1083,68 @@
           '</small><span class="mzd-tour-n">' + t.steps.length + ' pasos</span></button>';
       }).join('') + '</div>' +
       '<div class="mzd-mf"><button type="button" class="mzd-ghost" data-act="explore">Explorar por mi cuenta</button></div>', { label: '¿Cómo quieres verlo?' });
+  }
+
+  /**
+   * «Empieza aquí»: the first thing a lead sees after the build, beside the product and never in front of it (owner,
+   * 2026-12-17). On phones it sits in the page flow above the bottom bar, so the self-typing chat stays in view. Its ×
+   * is the old card's «Explorar por mi cuenta» (data-act="explore": the tutorial recorders click it to clear the screen).
+   */
+  function coach(show) {
+    var c = $('.mzd-coach');
+    if (!c) return;
+    if (show) {
+      var list = availableTours();
+      var t = list.filter(function (x) { return x.key === 'whatsapp'; })[0] || list[0];
+      var conv = tours.pickFollow(S.sb.wa_timeline, S.stages);
+      var first = (S.sb.wa_timeline || []).filter(function (x) { return x.conv === conv; })[0];
+      var who = first && first.guest_name ? esc(first.guest_name) : 'Un cliente';
+      var venue = esc((S.sb.org && S.sb.org.name) || 'tu local');
+      var text = t && t.key === 'whatsapp'
+        ? 'Mira el celular: ' + who + ' le escribe a ' + venue + ' por WhatsApp y el asistente le responde solo.'
+        : 'Este es el sistema de ' + venue + ' con datos de ejemplo. Toca lo que quieras o sigue un recorrido guiado.';
+      c.innerHTML = '<div class="mzd-coach-in"><p class="mzd-coach-k">Empieza aquí</p>' +
+        '<button type="button" class="mzd-x mzd-coach-x" data-act="explore" aria-label="Cerrar y explorar por mi cuenta">' + icon('close') + '</button>' +
+        '<p class="mzd-coach-b">' + text + '</p><div class="mzd-coach-acts">' +
+        (t ? '<button type="button" class="btn btn-primary mzd-coach-go" data-tour="' + t.key + '">' +
+          (t.key === 'whatsapp' ? 'Ver el pedido completo' : 'Ver un recorrido') + '</button>' : '') +
+        (list.length > 1 ? '<button type="button" class="mzd-ghost" data-act="guide">Otros recorridos</button>' : '') +
+        '</div></div>';
+    }
+    c.hidden = !show;
+    S.root.setAttribute('data-coach', show ? 'on' : 'off');
+    railH();
+  }
+
+  /**
+   * The close (owner, 2026-12-17): when a recorrido ends and when the lead leaves, what they just saw, «esto, con tu
+   * carta» in the team's voice, and the same WhatsApp button as the top bar (waLink: same message, rubro and plan).
+   * why: 'tour' (t = the recorrido just finished) or 'exit' («Salir de la demo»: it has the real exit).
+   */
+  function closing(t, why) {
+    var sb = S.sb, p = planOf(sb, sb.plan);
+    var want = waLink(sb.label || LABELS[sb.template] || '', p.name, sb.template);
+    var night = NIGHT_TYPES[sb.template] === true;
+    var on = function (k) { var it = findItem(S.menu, k); return it ? it.state === 'on' : Boolean(sb.modules && sb.modules[k] && sb.modules[k].on); };
+    var layers = [];
+    if (on('whatsapp')) layers.push(['WhatsApp', 'el asistente responde, arma el pedido y lo manda a tu caja.']);
+    if (on('menu') || on('site')) layers.push(['Menú web', 'tus clientes piden ' + (on('table') ? 'desde la mesa o desde su casa' : 'desde su celular') + ' y pagan con QR; tu caja confirma el pago.']);
+    layers.push(['Caja y cocina', 'cada pedido llega solo a quien lo prepara' + (on('inventory') ? ', y descuenta sus insumos del inventario.' : '.')]);
+    var title = why === 'exit' ? 'Antes de salir' : 'Lo que acabas de ver';
+    var html = '<div class="mzd-end">' +
+      '<div class="mzd-mh"><div><p class="mzd-end-k">' + esc(title) + '</p><b>Esto mismo, con tu carta.</b>' +
+        (t ? '<span>Viste «' + esc(t.title) + '»: ' + esc(t.line.charAt(0).toLowerCase() + t.line.slice(1)) + '</span>' : '') + '</div>' +
+        '<button type="button" class="mzd-x" data-act="modal-close" aria-label="Cerrar">' + icon('close') + '</button></div>' +
+      '<ul class="mzd-end-list">' + layers.map(function (l) { return '<li><b>' + l[0] + ':</b> ' + l[1] + '</li>'; }).join('') + '</ul>' +
+      '<p class="mzd-end-p">' + (night
+        ? 'Nuestro equipo lo arma con tu carta y tus precios. Escríbenos y lo vemos juntos.'
+        : 'Nuestro equipo arma lo mismo con tu carta, tus precios y tus fotos, y te muestra tu web gratis, sin compromiso.') + '</p>' +
+      '<a class="btn btn-primary mzd-end-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a>' +
+      '<div class="mzd-mf">' + (why === 'exit'
+        ? '<button type="button" class="mzd-ghost" data-act="exit-now">Salir de la demo</button><button type="button" class="mzd-ghost" data-act="modal-close">Volver a la demo</button>'
+        : '<button type="button" class="mzd-ghost" data-act="guide">Ver otro recorrido</button><button type="button" class="mzd-ghost" data-act="modal-close">Seguir explorando</button>') +
+      '</div></div>';
+    modal(html, { label: title });
   }
 
   function lockedModal(it) {
@@ -1237,6 +1316,7 @@
     var t = availableTours(follow).filter(function (x) { return x.key === key; })[0];
     if (!t) return;
     S.welcomeSeen = true;
+    coach(false);
     S.follow = t.follow ? follow : null;
     if (S.follow && S.view !== S.follow) viewChat(S.follow); // the phone shows the order the recorrido follows
     save();
@@ -1259,6 +1339,7 @@
       showTeam(step.team, true);
       if (step.go) goTo([].concat(step.team)[0], step.go);
     }
+    if (step.pre) goTo(step.pre[0], step.pre[1]); // a hidden seat already in the pool; a missing one is skipped
     side(step.at === 'guest' || !step.team ? 'guest' : 'team');
     var k = S.tour.tour.key + ':' + i;
     if (step.play && !S.played[k]) {
@@ -1279,10 +1360,11 @@
   }
 
   function endTour(completed) {
+    var t = S.tour && S.tour.tour;
     rail(false);
     S.tour = null;
     S.follow = null;
-    if (completed) toast('Listo. Sigue explorando o elige otro recorrido en «Guía».');
+    if (completed) closing(t, 'tour'); // a real ending, not a toast (owner, 2026-12-17)
     schedulePulse();
   }
 
@@ -1295,8 +1377,9 @@
   }
   // on phones the rail sits in the page flow: toasts stay above it
   function railH() {
-    var r = $('.mzd-rail');
-    S.root.style.setProperty('--rail-h', r && !r.hidden ? r.offsetHeight + 'px' : '0px');
+    var r = $('.mzd-rail'), c = $('.mzd-coach');
+    var h = r && !r.hidden ? r.offsetHeight : c && !c.hidden ? c.offsetHeight : 0;
+    S.root.style.setProperty('--rail-h', h + 'px');
   }
 
   /** On phones a step's text shows two lines; «Ver más» opens the rest (only when there is more). */
