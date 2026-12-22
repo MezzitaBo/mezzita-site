@@ -496,7 +496,7 @@
           '<div class="mzd-rail-tx"><div class="mzd-rail-hd"><p class="mzd-rail-k"></p>' +
             '<button type="button" class="mzd-link mzd-rail-more" data-act="tour-more" aria-expanded="false" hidden>Ver más</button>' +
             '<button type="button" class="mzd-x mzd-rail-x" data-act="tour-exit" aria-label="Explorar por mi cuenta">' + icon('close') + '</button></div>' +
-            '<p class="mzd-rail-b" aria-live="polite"></p></div>' +
+            '<p class="mzd-rail-b" aria-live="polite"></p><ol class="mzd-taps" role="list" aria-label="Qué tocar, en orden" hidden></ol></div>' +
           '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost mzd-rail-sheet" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
           '<a class="btn btn-primary mzd-mwant mzd-rail-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a>' +
           '<button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
@@ -576,6 +576,7 @@
     S.timeline = new tours.WaTimeline(sb.wa_timeline || [], {
       now: function () { return S.clock.now(); },
       play: function (conv, beat) { return S.client.play(S.sb, { conv: conv, beat: beat }); },
+      wait: function (b) { return selling() && b.type === 'staff'; },
       onResult: onBeat,
       onError: function (c, err) { if (err && err.expired) expired(); },
     });
@@ -587,6 +588,12 @@
     pulse();
     // Open on the product (owner, 2026-12-17): no tour picker in front of it, a small «Empieza aquí» card beside it
     if (!S.welcomeSeen) coach(true);
+  }
+
+  /** The recorrido is on a step where the visitor sells (tours.js `hold`). */
+  function selling() {
+    var st = S.tour && S.tour.step();
+    return Boolean(st && st.hold);
   }
 
   /** Active ms to start the clock at, so the earliest scripted chat begins FIRST_CHAT_S seconds after the shell shows. */
@@ -768,7 +775,9 @@
     var wrap = D.createElement('div');
     wrap.className = 'mzd-seat';
     wrap.setAttribute('data-role', role);
+    wrap.born = Date.now();
     var f = iframe(frameName('team', role), it.label + ' · demo');
+    f.addEventListener('load', function () { wrap.loaded = true; });
     seatSrc(S, f, role);
     var tag = '<span class="mzd-seat-t">' + esc(it.label) + '</span>';
     if (role === 'waiter') {
@@ -956,8 +965,7 @@
     var shown = duo ? roles.slice(0, 2) : roles.slice(0, 1);
     S.team = roles;
     S.shown = shown;
-    var created = {};
-    shown.forEach(function (r) { created[r] = S.tpool.show(r).created; });
+    shown.forEach(function (r) { S.tpool.show(r); });
     $$('.mzd-seat').forEach(function (w) { w.hidden = shown.indexOf(w.getAttribute('data-role')) < 0; });
     var seats = $('.mzd-seats');
     seats.toggleAttribute('data-duo', duo);
@@ -965,7 +973,6 @@
     var a = findItem(S.menu, shown[0]);
     $('[data-t="team"]').textContent = shown.map(function (r) { return findItem(S.menu, r).label; }).join(' y ');
     $('.mzd-pane-l').textContent = duo ? '' : (a.line || '');
-    S.created = created;
     current();
     if (!quiet) schedulePulse(400);
     scale();
@@ -979,11 +986,13 @@
     var origin = S.client.appOrigin(S.sb);
     if (!f || !origin) return;
     function post() { try { f.contentWindow.postMessage({ type: 'mz-demo:go', to: path }, origin); } catch (e) { /* frame gone */ } }
-    if (S.created && S.created[role]) {
-      // A new seat signs in first (/demo/entrar), so repeat the shortcut until it has landed on its home.
-      f.addEventListener('load', post, { once: true });
-      [1500, 4000].forEach(function (ms) { S.timers.push(setTimeout(post, ms)); });
-    } else post();
+    if (w.loaded) post();
+    else f.addEventListener('load', post, { once: true });
+    // A new seat signs in first (/demo/entrar), so repeat the shortcut until it has landed on its home.
+    [1500, 4000].forEach(function (ms) {
+      var left = w.born + ms - Date.now();
+      if (left > 0) S.timers.push(setTimeout(post, left));
+    });
   }
 
   function current() {
@@ -1024,6 +1033,10 @@
     var h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 40; // 40: the pane header
     var k = Math.max(0.45, Math.min(1, h / 820));
     S.root.style.setProperty('--k', k.toFixed(3));
+    // the POS keeps the order in a drawer («Ver pedido») under 768 px, beside the menu from there on
+    var f = $('.mzd-seat:not([hidden]) iframe');
+    S.root.toggleAttribute('data-narrow', Boolean(f && f.clientWidth < 768));
+    railH(); // one tap more or less in the list
   }
 
   function side(which) {
@@ -1231,6 +1244,7 @@
     s.pulsing = true;
     clearTimeout(s.pt);
     var conv = s.view;
+    var asked = s.clock.now();
     s.client.pulse(s.sb, { conv: conv, cursor: s.convs.chat(conv).cursor }).then(function (r) {
       if (s !== S) return;
       s.pulsing = false;
@@ -1246,7 +1260,7 @@
       // the stored progress: a reload continues where it was, and nothing is played twice
       s.timeline.sync(wa.done || {}, wa.stopped || []);
       s.synced = true;
-      observe(r.state || null);
+      observe(r.state || null, asked);
       save();
       schedulePulse();
     }, function (err) {
@@ -1271,9 +1285,13 @@
     });
   }
 
-  function observe(state) {
+  /** asked: the active ms at which the pulse that brought `state` was asked for. */
+  function observe(state, asked) {
     if (!S) return;
     if (state) S.state = state;
+    // The sale counts from a pulse asked after its step began, with no scripted payment on its way: only the
+    // visitor's own money moves the recorrido on.
+    if (selling() && !S.tour.base && !(asked >= S.stepAt && S.timeline.quiet(asked))) return;
     var snap = snapshot();
     if (S.tour && snap && S.tour.observe(snap)) schedulePulse(300);
   }
@@ -1306,6 +1324,7 @@
         var it = findItem(S.menu, k);
         return it ? it.state === 'on' : Boolean(mods[k] && mods[k].on);
       },
+      template: S.sb.template,
       guest: c ? esc(c.guest_name) : '', // the text goes in as HTML: the name is escaped
       venues: (S.sb.venues || []).length,
     });
@@ -1322,25 +1341,49 @@
     save();
     if (S.tour) S.tour.active = false;
     S.played = {};
-    S.tour = new tours.TourRunner(t, { show: showStep, end: endTour });
+    S.tour = new tours.TourRunner(t, { show: showStep, sent: orderOut, end: endTour });
     S.tour.start(snapshot());
     schedulePulse(300);
   }
 
+  /** A step's taps, all in view: the numbers and the ✓ of the ones already done come from the CSS. */
+  function tapsHtml(taps) {
+    return (taps || []).map(function (t) {
+      return '<li class="' + (t.narrow ? 'is-narrow' : '') + '"' + (t.order ? ' data-order' : '') + '><b>«' + esc(t.text) + '»</b>' +
+        (t.low ? '<small> más abajo</small>' : '') + '</li>';
+    }).join('');
+  }
+
+  /** The visitor's order went out: its taps get their ✓ and the text says what comes next. */
+  function orderOut(step) {
+    $$('.mzd-taps [data-order]').forEach(function (li) {
+      li.classList.add('is-done');
+      li.insertAdjacentHTML('beforeend', '<span class="mzd-sr">, hecho</span>');
+    });
+    $('.mzd-rail-b').innerHTML = step.sentText;
+    railH();
+  }
+
   function showStep(step, i, n) {
+    S.stepAt = S.clock.now();
     rail(true);
     $('.mzd-rail-k').textContent = S.tour.kicker();
-    $('.mzd-rail-b').innerHTML = step.text; // our own strings; the venue name inside is escaped (availableTours)
+    // our own strings; the guest's name inside is escaped (availableTours)
+    $('.mzd-rail-b').innerHTML = step.skipped && !S.tour.auto ? step.skipped : step.text;
+    $('.mzd-taps').innerHTML = tapsHtml(step.taps);
+    $('.mzd-taps').hidden = !step.taps;
     $('.mzd-rail-bar i').style.transform = 'scaleX(' + ((i + 1) / n) + ')';
     $('[data-act="tour-next"]').textContent = i === n - 1 ? 'Terminar' : 'Siguiente';
     more(false);
     if (step.guest) showGuest(step.guest === 'entry' ? 'entry' : step.guest, null, true);
     if (step.team) {
       showTeam(step.team, true);
-      if (step.go) goTo([].concat(step.team)[0], step.go);
+      if (step.go) goTo([].concat(step.team)[0], typeof step.go === 'function' ? step.go() : step.go);
     }
+    if (step.warm && !S.tpool.has(step.warm)) S.tpool.show(step.warm).el.hidden = true;
     if (step.pre) goTo(step.pre[0], step.pre[1]); // a hidden seat already in the pool; a missing one is skipped
     side(step.at === 'guest' || !step.team ? 'guest' : 'team');
+    if (step.hold) schedulePulse(0); // the amount to count from, before the visitor can sell
     var k = S.tour.tour.key + ':' + i;
     if (step.play && !S.played[k]) {
       S.played[k] = true;

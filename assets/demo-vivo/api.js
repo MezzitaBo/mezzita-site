@@ -454,6 +454,8 @@
         } else if (b.seededKitchen) b.seededKitchen--;
       } else if (what === 'verify') {
         if (b.toVerify) { b.toVerify--; b.paid += 12400; }
+      } else if (what === 'send') {
+        b.seededKitchen++;
       } else if (what === 'sale') {
         b.paid += 4500;
       } else if (what === 'web_order') {
@@ -553,7 +555,7 @@
       } else if (k === 'cashier') {
         h = kpis + '<h2>Pedidos por confirmar</h2><ul>' + (pend.map(function (o) { return li('Pedido #' + o.number, 'WhatsApp · ' + bs(o.total), 'accept', 'Aceptar'); }).join('') || '<li class="empty">Nada por confirmar</li>') +
           '</ul><h2>Pagos por verificar</h2><ul>' + (s.to_verify ? li('Mesa 2 · QR', 'Bs 124', 'verify', 'Confirmar pago') : '<li class="empty">Nada por verificar</li>') +
-          '</ul><p><button data-act="sale">Cobrar una venta</button></p>' + board;
+          '</ul><p><button data-act="send">Enviar a barra</button> <button data-act="sale">Cobrar una venta</button></p>' + board;
       } else if (k === 'kitchen' || k === 'bar') {
         h = '<h2>En preparación</h2><ul>' + kit.map(function (o) { return li('Pedido #' + o.number, 'WhatsApp', 'ready', 'Listo'); }).join('') +
           (s.in_kitchen - kit.length > 0 ? li('Mesa 7 · 2 productos', 'En el salón', 'ready', 'Listo') : '') + '</ul>';

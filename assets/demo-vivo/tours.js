@@ -18,6 +18,14 @@
     return function (now, base) { return fs.some(function (f) { return f(now, base); }); };
   }
 
+  /**
+   * The visitor's own order went out to be prepared, between two snapshots: more lines to prepare and no new order
+   * waiting (an order from a guest raises both).
+   */
+  function orderSent(now, prev) {
+    return rose('in_kitchen')(now, prev) && !rose('pending')(now, prev) && !rose('to_verify')(now, prev);
+  }
+
   /** The app's WhatsApp board columns in order (wa_conversations.stage); closed ones rank last. */
   var STAGE_RANK = { nuevo: 1, conversando: 2, pedido: 3, listo: 4, en_camino: 5, entregado: 6, cerrado: 7, no_relevante: 7 };
   function rank(stage) { return STAGE_RANK[stage] || 0; }
@@ -34,11 +42,71 @@
   var ROLE_LABEL = { owner: 'Dueño', admin: 'Administrador', cashier: 'Cajero', waiter: 'Mesero', kitchen: 'Cocina', bar: 'Barra', door: 'Puerta' };
 
   /**
+   * The sale of «Inventario por receta», per demo type: a product near the top of the cashier's list that one or two
+   * taps add to the order, and one supply of its recipe whose stock visibly moves (g and ml show to the unit; loose
+   * units only as tenths of a pack). `low`: on a phone it is one row down. The names are the demo templates'
+   * (mezzita-app, supabase/functions/_shared/demo/templates) and the buttons the POS's (apps/pos pos-order, pos-pay):
+   * if either changes there, change it here.
+   */
+  var SALES = {
+    cafe: { what: 'un espresso', add: ['Espresso', 'Agregar'], low: true, send: 'Enviar a barra', supply: 'Café en grano de altura', drop: '9 g', at: 'Barra' },
+    restaurante: { what: 'un chuflay', add: ['Chuflay'], send: 'Enviar a barra', supply: 'Singani', drop: '60 ml', at: 'Barra' },
+    pizzeria: { what: 'una lasaña', add: ['Lasaña de carne'], low: true, send: 'Enviar a cocina', supply: 'Carne molida', drop: '150 g', at: 'Cocina' },
+    foodtruck: { what: 'unos churros', add: ['Churros (6)'], low: true, send: 'Enviar', supply: 'Dulce de leche', drop: '50 g', at: 'Cocina' },
+    heladeria: { what: 'una malteada', add: ['Malteada', 'Chocolate'], low: true, send: 'Enviar a barra', supply: 'Helado de chocolate', drop: '150 g', at: 'Barra' },
+    bar: { what: 'una botella de singani', add: ['Botella de singani 750 ml'], send: 'Enviar a barra', supply: 'Singani', drop: '750 ml', at: 'Barra' },
+    discoteca: { what: 'dos aguas', add: ['Agua 500 ml', 'Agua 500 ml'], send: 'Enviar a barra', supply: 'Agua 500 ml', drop: '2 botellas', at: 'Barra' },
+    eventos: { what: 'una cerveza tirada', add: ['Cerveza tirada 500 ml', 'Agregar'], send: 'Enviar a barra', supply: 'Cerveza rubia de barril', drop: '500 ml', at: 'Barra' },
+  };
+  var ANY_SALE = { what: 'algo de la carta', add: ['Agregar'], send: 'Enviar' }; // a type this map does not know yet
+
+  /** A new order's own address in the POS: the sale starts on the menu, one tap less than from «Pedidos». */
+  function newOrder() {
+    var c = globalThis.crypto;
+    var id = c.randomUUID ? c.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (d) {
+      return (d ^ (c.getRandomValues(new Uint8Array(1))[0] & (15 >> (d / 4)))).toString(16);
+    });
+    return '/pos/' + id + '?nuevo=1&desde=pedidos';
+  }
+
+  /** The steps of «Inventario por receta»: look at a supply, sell what uses it, look at it again. */
+  function inventorySteps(template, tables) {
+    var sale = SALES[template] || ANY_SALE;
+    var open = { text: 'Ver pedido', narrow: true }; // the order is a drawer only where the seat is narrow
+    var here = sale.at === 'Barra' ? 'En «Barra»' : 'Toca «' + sale.at + '»';
+    var order = sale.add.map(function (t, i) { return { text: t, low: Boolean(sale.low) && i === 0 }; })
+      .concat([open, { text: sale.send }, { text: tables ? 'Sin mesa (pedido en barra)' : 'Comer aquí' }])
+      .map(function (t) { return Object.assign({ order: true }, t); });
+    return [
+      { team: 'owner', go: '/inventory', warm: 'cashier', text: sale.supply
+        ? 'Este es tu stock ahora mismo, por ubicación. ' + here + (sale.at === 'Barra' ? ', busca' : ' y busca') + ' <b>' + sale.supply + '</b>. Fíjate en cuánto hay: ahora vas a vender ' + sale.what + '.'
+        : 'Este es tu stock ahora mismo, por ubicación. Fíjate en un insumo, por ejemplo una bebida, y en cuánto hay.' },
+      // `hold`: the script's own staff (it charges orders too) waits while the visitor sells, so the money that comes
+      // in is theirs. `pre` sends the hidden owner seat to another screen, so step 3's «Inventario» loads anew (fresh
+      // figures) instead of showing the list it had before the sale.
+      { team: 'cashier', go: newOrder, pre: ['owner', '/dashboard'], hold: true,
+        text: 'Ahora eres el cajero: vende ' + sale.what + ' así:',
+        taps: order.concat([open, { text: 'Cobrar' }, { text: 'Cobrar Bs …' }]),
+        sent: orderSent, sentText: 'Pedido enviado. Ahora cóbralo en efectivo:',
+        until: rose('paid_today_cents') },
+      { team: 'owner', go: '/inventory', text: sale.supply
+        ? 'De vuelta en el stock: con tu venta bajaron <b>' + sale.drop + ' de ' + sale.supply + '</b>, justo lo que lleva la receta. ' + here + (sale.at === 'Barra' ? ' lo ves' : ' y míralo') + '. Nadie anotó nada.'
+        : 'De vuelta en el stock: lo que se vendió ya se descontó, justo lo que lleva su receta. Nadie anotó nada.',
+        // «Siguiente» before any sale
+        skipped: 'De vuelta en el stock: cada venta descuenta aquí, sola, lo que lleva su receta.' +
+          (sale.supply ? ' Al vender ' + sale.what + ' bajan ' + sale.drop + ' de ' + sale.supply + '.' : '') },
+      { team: 'owner', go: '/inventory', text: 'Cuando llega mercadería, la registras en «Compras» y el stock sube con su costo. En «Conteo» cuadras lo que hay de verdad.' },
+    ];
+  }
+
+  /**
    * The recorridos this sandbox can show. `on(key)` says whether a menu item or module is usable; `venues` is the
-   * number of venues; `guest` the name of the WhatsApp guest the order recorrido follows. A step: {text, guest?,
-   * team?, at?, go?, pre?, play?, until?, follow?}; `at: 'guest'` marks steps whose action is on the guest's side (the
-   * phone layout shows that pane); `pre: [role, path]` sends another (hidden) seat somewhere when the step shows;
-   * `follow` asks the shell to pick the order conversation to follow.
+   * number of venues; `template` the demo type; `guest` the name of the WhatsApp guest the order recorrido follows. A
+   * step: {text, guest?, team?, at?, go?, pre?, warm?, play?, taps?, sent?, hold?, until?, follow?}; `taps` lists the
+   * buttons to tap in order, with the app's own labels ({text, narrow?: only in a narrow seat, low?, order?: done once
+   * the order is `sent`, when `sentText` takes the text's place}); `at: 'guest'` marks steps whose action is on the guest's side (the
+   * phone layout shows that pane); `pre: [role, path]` sends another (hidden) seat somewhere when the step shows; `warm` signs in the next step's seat
+   * meanwhile; `follow` asks the shell to pick the order conversation to follow.
    */
   function toursFor(ctx) {
     var on = ctx.on, list = [];
@@ -61,8 +129,8 @@
           { at: 'guest', guest: 'whatsapp', team: 'owner', text: guest + ' escribe por WhatsApp. Mira el celular: el asistente le responde solo.', until: reach('f_rank', 1) },
           { guest: 'whatsapp', team: 'owner', go: '/whatsapp', text: 'En el tablero de WhatsApp aparece su tarjeta en «Nuevo lead» y pasa a «En conversación» cuando vuelve a escribir.', until: reach('f_rank', 2) },
           { guest: 'whatsapp', team: 'owner', go: '/whatsapp', text: 'El asistente arma el pedido: la tarjeta dice «Armando pedido» y después muestra el número de pedido.', until: reach('f_rank', 3) },
-          { guest: 'whatsapp', team: 'cashier', go: '/pos', text: 'Ahora eres el cajero: el pedido está en «Pedidos por confirmar». Acéptalo, o espera: en la demo se acepta solo.', until: any(reach('f_appr', 1), fell('pending'), reach('f_rank', 4)) },
-          { guest: 'whatsapp', team: 'kitchen', text: 'En la cocina aparece el pedido. Márcalo como listo, o espera: en la demo la cocina avanza sola.', until: reach('f_rank', 4) },
+          { guest: 'whatsapp', team: 'cashier', go: '/pos', text: 'Ahora eres el cajero: el pedido está en «Pedidos por confirmar». Toca «Aceptar», o espera: en la demo se acepta solo.', until: any(reach('f_appr', 1), fell('pending'), reach('f_rank', 4)) },
+          { guest: 'whatsapp', team: 'kitchen', text: 'En la cocina aparece el pedido. Toca «Empezar» y después «Listo», o espera: en la demo la cocina avanza sola.', until: reach('f_rank', 4) },
           { at: 'guest', guest: 'whatsapp', team: 'owner', go: '/whatsapp', text: guest + ' recibe «Tu pedido está listo» por WhatsApp. En el tablero, la tarjeta pasa a «Pedido listo» y después a «Entregado».', until: reach('f_rank', 6) },
           { guest: 'whatsapp', team: 'owner', go: '/dashboard', text: 'Y en «En vivo» ya está la venta, junto con todo lo demás del día.' },
         ],
@@ -72,9 +140,10 @@
       list.push({
         key: 'mesa', title: 'Un pedido desde la mesa', line: 'Escanea el QR, pide y paga desde el celular. La caja lo confirma.',
         steps: [
-          { at: 'guest', guest: 'table', team: 'cashier', text: 'Eres el cliente: escaneaste el QR de la mesa y la carta se abrió en tu celular. Elige algo y pídelo.' },
-          { at: 'guest', guest: 'table', team: 'cashier', text: 'Paga con QR desde el mismo celular. El pago queda para que la caja lo verifique.', until: rose('to_verify') },
-          { guest: 'table', team: 'cashier', go: '/pos', text: 'En la caja aparece el pago por verificar. Confírmalo cuando lo veas en tu cuenta.', until: any(fell('to_verify'), rose('paid_today_cents')) },
+          { at: 'guest', guest: 'table', team: 'cashier', text: 'Eres el cliente: escaneaste el QR de la mesa y la carta se abrió en tu celular. Toca un plato y sigue:',
+            taps: ['Agregar', 'Ver mi pedido', ctx.template === 'heladeria' ? 'Lo quiero así' : 'Revisar y pedir', 'Enviar pedido'].map(function (t) { return { text: t }; }) },
+          { at: 'guest', guest: 'table', team: 'cashier', text: 'Paga con QR desde el mismo celular. Es una demo, no pagues nada: toca «Ya pagué» y el pago queda para que la caja lo verifique.', until: rose('to_verify') },
+          { guest: 'table', team: 'cashier', go: '/pos', text: 'En la caja aparece el pago por verificar. Toca «Confirmar pago»: en tu local, cuando lo veas en la cuenta de tu banco.', until: any(fell('to_verify'), rose('paid_today_cents')) },
           { guest: 'table', team: bar ? ['kitchen', 'bar'] : 'kitchen', text: bar ? 'Cocina y barra reciben, cada una, solo lo que le toca preparar.' : 'La cocina recibe el pedido con su mesa, sin papelitos.' },
           { guest: 'table', team: 'waiter', text: 'El mesero ve la mesa en su mapa, con lo que pidió y lo que falta cobrar.' },
         ],
@@ -92,22 +161,15 @@
           { team: 'owner', go: '/customers', text: 'En «Clientes» está cada persona con sus visitas, lo que gasta y su cumpleaños.' },
           { team: 'owner', go: '/customers', text: 'Ves quién cumple años esta semana y, cuando te hace un pedido, le das su regalo.' },
           { team: 'owner', go: '/customers', text: 'Los que dejaron de venir aparecen solos, para invitarlos a volver.' },
-          { team: 'owner', go: '/whatsapp', text: 'Mándales una promoción por WhatsApp: cada mensaje cuesta Bs 1,50 y ves cómo baja tu saldo.' },
+          { team: 'owner', go: '/whatsapp', text: 'En «Campañas» eliges a quiénes les mandas una promoción por WhatsApp: cada mensaje cuesta Bs 1,50 y ves cómo baja tu saldo.' },
         ],
       });
     }
     if (on('inventory')) {
-      // Owner, 2026-12-17: the lead sees a number move. Stock first, a sale in between, the same stock again. `pre`
-      // sends the hidden owner seat to another screen while the cashier sells, so step 3's «Inventario» loads anew
-      // (fresh figures) instead of showing the list it had before the sale.
+      // Owner, 2026-12-17: the lead sees a number move. Stock first, a sale in between, the same stock again.
       list.push({
         key: 'inventario', title: 'Inventario por receta', line: 'Cada venta descuenta sus insumos: onzas, porciones o unidades.',
-        steps: [
-          { team: 'owner', go: '/inventory', text: 'Este es tu stock ahora mismo, por ubicación. Fíjate en un insumo, por ejemplo una bebida, y en cuánto hay.' },
-          { team: 'cashier', go: '/pos', pre: ['owner', '/dashboard'], text: 'Ahora eres el cajero: vende ese producto y cóbralo. Cada venta descuenta los insumos de su receta en ese momento.', until: rose('paid_today_cents') },
-          { team: 'owner', go: '/inventory', text: 'De vuelta en el stock: lo que se vendió ya se descontó, justo lo que lleva su receta. Nadie anotó nada.' },
-          { team: 'owner', go: '/inventory', text: 'Cuando llega mercadería, la registras en «Compras» y el stock sube con su costo. En «Conteo» cuadras lo que hay de verdad.' },
-        ],
+        steps: inventorySteps(ctx.template, on('table')),
       });
     }
     if (on('tickets') && typeof globalThis !== 'undefined' && globalThis.MZ_EVENTOS === true) { // switch: precios.json eventos_publico
@@ -147,7 +209,9 @@
 
   /**
    * Walks one recorrido. hooks.show(step, index, total) draws it; hooks.end(completed) closes it. observe(snapshot)
-   * is fed every pulse: when the step's `until` holds against the snapshot taken when the step began, it advances.
+   * is fed every pulse: when the step's `until` holds against the snapshot taken when the step began, it advances. A
+   * `hold` step counts from the first snapshot fed after it began (the shell picks a clean one). hooks.sent(step) runs
+   * once when the step's `sent` holds between two snapshots in a row. `auto`: the last move came from a pulse.
    */
   function TourRunner(tour, hooks) {
     this.tour = tour;
@@ -156,6 +220,8 @@
     this.base = null;
     this.last = null;
     this.active = false;
+    this.auto = false;
+    this.sent = false;
   }
   TourRunner.prototype.start = function (snapshot) {
     if (snapshot) this.last = snapshot;
@@ -166,11 +232,13 @@
     if (!this.active) return;
     var n = this.tour.steps.length;
     this.i = Math.max(0, Math.min(n - 1, i));
-    this.base = this.last ? Object.assign({}, this.last) : null;
+    this.base = this.last && !this.tour.steps[this.i].hold ? Object.assign({}, this.last) : null;
+    this.sent = false;
     if (this.hooks.show) this.hooks.show(this.tour.steps[this.i], this.i, n);
   };
-  TourRunner.prototype.next = function () {
+  TourRunner.prototype.next = function (auto) {
     if (!this.active) return;
+    this.auto = auto === true;
     if (this.i >= this.tour.steps.length - 1) this.finish(true);
     else this.go(this.i + 1);
   };
@@ -187,13 +255,18 @@
   /** Returns true when the snapshot moved the tour forward. */
   TourRunner.prototype.observe = function (snapshot) {
     if (!snapshot) return false;
+    var prev = this.last;
     this.last = Object.assign({}, snapshot);
     if (!this.active) return false;
     if (!this.base) { this.base = Object.assign({}, snapshot); return false; }
     var s = this.tour.steps[this.i];
     if (s && typeof s.until === 'function' && s.until(snapshot, this.base)) {
-      this.next();
+      this.next(true);
       return true;
+    }
+    if (s && !this.sent && typeof s.sent === 'function' && s.sent(snapshot, prev || this.base)) {
+      this.sent = true;
+      if (this.hooks.sent) this.hooks.sent(s);
     }
     return false;
   };
@@ -222,7 +295,7 @@
    * [{after_s, hold_s?, type}]}]). Beat 0 is due at start_s; beat n at (when n−1 finished) + after_s + hold_s, on the
    * active clock. One request in flight per conversation. A stopped conversation is never played again; module_off
    * pauses everything and retries; an expired sandbox ends it. opts: {now() → active ms, play(conv, beat) → Promise,
-   * onResult(conv, r), onError(conv, err), retryMs, offMs}.
+   * wait(beat) → true to keep a due beat for later, onResult(conv, r), onError(conv, err), retryMs, offMs}.
    */
   function WaTimeline(timeline, opts) {
     opts = opts || {};
@@ -273,7 +346,7 @@
     var self = this;
     this.list.forEach(function (st) {
       if (st.busy || st.stopped || st.finished) return;
-      if (t >= self.due(st)) { self.fire(st); fired.push(st.c.conv); }
+      if (t >= self.due(st) && !(self.opts.wait && self.opts.wait(st.c.beats[st.next]))) { self.fire(st); fired.push(st.c.conv); }
     });
     return fired;
   };
@@ -301,6 +374,13 @@
       else if (code === 'beat_out_of_order') st.retryAt = t + 1000; // the next pulse's sync moves it on
       else if (code !== 'step_error') st.retryAt = t + (code === 'beat_running' ? 1500 : o.retryMs || 5000);
       if (o.onError) o.onError(st.c, err);
+    });
+  };
+  /** No scripted staff beat is on its way, nor finished after active ms `t`. */
+  WaTimeline.prototype.quiet = function (t) {
+    return this.list.every(function (st) {
+      var b = st.c.beats && st.c.beats[st.busy ? st.next : st.next - 1];
+      return !b || b.type !== 'staff' || (!st.busy && st.at <= t);
     });
   };
   WaTimeline.prototype.stop = function () { this.ended = true; };

@@ -95,8 +95,8 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 
 /* stage: guest phone | team seat */
 .mzd-stage{flex:1;min-width:0;min-height:0;display:flex;gap:18px;margin-left:var(--menu);padding:8px 18px 18px}
-.mzd[data-tour="on"][data-layout="wide"] .mzd-stage{padding-bottom:112px}
-.mzd[data-tour="on"][data-layout="wide"] .mzd-toast{bottom:118px}
+.mzd[data-tour="on"][data-layout="wide"] .mzd-stage{padding-bottom:max(112px,calc(var(--rail-h,0px) + 18px))} /* the rail never covers a seat */
+.mzd[data-tour="on"][data-layout="wide"] .mzd-toast{bottom:max(118px,calc(var(--rail-h,0px) + 24px))}
 .mzd-pane{display:flex;flex-direction:column;min-width:0;min-height:0}
 .mzd-guest{flex:none;width:calc(410px * var(--k))}
 .mzd-team{flex:1}
@@ -152,6 +152,17 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd-rail-k{margin:0 0 5px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
 .mzd-rail-b{margin:0;font-size:16px;line-height:1.42;max-width:72ch;text-wrap:pretty}
 .mzd-rail-b b{color:var(--sun);font-weight:600}
+/* the taps of a step, numbered; plain words, not chips: the buttons to tap are the app's. «Ver pedido» only where
+   the seat has it */
+.mzd-taps{display:flex;flex-wrap:wrap;gap:3px 14px;margin:6px 0 0;padding:0;list-style:none;counter-reset:tap}
+.mzd-taps li{display:flex;align-items:baseline;gap:5px;counter-increment:tap;font-size:14.5px;line-height:1.4}
+.mzd-taps li::before{content:counter(tap);min-width:1ch;font:500 12px/1 var(--f-mono);color:var(--sun)}
+.mzd-taps b{font-weight:600}
+.mzd-taps small{font-size:13px;color:var(--on-night-2,rgba(244,243,238,.64))}
+.mzd-taps .is-done::before{content:"✓"}
+.mzd-taps .is-done b{color:var(--on-night-2,rgba(244,243,238,.64));font-weight:500}
+.mzd:not([data-narrow]) .mzd-taps .is-narrow,.mzd:not([data-narrow]) .mzd-taps small{display:none}
+.mzd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mzd-rail-acts{flex:none;display:flex;gap:8px;margin-left:auto}
 .mzd-rail-more,.mzd-rail-x,.mzd-rail-sheet,.mzd-rail-want{display:none}
 .mzd-rail .mzd-ghost{border-color:rgba(255,255,255,.24);color:var(--on-night)}
