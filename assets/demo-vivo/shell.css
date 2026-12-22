@@ -1,7 +1,8 @@
 /* Mezzita · demo vivo · shell.css
    The demo shell (shell.js) and the guest's WhatsApp (phone.js), on the site's tokens (assets/site.css :root).
    Wide (≥1100 px): top bar, hovering left menu (64 px, 264 px on hover or focus), guest phone | team seat.
-   Phone (<1100 px): one pane at a time, «Cliente | Equipo» on top, «Demo» sheet at the bottom. */
+   Phone (<1100 px): one pane at a time under one thin bar («Guía», «Cliente | Equipo», «Quiero esto en mi negocio»);
+   a recorrido takes that bar's place. Nothing of the shell below the app: the bottom bar is the app's own. */
 
 /* the page around the shell */
 #demo-vivo[hidden]{display:none}
@@ -50,7 +51,6 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd-plan{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
 .mzd-planchip{font:600 13px/1 var(--f-body);padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .mzd-sep{margin:0 .2em;opacity:.7}
-.mzd-planbtn{display:none}
 .mzd-acts{display:flex;align-items:center;gap:8px}
 .mzd-top .mzd-ghost{border-color:rgba(255,255,255,.24)}
 .mzd-top .mzd-ghost:hover{background:rgba(255,255,255,.1);border-color:var(--on-night)}
@@ -164,14 +164,14 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd:not([data-narrow]) .mzd-taps .is-narrow,.mzd:not([data-narrow]) .mzd-taps small{display:none}
 .mzd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mzd-rail-acts{flex:none;display:flex;gap:8px;margin-left:auto}
-.mzd-rail-more,.mzd-rail-x,.mzd-rail-sheet,.mzd-rail-want{display:none}
+.mzd-rail-x{display:none}
 .mzd-rail .mzd-ghost{border-color:rgba(255,255,255,.24);color:var(--on-night)}
 .mzd-rail .mzd-ghost:hover{background:rgba(255,255,255,.1);border-color:var(--on-night)}
 .mzd-toast{position:absolute;z-index:8;bottom:18px;right:18px;max-width:24rem;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--night);color:var(--on-night);font-size:14px;line-height:1.35;box-shadow:var(--shadow)}
 .mzd[data-coach="on"][data-layout="wide"] .mzd-toast{bottom:calc(var(--rail-h,0px) + 30px)}
 
 /* «Empieza aquí» (shell.js coach): beside the product, never over it. Wide: a card at the bottom right of the team
-   pane; phone: in the page flow above the bottom bar (below), so the chat that types itself stays in view. */
+   pane; phone: in the page flow at the bottom, so the chat that types itself stays in view. */
 .mzd-coach{position:absolute;z-index:7;right:18px;bottom:18px;width:min(26rem,calc(100% - var(--menu) - 36px));border-radius:16px;background:rgba(18,20,24,.95);color:var(--on-night);border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 50px -24px rgba(0,0,0,.7);animation:mzd-up .24s var(--ease) both}
 .mzd-coach-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;padding:10px 10px 14px 16px}
 .mzd-coach-k{margin:0;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
@@ -250,17 +250,16 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzp-in svg{width:20px;height:20px}
 
 /* phone layout */
-.mzd-seg,.mzd-mbar,.mzd-sheet{display:none}
-.mzd[data-layout="phone"]{padding-top:env(safe-area-inset-top,0px);background:var(--night)}
-.mzd[data-layout="phone"] .mzd-top{min-height:48px;padding:6px 12px;gap:10px}
-.mzd[data-layout="phone"] .mzd-note{display:inline;font-size:11px}
+.mzd-mbar,.mzd-sheet{display:none}
+.mzd[data-layout="phone"]{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--night)}
+.mzd[data-layout="phone"] .mzd-top{min-height:0;padding:5px 12px 0}
+.mzd[data-layout="phone"] .mzd-note{display:inline;font-size:11px;line-height:14px}
+.mzd[data-layout="phone"] .mzd-dot{width:6px;height:6px;box-shadow:none}
 .mzd[data-layout="phone"] .mzd-plan,.mzd[data-layout="phone"] .mzd-acts,.mzd[data-layout="phone"] .mzd-menu,.mzd[data-layout="phone"] .mzd-venue{display:none}
-.mzd[data-layout="phone"] .mzd-planbtn{appearance:none;display:inline-flex;align-items:center;gap:4px;margin-left:auto;min-height:44px;padding:0 10px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--on-night);font:600 13px/1 var(--f-body);white-space:nowrap;cursor:pointer}
-.mzd-planbtn svg{width:16px;height:16px}
-.mzd[data-layout="phone"] .mzd-seg{display:flex;flex:none;gap:4px;padding:0 12px 8px;background:var(--night)}
-.mzd-seg button{appearance:none;flex:1;min-width:0;display:grid;place-content:center;gap:2px;min-height:48px;padding:4px 8px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:var(--on-night);cursor:pointer}
-.mzd-seg b{font:600 14px/1.1 var(--f-body)}
-.mzd-seg small{font:500 11.5px/1.2 var(--f-body);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mzd-seg{flex:none;display:flex;padding:2px;border-radius:12px;background:rgba(255,255,255,.1)}
+.mzd-seg button{appearance:none;display:grid;place-content:center;grid-template-columns:minmax(0,1fr);gap:1px;width:68px;min-height:44px;padding:0 5px;border:0;border-radius:10px;background:none;color:var(--on-night);text-align:center;cursor:pointer}
+.mzd-seg b{font:600 13.5px/1.15 var(--f-body)}
+.mzd-seg small{font:500 11px/1.2 var(--f-body);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mzd-seg button[aria-pressed="true"]{background:var(--on-night);color:var(--night)}
 .mzd[data-layout="phone"] .mzd-body{flex-direction:column;background:var(--paper)}
 .mzd[data-layout="phone"] .mzd-stage{margin:0;padding:0;gap:0}
@@ -277,39 +276,33 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd[data-layout="phone"] .mzp-hd{padding-top:10px}
 .mzd[data-layout="phone"] .mzd-urlbar{padding-top:8px}
 .mzd[data-layout="phone"] .mzp-pick select{height:44px}
-.mzd[data-layout="phone"] .mzd-rail{position:relative;flex:none;left:auto;right:auto;bottom:auto;border-radius:0;border:0;border-top:1px solid rgba(255,255,255,.1)}
-.mzd[data-layout="phone"] .mzd-rail-in{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
-.mzd[data-layout="phone"] .mzd-rail-b{font-size:14.5px}
-.mzd[data-layout="phone"] .mzd-rail-acts{margin:0}
-.mzd[data-layout="phone"] .mzd-rail-acts>*{flex:1;min-height:44px;height:44px}
-/* phone, while a recorrido runs: one bar. The rail takes the bottom bar's «Guía» and «Quiero esto en mi negocio»,
-   an × leaves the recorrido, and the step's text shows two lines with «Ver más» for the rest. */
+/* phone, while a recorrido runs: the rail takes the bar's place on top. One row (where you are, «Siguiente», ×), then the
+   instruction, whole. «Quiero esto en mi negocio» waits for the closing card. */
 .mzd[data-layout="phone"][data-tour="on"] .mzd-mbar{display:none}
-.mzd[data-layout="phone"] .mzd-rail-in{gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
-.mzd[data-layout="phone"] .mzd-rail-hd{display:flex;align-items:center;gap:8px;min-height:36px}
-.mzd[data-layout="phone"] .mzd-rail-k{flex:1;min-width:0;margin:0}
-.mzd[data-layout="phone"] .mzd-rail-more:not([hidden]){display:inline-flex;align-items:center;min-height:44px;margin:-4px 0;padding:0 8px;color:var(--sun)}
-.mzd[data-layout="phone"] .mzd-rail-x{display:grid;width:40px;height:40px;margin:-4px -6px -4px 0;color:var(--on-night-2)}
-.mzd[data-layout="phone"] .mzd-rail-x:hover{background:rgba(255,255,255,.1)}
-.mzd[data-layout="phone"] .mzd-rail-b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
-.mzd[data-layout="phone"] .mzd-rail.is-more .mzd-rail-b{display:block;-webkit-line-clamp:unset;line-clamp:none;max-height:40vh;overflow-y:auto}
+.mzd[data-layout="phone"] .mzd-rail{position:relative;flex:none;left:auto;right:auto;bottom:auto;border:0;border-radius:0;background:var(--night);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.mzd[data-layout="phone"] .mzd-rail-bar{position:absolute;left:0;right:0;bottom:0}
+.mzd[data-layout="phone"] .mzd-rail-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 4px;padding:2px 12px 13px}
+.mzd[data-layout="phone"] .mzd-rail-tx,.mzd[data-layout="phone"] .mzd-rail-acts{display:contents}
+.mzd[data-layout="phone"] .mzd-rail-k{grid-area:1/1;margin:0;line-height:1.35;letter-spacing:.06em;text-wrap:balance}
 .mzd[data-layout="phone"] .mzd-rail-exit{display:none}
-.mzd[data-layout="phone"] .mzd-rail-acts>.mzd-rail-sheet{flex:none;display:inline-flex;gap:6px;padding:0 12px}
-.mzd-rail-sheet svg{width:18px;height:18px}
-.mzd[data-layout="phone"] .mzd-rail-acts>.mzd-rail-want{display:inline-flex;flex:1 1 0;height:auto;min-height:44px;padding:.35rem .7rem;font-size:13.5px}
-.mzd[data-layout="phone"] .mzd-rail-acts>.mzd-rail-next{flex:none;padding:0 14px;background:var(--sun);border-color:var(--sun);color:var(--ink);box-shadow:none}
-.mzd[data-layout="phone"] .mzd-toast{top:auto;bottom:calc(var(--rail-h,0px) + 72px);left:12px;right:12px;max-width:none}
+.mzd[data-layout="phone"] .mzd-rail-next{grid-area:1/2;min-height:44px;padding:0 14px;font-weight:600;background:var(--sun);border-color:var(--sun);color:var(--ink);box-shadow:none}
+.mzd[data-layout="phone"] .mzd-rail-x{grid-area:1/3;display:grid;margin-right:-12px;color:var(--on-night-2)}
+.mzd[data-layout="phone"] .mzd-rail-x:hover{background:rgba(255,255,255,.1)}
+.mzd[data-layout="phone"] .mzd-rail-b{grid-area:2/1/auto/-1;margin-top:2px;font-size:15px;line-height:1.4}
+.mzd[data-layout="phone"] .mzd-taps{grid-area:3/1/auto/-1}
+.mzd[data-layout="phone"] .mzd-toast{top:auto;bottom:calc(var(--rail-h,0px) + 72px);left:12px;right:12px;max-width:none} /* over the app's own bar */
+.mzd[data-layout="phone"][data-tour="on"] .mzd-toast{bottom:72px}
 .mzd[data-layout="phone"] .mzd-coach{position:relative;flex:none;right:auto;bottom:auto;width:auto;border-radius:0;border:0;border-top:1px solid rgba(255,255,255,.1);box-shadow:none;background:var(--night);animation:none}
 .mzd[data-layout="phone"] .mzd-coach-in{padding:4px 8px 10px 12px}
 .mzd[data-layout="phone"] .mzd-coach-b{font-size:14.5px;margin:0 4px 4px 0}
 .mzd[data-layout="phone"] .mzd-toast .mzd-link{min-height:44px;padding:0 8px}
 .mzd[data-layout="phone"] .mzd-tour{min-height:48px;padding:10px 12px}
 .mzd[data-layout="phone"] .mzd-tours{gap:6px;margin-top:12px}
-.mzd[data-layout="phone"] .mzd-mbar{display:flex;flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--night)}
-.mzd[data-layout="phone"] .mzd-mbar{gap:8px}
-.mzd-mbtn{appearance:none;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--sun);color:var(--ink);font:700 16px/1 var(--f-body);cursor:pointer}
+.mzd[data-layout="phone"] .mzd-mbar{display:flex;flex:none;align-items:center;gap:8px;padding:5px 10px 7px;background:var(--night)}
+.mzd-mbtn{appearance:none;flex:none;display:grid;justify-items:center;align-content:center;gap:3px;width:52px;height:48px;padding:0;border:0;border-radius:12px;background:var(--sun);color:var(--ink);cursor:pointer}
+.mzd .mzd-mbtn{font:700 13px/1 var(--f-body)}
 .mzd-mbtn svg{width:20px;height:20px}
-.mzd .mzd-mwant{flex:1;min-width:0;min-height:48px;padding:.5rem .8rem;font-size:14px;white-space:normal;line-height:1.15}
+.mzd .mzd-mwant{flex:1;min-width:0;min-height:48px;padding:.3rem .5rem;font-size:14px;white-space:normal;line-height:1.15;text-wrap:balance}
 .mzd[data-layout="phone"] .mzd-sheet:not([hidden]){display:flex;position:absolute;inset:0;z-index:30;align-items:flex-end;background:rgba(21,23,28,.5)}
 .mzd-sheet-card{width:100%;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;background:var(--surface);animation:mzd-up .24s var(--ease) both}
 @keyframes mzd-up{from{transform:translateY(24px);opacity:.6}}
@@ -329,6 +322,8 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd[data-layout="phone"] .mzd-x{width:44px;height:44px}
 .mzd-sheet-hd .mzd-link{min-height:44px;padding:0 4px}
 @media (min-width:600px){
+  .mzd .mzd-mwant{flex:none;margin-left:auto;padding-inline:1.2rem}
+  .mzd-seg button{width:120px}
   .mzd[data-layout="phone"] .mzd-guest[data-kind="wa"] .mzd-screen{background:var(--paper-2)}
   .mzd[data-layout="phone"] .mzd-wa{left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%);box-shadow:0 0 0 1px var(--line)}
 }

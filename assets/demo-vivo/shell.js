@@ -470,16 +470,23 @@
           '<b class="mzd-venue" title="' + esc(venue) + '">' + esc(venue) + '</b></div>' +
         '<div class="mzd-plan"><span class="mzd-planchip">' + planHtml(p) + '</span>' +
           '<button type="button" class="mzd-link" data-act="plans">Cambiar</button></div>' +
-        '<button type="button" class="mzd-planbtn" data-act="plans" aria-label="' + esc(planLabel(p)) + '. Cambiar de plan">Plan ' + esc(p.name) +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>' +
         '<div class="mzd-acts"><button type="button" class="mzd-ghost" data-act="guide">Guía</button>' +
           '<button type="button" class="mzd-ghost" data-act="restart">Reiniciar</button>' +
           '<a class="btn btn-primary mzd-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
       '</header>' +
-      '<div class="mzd-seg" role="group" aria-label="Qué lado ver"><button type="button" data-side="guest"><b>Cliente</b><small data-cur="guest"></small></button>' +
-        '<button type="button" data-side="team"><b>Equipo</b><small data-cur="team"></small></button></div>' +
+      // phones: the shell's only bar (none while a recorrido runs); the app keeps the bottom of the screen for its own
+      '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
+        '<div class="mzd-seg" role="group" aria-label="Qué lado ver"><button type="button" data-side="guest"><b>Cliente</b><small data-cur="guest"></small></button>' +
+          '<button type="button" data-side="team"><b>Equipo</b><small data-cur="team"></small></button></div>' +
+        '<a class="btn btn-primary mzd-mwant" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
       '<div class="mzd-body">' +
         '<nav class="mzd-menu" aria-label="Qué ver en la demo">' + menuHtml(S.menu, false) + '</nav>' +
+        '<div class="mzd-rail" hidden role="region" aria-label="Recorrido"><div class="mzd-rail-bar" aria-hidden="true"><i></i></div><div class="mzd-rail-in">' +
+          '<div class="mzd-rail-tx"><p class="mzd-rail-k"></p><p class="mzd-rail-b" aria-live="polite"></p>' +
+            '<ol class="mzd-taps" role="list" aria-label="Qué tocar, en orden" hidden></ol></div>' +
+          '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
+          '<button type="button" class="btn btn-primary mzd-rail-next" data-act="tour-next">Siguiente</button>' +
+          '<button type="button" class="mzd-x mzd-rail-x" data-act="tour-exit" aria-label="Explorar por mi cuenta">' + icon('close') + '</button></div></div></div>' +
         '<div class="mzd-stage">' +
           '<section class="mzd-pane mzd-guest" aria-label="Lo que ve tu cliente">' +
             '<div class="mzd-pane-hd"><span class="mzd-pane-t" data-t="guest"></span><span class="mzd-subs" role="group" aria-label="Qué ver"></span>' +
@@ -492,20 +499,9 @@
             '<div class="mzd-pane-bd mzd-seats"></div>' +
           '</section>' +
         '</div>' +
-        '<div class="mzd-rail" hidden role="region" aria-label="Recorrido"><div class="mzd-rail-bar" aria-hidden="true"><i></i></div><div class="mzd-rail-in">' +
-          '<div class="mzd-rail-tx"><div class="mzd-rail-hd"><p class="mzd-rail-k"></p>' +
-            '<button type="button" class="mzd-link mzd-rail-more" data-act="tour-more" aria-expanded="false" hidden>Ver más</button>' +
-            '<button type="button" class="mzd-x mzd-rail-x" data-act="tour-exit" aria-label="Explorar por mi cuenta">' + icon('close') + '</button></div>' +
-            '<p class="mzd-rail-b" aria-live="polite"></p><ol class="mzd-taps" role="list" aria-label="Qué tocar, en orden" hidden></ol></div>' +
-          '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost mzd-rail-sheet" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
-          '<a class="btn btn-primary mzd-mwant mzd-rail-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a>' +
-          '<button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
-          '<button type="button" class="btn btn-primary mzd-rail-next" data-act="tour-next">Siguiente</button></div></div></div>' +
         '<div class="mzd-toast" role="status" aria-live="polite" hidden></div>' +
         '<div class="mzd-coach" hidden role="region" aria-label="Empieza aquí"></div>' +
       '</div>' +
-      '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
-        '<a class="btn btn-primary mzd-mwant" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
       '<div class="mzd-sheet" hidden role="dialog" aria-modal="true" aria-label="Guía">' +
         '<div class="mzd-sheet-card">' +
           '<div class="mzd-sheet-hd"><div><b>' + esc(venue) + '</b><small>' + planHtml(p) + ' <button type="button" class="mzd-link" data-act="plans">Cambiar</button></small></div>' +
@@ -747,7 +743,6 @@
     else if (act === 'full') full(t.getAttribute('data-pane'));
     else if (act === 'tour-next' && S.tour) S.tour.next();
     else if (act === 'tour-exit' && S.tour) S.tour.exit();
-    else if (act === 'tour-more') more(!$('.mzd-rail').classList.contains('is-more'));
   }
 
   function choose(key) {
@@ -1019,8 +1014,6 @@
     S.root.setAttribute('data-layout', wide ? 'wide' : 'phone');
     D.documentElement.classList.toggle('mz-demo-phone', !wide);
     if (S.sb && was !== S.root.getAttribute('data-layout') && S.team) showTeam(S.team, true);
-    if (S.tour && S.tour.active) more($('.mzd-rail').classList.contains('is-more')); // re-measure, keep it open or folded
-    else railH();
     scale();
   }
 
@@ -1100,7 +1093,7 @@
 
   /**
    * «Empieza aquí»: the first thing a lead sees after the build, beside the product and never in front of it (owner,
-   * 2026-12-17). On phones it sits in the page flow above the bottom bar, so the self-typing chat stays in view. Its ×
+   * 2026-12-17). On phones it sits in the page flow at the bottom, so the self-typing chat stays in view. Its ×
    * is the old card's «Explorar por mi cuenta» (data-act="explore": the tutorial recorders click it to clear the screen).
    */
   function coach(show) {
@@ -1374,7 +1367,7 @@
     $('.mzd-taps').hidden = !step.taps;
     $('.mzd-rail-bar i').style.transform = 'scaleX(' + ((i + 1) / n) + ')';
     $('[data-act="tour-next"]').textContent = i === n - 1 ? 'Terminar' : 'Siguiente';
-    more(false);
+    railH();
     if (step.guest) showGuest(step.guest === 'entry' ? 'entry' : step.guest, null, true);
     if (step.team) {
       showTeam(step.team, true);
@@ -1418,22 +1411,11 @@
     S.root.setAttribute('data-tour', show ? 'on' : 'off');
     railH();
   }
-  // on phones the rail sits in the page flow: toasts stay above it
+  /** --rail-h: on wide screens the stage and the toasts stay clear of the rail or the coach card; on phones, toasts of the coach. */
   function railH() {
     var r = $('.mzd-rail'), c = $('.mzd-coach');
     var h = r && !r.hidden ? r.offsetHeight : c && !c.hidden ? c.offsetHeight : 0;
     S.root.style.setProperty('--rail-h', h + 'px');
-  }
-
-  /** On phones a step's text shows two lines; «Ver más» opens the rest (only when there is more). */
-  function more(open) {
-    var r = $('.mzd-rail'), b = $('.mzd-rail-b'), m = $('.mzd-rail-more');
-    if (!r || !m) return;
-    r.classList.toggle('is-more', open);
-    m.textContent = open ? 'Ver menos' : 'Ver más';
-    m.setAttribute('aria-expanded', String(open));
-    m.hidden = !open && !(S.root.getAttribute('data-layout') === 'phone' && b.scrollHeight > b.clientHeight + 1);
-    railH();
   }
 
   return {

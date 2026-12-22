@@ -1,7 +1,8 @@
 // Screenshots and checks of the demo shell (assets/demo-vivo) at 375, 768, 1280 and 1440 px for four scenarios:
 // café on Arranca, restaurante on Crece, food truck on Escala, discoteca on Nightlife.
 // Checks per shot: no console errors, no horizontal scroll; at 375 px every menu item is reachable in two taps
-// («Demo», then the item); at 1440 px the WhatsApp recorrido walks end to end on the mock.
+// («Guía», then the item), nothing of the shell sits below the app, and the inventory recorrido's sale shows its taps
+// and moves on by itself; at 1440 px the WhatsApp recorrido walks end to end on the mock.
 //
 // Use:  python3 build.py && cd tools && node shot-demo.js [base-url] [--backend mock|staging] [--out dir]
 // Without a base URL it serves ../dist on http://localhost:8766. If the page has no #demo-vivo yet (the wizard lane
@@ -43,9 +44,9 @@ function serve(root, port) {
   });
 }
 
-async function openShell(page, sc) {
+async function openShell(page, sc, speed = 10) {
   // On the mock the 12 WhatsApp conversations play 10 times faster, so a run sees the board move.
-  await page.goto(`${BASE}/demo/?backend=${BACKEND}${BACKEND === "mock" ? "&demo_speed=10" : ""}`, { waitUntil: "load" });
+  await page.goto(`${BASE}/demo/?backend=${BACKEND}${BACKEND === "mock" ? `&demo_speed=${speed}` : ""}`, { waitUntil: "load" });
   await page.addStyleTag({ content: "*{transition:none!important;animation:none!important}" });
   const ready = await page.evaluate(() => Boolean(document.getElementById("demo-vivo") && window.MezzitaDemo && window.MezzitaDemo.open));
   if (!ready) {
@@ -69,6 +70,31 @@ async function openShell(page, sc) {
 }
 
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+// The inventory recorrido on a phone: every tap of the sale in view, a ✓ once the order goes out, step 3 by itself when it
+// is paid and not before. At the visitor's own speed: with the chats ten times faster an order comes in at every pulse.
+async function sale(page, sc, note, shot) {
+  await openShell(page, sc, 1);
+  await page.click('.mzd-coach [data-act="explore"]');
+  await page.click(".mzd-mbtn");
+  await page.click('.mzd-sheet [data-act="guide"]');
+  const tour = await page.$('.mzd-modal [data-tour="inventario"]');
+  if (!tour) return null; // a plan without inventory
+  await tour.click();
+  await page.click('[data-act="tour-next"]');
+  await page.waitForTimeout(4000);
+  const k = await page.textContent(".mzd-rail-k");
+  if (!/paso 2 de/.test(k)) note("the sale step moved on without a sale: " + k);
+  const cut = await page.evaluate(() => [...document.querySelectorAll(".mzd-rail-b,.mzd-taps li")].filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).length);
+  if (cut) note("the sale's instruction is cut off");
+  await page.screenshot({ path: shot });
+  const till = page.frameLocator('iframe[name="mz-demo:cashier"]');
+  await till.locator('[data-act="send"]').click();
+  await page.waitForSelector(".mzd-taps .is-done:visible", { timeout: 8000 }).catch(() => note("no ✓ once the order is sent"));
+  await till.locator('[data-act="sale"]').click();
+  await page.waitForFunction(() => /paso 3 de/.test(document.querySelector(".mzd-rail-k").textContent), null, { timeout: 8000 }).catch(() => note("step 3 did not start on the payment"));
+  return shot;
+}
 
 (async () => {
   let srv = null;
@@ -168,6 +194,16 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
           await shot("cliente");
           await page.click(".mzd-seg [data-side=team]");
           await shot("equipo");
+          // the shell keeps to the top: below it, only the app and its own bottom bar
+          const gap = await page.evaluate(() => Math.round(innerHeight - document.querySelector(".mzd-stage").getBoundingClientRect().bottom));
+          if (gap) note(where, `${gap}px of the shell below the app`);
+          if (BACKEND === "mock") {
+            const tab = await ctx.newPage();
+            tab.on("pageerror", (e) => errs.push(e.message));
+            const f = await sale(tab, sc, (what) => note(where, what), path.join(OUT, `${sc.id}-${w}-inventario-2.png`));
+            if (f) files.push(f);
+            await tab.close();
+          }
         }
 
         if (w === 1440 && BACKEND === "mock") {
