@@ -470,16 +470,23 @@
           '<b class="mzd-venue" title="' + esc(venue) + '">' + esc(venue) + '</b></div>' +
         '<div class="mzd-plan"><span class="mzd-planchip">' + planHtml(p) + '</span>' +
           '<button type="button" class="mzd-link" data-act="plans">Cambiar</button></div>' +
-        '<button type="button" class="mzd-planbtn" data-act="plans" aria-label="' + esc(planLabel(p)) + '. Cambiar de plan">Plan ' + esc(p.name) +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>' +
         '<div class="mzd-acts"><button type="button" class="mzd-ghost" data-act="guide">Guía</button>' +
           '<button type="button" class="mzd-ghost" data-act="restart">Reiniciar</button>' +
           '<a class="btn btn-primary mzd-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
       '</header>' +
-      '<div class="mzd-seg" role="group" aria-label="Qué lado ver"><button type="button" data-side="guest"><b>Cliente</b><small data-cur="guest"></small></button>' +
-        '<button type="button" data-side="team"><b>Equipo</b><small data-cur="team"></small></button></div>' +
+      // phones: the shell's only bar (none while a recorrido runs); the app keeps the bottom of the screen for its own
+      '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
+        '<div class="mzd-seg" role="group" aria-label="Qué lado ver"><button type="button" data-side="guest"><b>Cliente</b><small data-cur="guest"></small></button>' +
+          '<button type="button" data-side="team"><b>Equipo</b><small data-cur="team"></small></button></div>' +
+        '<a class="btn btn-primary mzd-mwant" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
       '<div class="mzd-body">' +
         '<nav class="mzd-menu" aria-label="Qué ver en la demo">' + menuHtml(S.menu, false) + '</nav>' +
+        '<div class="mzd-rail" hidden role="region" aria-label="Recorrido"><div class="mzd-rail-bar" aria-hidden="true"><i></i></div><div class="mzd-rail-in">' +
+          '<div class="mzd-rail-tx"><p class="mzd-rail-k"></p><p class="mzd-rail-b" aria-live="polite"></p>' +
+            '<ol class="mzd-taps" role="list" aria-label="Qué tocar, en orden" hidden></ol></div>' +
+          '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
+          '<button type="button" class="btn btn-primary mzd-rail-next" data-act="tour-next">Siguiente</button>' +
+          '<button type="button" class="mzd-x mzd-rail-x" data-act="tour-exit" aria-label="Explorar por mi cuenta">' + icon('close') + '</button></div></div></div>' +
         '<div class="mzd-stage">' +
           '<section class="mzd-pane mzd-guest" aria-label="Lo que ve tu cliente">' +
             '<div class="mzd-pane-hd"><span class="mzd-pane-t" data-t="guest"></span><span class="mzd-subs" role="group" aria-label="Qué ver"></span>' +
@@ -492,20 +499,9 @@
             '<div class="mzd-pane-bd mzd-seats"></div>' +
           '</section>' +
         '</div>' +
-        '<div class="mzd-rail" hidden role="region" aria-label="Recorrido"><div class="mzd-rail-bar" aria-hidden="true"><i></i></div><div class="mzd-rail-in">' +
-          '<div class="mzd-rail-tx"><div class="mzd-rail-hd"><p class="mzd-rail-k"></p>' +
-            '<button type="button" class="mzd-link mzd-rail-more" data-act="tour-more" aria-expanded="false" hidden>Ver más</button>' +
-            '<button type="button" class="mzd-x mzd-rail-x" data-act="tour-exit" aria-label="Explorar por mi cuenta">' + icon('close') + '</button></div>' +
-            '<p class="mzd-rail-b" aria-live="polite"></p></div>' +
-          '<div class="mzd-rail-acts"><button type="button" class="mzd-ghost mzd-rail-sheet" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
-          '<a class="btn btn-primary mzd-mwant mzd-rail-want" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a>' +
-          '<button type="button" class="mzd-ghost mzd-rail-exit" data-act="tour-exit">Explorar por mi cuenta</button>' +
-          '<button type="button" class="btn btn-primary mzd-rail-next" data-act="tour-next">Siguiente</button></div></div></div>' +
         '<div class="mzd-toast" role="status" aria-live="polite" hidden></div>' +
         '<div class="mzd-coach" hidden role="region" aria-label="Empieza aquí"></div>' +
       '</div>' +
-      '<div class="mzd-mbar"><button type="button" class="mzd-mbtn" data-act="sheet" aria-haspopup="dialog">' + icon('grid') + '<span>Guía</span></button>' +
-        '<a class="btn btn-primary mzd-mwant" href="' + esc(want) + '" target="_blank" rel="noopener">Quiero esto en mi negocio</a></div>' +
       '<div class="mzd-sheet" hidden role="dialog" aria-modal="true" aria-label="Guía">' +
         '<div class="mzd-sheet-card">' +
           '<div class="mzd-sheet-hd"><div><b>' + esc(venue) + '</b><small>' + planHtml(p) + ' <button type="button" class="mzd-link" data-act="plans">Cambiar</button></small></div>' +
@@ -576,6 +572,7 @@
     S.timeline = new tours.WaTimeline(sb.wa_timeline || [], {
       now: function () { return S.clock.now(); },
       play: function (conv, beat) { return S.client.play(S.sb, { conv: conv, beat: beat }); },
+      wait: function (b) { return selling() && b.type === 'staff'; },
       onResult: onBeat,
       onError: function (c, err) { if (err && err.expired) expired(); },
     });
@@ -587,6 +584,12 @@
     pulse();
     // Open on the product (owner, 2026-12-17): no tour picker in front of it, a small «Empieza aquí» card beside it
     if (!S.welcomeSeen) coach(true);
+  }
+
+  /** The recorrido is on a step where the visitor sells (tours.js `hold`). */
+  function selling() {
+    var st = S.tour && S.tour.step();
+    return Boolean(st && st.hold);
   }
 
   /** Active ms to start the clock at, so the earliest scripted chat begins FIRST_CHAT_S seconds after the shell shows. */
@@ -740,7 +743,6 @@
     else if (act === 'full') full(t.getAttribute('data-pane'));
     else if (act === 'tour-next' && S.tour) S.tour.next();
     else if (act === 'tour-exit' && S.tour) S.tour.exit();
-    else if (act === 'tour-more') more(!$('.mzd-rail').classList.contains('is-more'));
   }
 
   function choose(key) {
@@ -768,7 +770,9 @@
     var wrap = D.createElement('div');
     wrap.className = 'mzd-seat';
     wrap.setAttribute('data-role', role);
+    wrap.born = Date.now();
     var f = iframe(frameName('team', role), it.label + ' · demo');
+    f.addEventListener('load', function () { wrap.loaded = true; });
     seatSrc(S, f, role);
     var tag = '<span class="mzd-seat-t">' + esc(it.label) + '</span>';
     if (role === 'waiter') {
@@ -956,8 +960,7 @@
     var shown = duo ? roles.slice(0, 2) : roles.slice(0, 1);
     S.team = roles;
     S.shown = shown;
-    var created = {};
-    shown.forEach(function (r) { created[r] = S.tpool.show(r).created; });
+    shown.forEach(function (r) { S.tpool.show(r); });
     $$('.mzd-seat').forEach(function (w) { w.hidden = shown.indexOf(w.getAttribute('data-role')) < 0; });
     var seats = $('.mzd-seats');
     seats.toggleAttribute('data-duo', duo);
@@ -965,7 +968,6 @@
     var a = findItem(S.menu, shown[0]);
     $('[data-t="team"]').textContent = shown.map(function (r) { return findItem(S.menu, r).label; }).join(' y ');
     $('.mzd-pane-l').textContent = duo ? '' : (a.line || '');
-    S.created = created;
     current();
     if (!quiet) schedulePulse(400);
     scale();
@@ -978,12 +980,29 @@
     var f = w && w.querySelector('iframe');
     var origin = S.client.appOrigin(S.sb);
     if (!f || !origin) return;
-    function post() { try { f.contentWindow.postMessage({ type: 'mz-demo:go', to: path }, origin); } catch (e) { /* frame gone */ } }
-    if (S.created && S.created[role]) {
-      // A new seat signs in first (/demo/entrar), so repeat the shortcut until it has landed on its home.
-      f.addEventListener('load', post, { once: true });
-      [1500, 4000].forEach(function (ms) { S.timers.push(setTimeout(post, ms)); });
-    } else post();
+    w.goal = path;
+    function post() { if (w.goal !== path) return; try { f.contentWindow.postMessage({ type: 'mz-demo:go', to: path }, origin); } catch (e) { /* frame gone */ } }
+    if (w.loaded) post();
+    else f.addEventListener('load', post, { once: true });
+    // A new seat signs in first (/demo/entrar), so repeat the shortcut until it has landed on its home.
+    [1500, 4000].forEach(function (ms) {
+      var left = w.born + ms - Date.now();
+      if (left > 0) S.timers.push(setTimeout(post, left));
+    });
+  }
+
+  /**
+   * Loads a hidden seat anew at `path`, still signed in (the app keeps each seat's session). The app reuses a list for
+   * 30 s, so after a quick sale «Inventario» still showed the stock from before it (live demo, 2026-12-22).
+   */
+  function freshSeat(role, path) {
+    var w = S.tpool.get(role), f = w && w.querySelector('iframe');
+    var origin = !S.client.mock && S.client.appOrigin(S.sb);
+    if (!f || !origin) return;
+    w.goal = null;
+    w.loaded = false;
+    w.born = Date.now();
+    f.src = origin + path;
   }
 
   function current() {
@@ -1010,8 +1029,6 @@
     S.root.setAttribute('data-layout', wide ? 'wide' : 'phone');
     D.documentElement.classList.toggle('mz-demo-phone', !wide);
     if (S.sb && was !== S.root.getAttribute('data-layout') && S.team) showTeam(S.team, true);
-    if (S.tour && S.tour.active) more($('.mzd-rail').classList.contains('is-more')); // re-measure, keep it open or folded
-    else railH();
     scale();
   }
 
@@ -1024,6 +1041,12 @@
     var h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 40; // 40: the pane header
     var k = Math.max(0.45, Math.min(1, h / 820));
     S.root.style.setProperty('--k', k.toFixed(3));
+    // the POS keeps the order in a drawer («Ver pedido») under 768 px, beside the menu from there on; its menu has one
+    // column under 364 px
+    var f = $('.mzd-seat:not([hidden]) iframe');
+    S.root.toggleAttribute('data-narrow', Boolean(f && f.clientWidth < 768));
+    S.root.toggleAttribute('data-small', Boolean(f && f.clientWidth < 364));
+    railH(); // one tap more or less in the list
   }
 
   function side(which) {
@@ -1087,7 +1110,7 @@
 
   /**
    * «Empieza aquí»: the first thing a lead sees after the build, beside the product and never in front of it (owner,
-   * 2026-12-17). On phones it sits in the page flow above the bottom bar, so the self-typing chat stays in view. Its ×
+   * 2026-12-17). On phones it sits in the page flow at the bottom, so the self-typing chat stays in view. Its ×
    * is the old card's «Explorar por mi cuenta» (data-act="explore": the tutorial recorders click it to clear the screen).
    */
   function coach(show) {
@@ -1231,6 +1254,7 @@
     s.pulsing = true;
     clearTimeout(s.pt);
     var conv = s.view;
+    var asked = s.clock.now();
     s.client.pulse(s.sb, { conv: conv, cursor: s.convs.chat(conv).cursor }).then(function (r) {
       if (s !== S) return;
       s.pulsing = false;
@@ -1246,7 +1270,7 @@
       // the stored progress: a reload continues where it was, and nothing is played twice
       s.timeline.sync(wa.done || {}, wa.stopped || []);
       s.synced = true;
-      observe(r.state || null);
+      observe(r.state || null, asked);
       save();
       schedulePulse();
     }, function (err) {
@@ -1271,9 +1295,13 @@
     });
   }
 
-  function observe(state) {
+  /** asked: the active ms at which the pulse that brought `state` was asked for. */
+  function observe(state, asked) {
     if (!S) return;
     if (state) S.state = state;
+    // The sale counts from a pulse asked after its step began, with no scripted payment on its way: only the
+    // visitor's own money moves the recorrido on.
+    if (selling() && !S.tour.base && !(asked >= S.stepAt && S.timeline.quiet(asked))) return;
     var snap = snapshot();
     if (S.tour && snap && S.tour.observe(snap)) schedulePulse(300);
   }
@@ -1306,6 +1334,7 @@
         var it = findItem(S.menu, k);
         return it ? it.state === 'on' : Boolean(mods[k] && mods[k].on);
       },
+      template: S.sb.template,
       guest: c ? esc(c.guest_name) : '', // the text goes in as HTML: the name is escaped
       venues: (S.sb.venues || []).length,
     });
@@ -1322,25 +1351,49 @@
     save();
     if (S.tour) S.tour.active = false;
     S.played = {};
-    S.tour = new tours.TourRunner(t, { show: showStep, end: endTour });
+    S.tour = new tours.TourRunner(t, { show: showStep, sent: orderOut, end: endTour });
     S.tour.start(snapshot());
     schedulePulse(300);
   }
 
+  /** A step's taps, all in view: the numbers and the ✓ of the ones already done come from the CSS. */
+  function tapsHtml(taps) {
+    return (taps || []).map(function (t) {
+      return '<li class="' + (t.narrow ? 'is-narrow' : '') + '"' + (t.order ? ' data-order' : '') + '><b>«' + esc(t.text) + '»</b>' +
+        (t.low ? '<small class="' + (t.low === 'all' ? '' : t.low === 'small' ? 'is-small' : 'is-narrow') + '"> más abajo</small>' : '') + '</li>';
+    }).join('');
+  }
+
+  /** The visitor's order went out: its taps get their ✓ and the text says what comes next. */
+  function orderOut(step) {
+    $$('.mzd-taps [data-order]').forEach(function (li) {
+      li.classList.add('is-done');
+      li.insertAdjacentHTML('beforeend', '<span class="mzd-sr">, hecho</span>');
+    });
+    $('.mzd-rail-b').innerHTML = step.sentText;
+    railH();
+  }
+
   function showStep(step, i, n) {
+    S.stepAt = S.clock.now();
     rail(true);
     $('.mzd-rail-k').textContent = S.tour.kicker();
-    $('.mzd-rail-b').innerHTML = step.text; // our own strings; the venue name inside is escaped (availableTours)
+    // our own strings; the guest's name inside is escaped (availableTours)
+    $('.mzd-rail-b').innerHTML = step.skipped && !S.tour.auto ? step.skipped : step.text;
+    $('.mzd-taps').innerHTML = tapsHtml(step.taps);
+    $('.mzd-taps').hidden = !step.taps;
     $('.mzd-rail-bar i').style.transform = 'scaleX(' + ((i + 1) / n) + ')';
     $('[data-act="tour-next"]').textContent = i === n - 1 ? 'Terminar' : 'Siguiente';
-    more(false);
+    railH();
     if (step.guest) showGuest(step.guest === 'entry' ? 'entry' : step.guest, null, true);
     if (step.team) {
       showTeam(step.team, true);
-      if (step.go) goTo([].concat(step.team)[0], step.go);
+      if (step.go) goTo([].concat(step.team)[0], typeof step.go === 'function' ? step.go() : step.go);
     }
-    if (step.pre) goTo(step.pre[0], step.pre[1]); // a hidden seat already in the pool; a missing one is skipped
+    if (step.warm && !S.tpool.has(step.warm)) S.tpool.show(step.warm).el.hidden = true;
+    if (step.fresh) freshSeat(step.fresh[0], step.fresh[1]); // a missing seat is skipped
     side(step.at === 'guest' || !step.team ? 'guest' : 'team');
+    if (step.hold) schedulePulse(0); // the amount to count from, before the visitor can sell
     var k = S.tour.tour.key + ':' + i;
     if (step.play && !S.played[k]) {
       S.played[k] = true;
@@ -1375,22 +1428,11 @@
     S.root.setAttribute('data-tour', show ? 'on' : 'off');
     railH();
   }
-  // on phones the rail sits in the page flow: toasts stay above it
+  /** --rail-h: on wide screens the stage and the toasts stay clear of the rail or the coach card; on phones, toasts of the coach. */
   function railH() {
     var r = $('.mzd-rail'), c = $('.mzd-coach');
     var h = r && !r.hidden ? r.offsetHeight : c && !c.hidden ? c.offsetHeight : 0;
     S.root.style.setProperty('--rail-h', h + 'px');
-  }
-
-  /** On phones a step's text shows two lines; «Ver más» opens the rest (only when there is more). */
-  function more(open) {
-    var r = $('.mzd-rail'), b = $('.mzd-rail-b'), m = $('.mzd-rail-more');
-    if (!r || !m) return;
-    r.classList.toggle('is-more', open);
-    m.textContent = open ? 'Ver menos' : 'Ver más';
-    m.setAttribute('aria-expanded', String(open));
-    m.hidden = !open && !(S.root.getAttribute('data-layout') === 'phone' && b.scrollHeight > b.clientHeight + 1);
-    railH();
   }
 
   return {

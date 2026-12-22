@@ -295,6 +295,44 @@ night("recorridos: «Mira tu WhatsApp trabajar solo» first when WhatsApp is on;
   assert.equal(tours.toursFor({ on: on(["owner"]) })[0].key, "roles", "no WhatsApp: no WhatsApp recorridos");
 });
 
+const inventario = (template, off = []) => tours.toursFor({ on: (k) => !off.includes(k), template }).find((t) => t.key === "inventario");
+
+test("inventario: the sale step lists every tap in order, with the labels of that demo type", () => {
+  const taps = (template, off) => inventario(template, off).steps[1].taps.map((t) => t.text + (t.narrow ? "*" : ""));
+  assert.deepEqual(taps("restaurante"), ["Chuflay", "Ver pedido*", "Enviar a barra", "Sin mesa (pedido en barra)", "Ver pedido*", "Cobrar", "Cobrar Bs …"]);
+  assert.deepEqual(taps("foodtruck", ["table"]), ["Churros (6)", "Ver pedido*", "Enviar", "Comer aquí", "Ver pedido*", "Cobrar", "Cobrar Bs …"], "no tables: the app asks how the order is served");
+  for (const template of ["cafe", "restaurante", "pizzeria", "foodtruck", "heladeria", "bar", "discoteca", "eventos"]) {
+    const [look, sell, back] = inventario(template).steps;
+    const supply = /<b>(.+)<\/b>/.exec(look.text)[1];
+    assert.ok(back.text.includes(` de ${supply}</b>`) && back.skipped.includes(supply), `${template}: steps 1 and 3 name the same supply`);
+    assert.equal(look.warm, sell.team, "the cashier signs in while the visitor looks at the stock");
+    assert.equal(sell.fresh[0], back.team, "the stock seat loads again during the sale, so step 3 asks for the figures");
+    assert.match(sell.go(), /^\/pos\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\?nuevo=1&desde=pedidos$/);
+  }
+  const other = inventario("panaderia").steps;
+  assert.match(other[0].text, /Fíjate en un insumo/, "a type the map does not know yet keeps the general words");
+  assert.ok(other[1].taps.some((t) => t.text === "Enviar"));
+});
+
+test("inventario: the ✓ comes with the visitor's order, step 3 with their payment", () => {
+  let sent = 0;
+  const r = new tours.TourRunner(inventario("restaurante"), { sent: () => sent++ });
+  r.start(snap());
+  r.next();
+  assert.equal(r.auto, false);
+  assert.equal(r.base, null, "a sale is counted from a snapshot taken after its step began");
+  assert.equal(r.observe(snap({ paid_today_cents: 9000 })), false, "money from before the step is only the base");
+  r.observe(snap({ paid_today_cents: 9000, pending: 2, in_kitchen: 5 }));
+  assert.equal(sent, 0, "a guest's new order is not the visitor's");
+  r.observe(snap({ paid_today_cents: 9000, pending: 2, in_kitchen: 6 }));
+  r.observe(snap({ paid_today_cents: 9000, pending: 2, in_kitchen: 7 }));
+  assert.equal(sent, 1);
+  assert.equal(r.i, 1, "sent is not paid");
+  assert.equal(r.observe(snap({ paid_today_cents: 12800, pending: 2, in_kitchen: 7 })), true);
+  assert.equal(r.i, 2);
+  assert.equal(r.auto, true, "step 3 may say «con tu venta»");
+});
+
 test("recorrido «Un pedido por WhatsApp» follows conversation 1, or the next order chat that has not started", () => {
   const tl = [{ conv: 1, kind: "order_pickup" }, { conv: 2, kind: "question" }, { conv: 3, kind: "order_delivery" }, { conv: 5, kind: "order_qr" }, { conv: 7, kind: "order_here" }];
   assert.equal(tours.pickFollow(tl, {}), 1);
@@ -335,6 +373,33 @@ test("timeline: beat 0 at start_s, then each beat after_s (+hold_s) after the pr
   assert.equal(tl.over(), true);
   clock.set(1e9); tl.tick(); await flush();
   assert.equal(played.length, 3, "a finished conversation plays nothing more");
+});
+
+test("timeline: `wait` keeps a due staff beat for later; quiet() tells when none is on its way or just landed", async () => {
+  let ms = 0, waiting = true, settle;
+  const played = [];
+  const tl = [{ conv: 1, start_s: 0, beats: [{ after_s: 0, type: "guest" }, { after_s: 1, type: "staff", action: "pay" }] }];
+  const t = new tours.WaTimeline(tl, {
+    now: () => ms,
+    wait: (b) => waiting && b.type === "staff",
+    play: (c, b) => { played.push(b); return new Promise((res) => (settle = () => res({}))); },
+  });
+  const turn = () => new Promise((r) => setImmediate(r));
+  const done = async () => { await turn(); settle(); await turn(); };
+  t.tick(); await done();
+  ms = 5000;
+  t.tick();
+  assert.deepEqual(played, [0], "the guest writes, the scripted payment waits");
+  assert.equal(t.quiet(ms), true);
+  waiting = false;
+  t.tick();
+  await turn();
+  assert.equal(t.quiet(ms), false, "on its way");
+  ms = 6000;
+  await done();
+  assert.deepEqual(played, [0, 1]);
+  assert.equal(t.quiet(5500), false, "it landed after a pulse asked at 5.5 s");
+  assert.equal(t.quiet(6000), true);
 });
 
 test("timeline: one request in flight per conversation; conversations run side by side", async () => {
