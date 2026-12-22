@@ -161,7 +161,7 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd-taps small{font-size:13px;color:var(--on-night-2,rgba(244,243,238,.64))}
 .mzd-taps .is-done::before{content:"✓"}
 .mzd-taps .is-done b{color:var(--on-night-2,rgba(244,243,238,.64));font-weight:500}
-.mzd:not([data-narrow]) .mzd-taps .is-narrow,.mzd:not([data-narrow]) .mzd-taps small{display:none}
+.mzd:not([data-narrow]) .mzd-taps .is-narrow,.mzd:not([data-small]) .mzd-taps .is-small{display:none}
 .mzd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mzd-rail-acts{flex:none;display:flex;gap:8px;margin-left:auto}
 .mzd-rail-x{display:none}
@@ -302,7 +302,7 @@ html.mz-vivo .mzd,.mzd[data-layout="phone"]{top:0;z-index:70}
 .mzd-mbtn{appearance:none;flex:none;display:grid;justify-items:center;align-content:center;gap:3px;width:52px;height:48px;padding:0;border:0;border-radius:12px;background:var(--sun);color:var(--ink);cursor:pointer}
 .mzd .mzd-mbtn{font:700 13px/1 var(--f-body)}
 .mzd-mbtn svg{width:20px;height:20px}
-.mzd .mzd-mwant{flex:1;min-width:0;min-height:48px;padding:.3rem .5rem;font-size:14px;white-space:normal;line-height:1.15;text-wrap:balance}
+.mzd .mzd-mwant{flex:1;background:var(--blue);min-width:0;min-height:48px;padding:.3rem .5rem;font-size:14px;white-space:normal;line-height:1.15;text-wrap:balance}
 .mzd[data-layout="phone"] .mzd-sheet:not([hidden]){display:flex;position:absolute;inset:0;z-index:30;align-items:flex-end;background:rgba(21,23,28,.5)}
 .mzd-sheet-card{width:100%;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;background:var(--surface);animation:mzd-up .24s var(--ease) both}
 @keyframes mzd-up{from{transform:translateY(24px);opacity:.6}}

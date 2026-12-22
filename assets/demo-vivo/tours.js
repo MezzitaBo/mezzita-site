@@ -44,7 +44,8 @@
   /**
    * The sale of «Inventario por receta», per demo type: a product near the top of the cashier's list that one or two
    * taps add to the order, and one supply of its recipe whose stock visibly moves (g and ml show to the unit; loose
-   * units only as tenths of a pack). `low`: on a phone it is one row down. The names are the demo templates'
+   * units only as tenths of a pack). `low`: on a phone it is further down the screen ('small': only on a 360 px one,
+   * where the menu is one column; 'all': at any size). The names are the demo templates'
    * (mezzita-app, supabase/functions/_shared/demo/templates) and the buttons the POS's (apps/pos pos-order, pos-pay):
    * if either changes there, change it here.
    */
@@ -74,7 +75,7 @@
     var sale = SALES[template] || ANY_SALE;
     var open = { text: 'Ver pedido', narrow: true }; // the order is a drawer only where the seat is narrow
     var here = sale.at === 'Barra' ? 'En «Barra»' : 'Toca «' + sale.at + '»';
-    var order = sale.add.map(function (t, i) { return { text: t, low: Boolean(sale.low) && i === 0 }; })
+    var order = sale.add.map(function (t, i) { return { text: t, low: i === 0 && (sale.low || 'small') }; })
       .concat([open, { text: sale.send }, { text: tables ? 'Sin mesa (pedido en barra)' : 'Comer aquí' }])
       .map(function (t) { return Object.assign({ order: true }, t); });
     return [
@@ -82,11 +83,11 @@
         ? 'Este es tu stock ahora mismo, por ubicación. ' + here + (sale.at === 'Barra' ? ', busca' : ' y busca') + ' <b>' + sale.supply + '</b>. Fíjate en cuánto hay: ahora vas a vender ' + sale.what + '.'
         : 'Este es tu stock ahora mismo, por ubicación. Fíjate en un insumo, por ejemplo una bebida, y en cuánto hay.' },
       // `hold`: the script's own staff (it charges orders too) waits while the visitor sells, so the money that comes
-      // in is theirs. `pre` sends the hidden owner seat to another screen, so step 3's «Inventario» loads anew (fresh
-      // figures) instead of showing the list it had before the sale.
-      { team: 'cashier', go: newOrder, pre: ['owner', '/dashboard'], hold: true,
+      // in is theirs. `fresh` loads the hidden owner seat again on another screen, so step 3's «Inventario» asks for the
+      // figures instead of showing the ones from before the sale.
+      { team: 'cashier', go: newOrder, fresh: ['owner', '/dashboard'], hold: true,
         text: 'Ahora eres el cajero: vende ' + sale.what + ' así:',
-        taps: order.concat([open, { text: 'Cobrar' }, { text: 'Cobrar Bs …' }]),
+        taps: order.concat([open, { text: 'Cobrar' }, { text: 'Cobrar Bs …', low: 'all' }]),
         sent: orderSent, sentText: 'Pedido enviado. Ahora cóbralo en efectivo:',
         until: rose('paid_today_cents') },
       { team: 'owner', go: '/inventory', text: sale.supply
@@ -102,11 +103,11 @@
   /**
    * The recorridos this sandbox can show. `on(key)` says whether a menu item or module is usable; `venues` is the
    * number of venues; `template` the demo type; `guest` the name of the WhatsApp guest the order recorrido follows. A
-   * step: {text, guest?, team?, at?, go?, pre?, warm?, play?, taps?, sent?, hold?, until?, follow?}; `taps` lists the
+   * step: {text, guest?, team?, at?, go?, fresh?, warm?, play?, taps?, sent?, hold?, until?, follow?}; `taps` lists the
    * buttons to tap in order, with the app's own labels ({text, narrow?: only in a narrow seat, low?, order?: done once
-   * the order is `sent`, when `sentText` takes the text's place}); `at: 'guest'` marks steps whose action is on the guest's side (the
-   * phone layout shows that pane); `pre: [role, path]` sends another (hidden) seat somewhere when the step shows; `warm` signs in the next step's seat
-   * meanwhile; `follow` asks the shell to pick the order conversation to follow.
+   * the order is `sent`, when `sentText` takes the text's place}); `at: 'guest'` marks steps whose action is on the
+   * guest's side (the phone layout shows that pane); `fresh: [role, path]` loads another (hidden) seat again when the
+   * step shows; `warm` signs in the next step's seat meanwhile; `follow` asks the shell to pick the order conversation to follow.
    */
   function toursFor(ctx) {
     var on = ctx.on, list = [];
@@ -142,7 +143,8 @@
         steps: [
           { at: 'guest', guest: 'table', team: 'cashier', text: 'Eres el cliente: escaneaste el QR de la mesa y la carta se abrió en tu celular. Toca un plato y sigue:',
             taps: ['Agregar', 'Ver mi pedido', ctx.template === 'heladeria' ? 'Lo quiero así' : 'Revisar y pedir', 'Enviar pedido'].map(function (t) { return { text: t }; }) },
-          { at: 'guest', guest: 'table', team: 'cashier', text: 'Paga con QR desde el mismo celular. Es una demo, no pagues nada: toca «Ya pagué» y el pago queda para que la caja lo verifique.', until: rose('to_verify') },
+          // no `until`: to_verify already rises with «Enviar pedido»; «Ya pagué» changes no counter (live demo, 2026-12-22)
+          { at: 'guest', guest: 'table', team: 'cashier', text: 'Paga con QR desde el mismo celular. Es una demo, no pagues nada: debajo del QR toca «Ya pagué», y después «Siguiente».' },
           { guest: 'table', team: 'cashier', go: '/pos', text: 'En la caja aparece el pago por verificar. Toca «Confirmar pago»: en tu local, cuando lo veas en la cuenta de tu banco.', until: any(fell('to_verify'), rose('paid_today_cents')) },
           { guest: 'table', team: bar ? ['kitchen', 'bar'] : 'kitchen', text: bar ? 'Cocina y barra reciben, cada una, solo lo que le toca preparar.' : 'La cocina recibe el pedido con su mesa, sin papelitos.' },
           { guest: 'table', team: 'waiter', text: 'El mesero ve la mesa en su mapa, con lo que pidió y lo que falta cobrar.' },
@@ -161,7 +163,7 @@
           { team: 'owner', go: '/customers', text: 'En «Clientes» está cada persona con sus visitas, lo que gasta y su cumpleaños.' },
           { team: 'owner', go: '/customers', text: 'Ves quién cumple años esta semana y, cuando te hace un pedido, le das su regalo.' },
           { team: 'owner', go: '/customers', text: 'Los que dejaron de venir aparecen solos, para invitarlos a volver.' },
-          { team: 'owner', go: '/whatsapp', text: 'En «Campañas» eliges a quiénes les mandas una promoción por WhatsApp: cada mensaje cuesta Bs 1,50 y ves cómo baja tu saldo.' },
+          { team: 'owner', go: '/whatsapp', text: 'Toca «Número y campañas» y baja hasta «Campañas»: ahí eliges a quiénes les mandas una promoción por WhatsApp. Cada mensaje cuesta Bs 1,50 y ves cómo baja tu saldo.' },
         ],
       });
     }

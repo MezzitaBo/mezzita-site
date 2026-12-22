@@ -980,7 +980,8 @@
     var f = w && w.querySelector('iframe');
     var origin = S.client.appOrigin(S.sb);
     if (!f || !origin) return;
-    function post() { try { f.contentWindow.postMessage({ type: 'mz-demo:go', to: path }, origin); } catch (e) { /* frame gone */ } }
+    w.goal = path;
+    function post() { if (w.goal !== path) return; try { f.contentWindow.postMessage({ type: 'mz-demo:go', to: path }, origin); } catch (e) { /* frame gone */ } }
     if (w.loaded) post();
     else f.addEventListener('load', post, { once: true });
     // A new seat signs in first (/demo/entrar), so repeat the shortcut until it has landed on its home.
@@ -988,6 +989,20 @@
       var left = w.born + ms - Date.now();
       if (left > 0) S.timers.push(setTimeout(post, left));
     });
+  }
+
+  /**
+   * Loads a hidden seat anew at `path`, still signed in (the app keeps each seat's session). The app reuses a list for
+   * 30 s, so after a quick sale «Inventario» still showed the stock from before it (live demo, 2026-12-22).
+   */
+  function freshSeat(role, path) {
+    var w = S.tpool.get(role), f = w && w.querySelector('iframe');
+    var origin = !S.client.mock && S.client.appOrigin(S.sb);
+    if (!f || !origin) return;
+    w.goal = null;
+    w.loaded = false;
+    w.born = Date.now();
+    f.src = origin + path;
   }
 
   function current() {
@@ -1026,9 +1041,11 @@
     var h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 40; // 40: the pane header
     var k = Math.max(0.45, Math.min(1, h / 820));
     S.root.style.setProperty('--k', k.toFixed(3));
-    // the POS keeps the order in a drawer («Ver pedido») under 768 px, beside the menu from there on
+    // the POS keeps the order in a drawer («Ver pedido») under 768 px, beside the menu from there on; its menu has one
+    // column under 364 px
     var f = $('.mzd-seat:not([hidden]) iframe');
     S.root.toggleAttribute('data-narrow', Boolean(f && f.clientWidth < 768));
+    S.root.toggleAttribute('data-small', Boolean(f && f.clientWidth < 364));
     railH(); // one tap more or less in the list
   }
 
@@ -1343,7 +1360,7 @@
   function tapsHtml(taps) {
     return (taps || []).map(function (t) {
       return '<li class="' + (t.narrow ? 'is-narrow' : '') + '"' + (t.order ? ' data-order' : '') + '><b>«' + esc(t.text) + '»</b>' +
-        (t.low ? '<small> más abajo</small>' : '') + '</li>';
+        (t.low ? '<small class="' + (t.low === 'all' ? '' : t.low === 'small' ? 'is-small' : 'is-narrow') + '"> más abajo</small>' : '') + '</li>';
     }).join('');
   }
 
@@ -1374,7 +1391,7 @@
       if (step.go) goTo([].concat(step.team)[0], typeof step.go === 'function' ? step.go() : step.go);
     }
     if (step.warm && !S.tpool.has(step.warm)) S.tpool.show(step.warm).el.hidden = true;
-    if (step.pre) goTo(step.pre[0], step.pre[1]); // a hidden seat already in the pool; a missing one is skipped
+    if (step.fresh) freshSeat(step.fresh[0], step.fresh[1]); // a missing seat is skipped
     side(step.at === 'guest' || !step.team ? 'guest' : 'team');
     if (step.hold) schedulePulse(0); // the amount to count from, before the visitor can sell
     var k = S.tour.tour.key + ':' + i;

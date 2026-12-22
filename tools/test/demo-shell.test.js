@@ -306,6 +306,7 @@ test("inventario: the sale step lists every tap in order, with the labels of tha
     const supply = /<b>(.+)<\/b>/.exec(look.text)[1];
     assert.ok(back.text.includes(` de ${supply}</b>`) && back.skipped.includes(supply), `${template}: steps 1 and 3 name the same supply`);
     assert.equal(look.warm, sell.team, "the cashier signs in while the visitor looks at the stock");
+    assert.equal(sell.fresh[0], back.team, "the stock seat loads again during the sale, so step 3 asks for the figures");
     assert.match(sell.go(), /^\/pos\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\?nuevo=1&desde=pedidos$/);
   }
   const other = inventario("panaderia").steps;
