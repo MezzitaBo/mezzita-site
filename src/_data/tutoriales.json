@@ -11,7 +11,7 @@
    "palabras": ["pedido", "tomar un pedido", "nuevo pedido", "mesa", "para llevar", "nota", "nota para preparación", "cocina", "barra", "enviar a cocina", "comanda", "otra ronda"],
    "pasos": [
     "En Pedidos, toca Nuevo pedido. Primero va el pedido; la mesa la eliges al final.",
-    "Busca en la carta lo que te piden y toca Agregar. Una bebida se suma al toque.",
+    "Busca en la carta lo que te piden y toca el producto. Una bebida se suma al toque.",
     "Si el plato tiene opciones, se abre una ventana: elige el tamaño y los extras que quiere el cliente.",
     "¿Algo especial? Escríbelo en Nota para preparación, por ejemplo: sin cebolla. Luego toca Agregar.",
     "Toca Ver pedido y revisa. Después toca Enviar: el botón te dice a dónde va, a barra, a cocina o a las dos.",

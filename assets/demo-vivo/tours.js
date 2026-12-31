@@ -59,7 +59,7 @@
     discoteca: { what: 'dos aguas', add: ['Agua 500 ml', 'Agua 500 ml'], send: 'Enviar a barra', supply: 'Agua 500 ml', drop: '2 botellas', at: 'Barra' },
     eventos: { what: 'una cerveza tirada', add: ['Cerveza tirada 500 ml', 'Agregar'], send: 'Enviar a barra', supply: 'Cerveza rubia de barril', drop: '500 ml', at: 'Barra' },
   };
-  var ANY_SALE = { what: 'algo de la carta', add: ['Agregar'], send: 'Enviar' }; // a type this map does not know yet
+  var ANY_SALE = { what: 'algo de la carta', add: [], send: 'Enviar' }; // a type this map does not know yet
 
   /** A new order's own address in the POS: the sale starts on the menu, one tap less than from «Pedidos». */
   function newOrder() {
@@ -75,6 +75,8 @@
     var sale = SALES[template] || ANY_SALE;
     var open = { text: 'Ver pedido', narrow: true }; // the order is a drawer only where the seat is narrow
     var here = sale.at === 'Barra' ? 'En «Barra»' : 'Toca «' + sale.at + '»';
+    // on a phone the order may come up by itself once sent (the new order screen), with «Cobrar» in it
+    var reopen = Object.assign({ note: 'si no se abrió solo' }, open);
     var order = sale.add.map(function (t, i) { return { text: t, low: i === 0 && (sale.low || 'small') }; })
       .concat([open, { text: sale.send }, { text: tables ? 'Sin mesa (pedido en barra)' : 'Comer aquí' }])
       .map(function (t) { return Object.assign({ order: true }, t); });
@@ -86,8 +88,8 @@
       // in is theirs. `fresh` loads the hidden owner seat again on another screen, so step 3's «Inventario» asks for the
       // figures instead of showing the ones from before the sale.
       { team: 'cashier', go: newOrder, fresh: ['owner', '/dashboard'], hold: true,
-        text: 'Ahora eres el cajero: vende ' + sale.what + ' así:',
-        taps: order.concat([open, { text: 'Cobrar' }, { text: 'Cobrar Bs …', low: 'all' }]),
+        text: 'Ahora eres el cajero: vende ' + sale.what + (sale.add.length ? '' : ' (tócalo en la carta)') + ' así:',
+        taps: order.concat([reopen, { text: 'Cobrar' }, { text: 'Cobrar Bs …', low: 'all' }]),
         sent: orderSent, sentText: 'Pedido enviado. Ahora cóbralo en efectivo:',
         until: rose('paid_today_cents') },
       { team: 'owner', go: '/inventory', text: sale.supply
@@ -104,7 +106,7 @@
    * The recorridos this sandbox can show. `on(key)` says whether a menu item or module is usable; `venues` is the
    * number of venues; `template` the demo type; `guest` the name of the WhatsApp guest the order recorrido follows. A
    * step: {text, guest?, team?, at?, go?, fresh?, warm?, play?, taps?, sent?, hold?, until?, follow?}; `taps` lists the
-   * buttons to tap in order, with the app's own labels ({text, narrow?: only in a narrow seat, low?, order?: done once
+   * buttons to tap in order, with the app's own labels ({text, narrow?: only in a narrow seat, low?, note?, order?: done once
    * the order is `sent`, when `sentText` takes the text's place}); `at: 'guest'` marks steps whose action is on the
    * guest's side (the phone layout shows that pane); `fresh: [role, path]` loads another (hidden) seat again when the
    * step shows; `warm` signs in the next step's seat meanwhile; `follow` asks the shell to pick the order conversation to follow.

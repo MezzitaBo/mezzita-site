@@ -301,6 +301,7 @@ test("inventario: the sale step lists every tap in order, with the labels of tha
   const taps = (template, off) => inventario(template, off).steps[1].taps.map((t) => t.text + (t.narrow ? "*" : ""));
   assert.deepEqual(taps("restaurante"), ["Chuflay", "Ver pedido*", "Enviar a barra", "Sin mesa (pedido en barra)", "Ver pedido*", "Cobrar", "Cobrar Bs …"]);
   assert.deepEqual(taps("foodtruck", ["table"]), ["Churros (6)", "Ver pedido*", "Enviar", "Comer aquí", "Ver pedido*", "Cobrar", "Cobrar Bs …"], "no tables: the app asks how the order is served");
+  assert.deepEqual(inventario("restaurante").steps[1].taps.filter((t) => t.note).map((t) => [t.text, t.note]), [["Ver pedido", "si no se abrió solo"]], "only the one after sending may already be open");
   for (const template of ["cafe", "restaurante", "pizzeria", "foodtruck", "heladeria", "bar", "discoteca", "eventos"]) {
     const [look, sell, back] = inventario(template).steps;
     const supply = /<b>(.+)<\/b>/.exec(look.text)[1];
