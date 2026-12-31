@@ -1359,7 +1359,7 @@
   /** A step's taps, all in view: the numbers and the ✓ of the ones already done come from the CSS. */
   function tapsHtml(taps) {
     return (taps || []).map(function (t) {
-      return '<li class="' + (t.narrow ? 'is-narrow' : '') + '"' + (t.order ? ' data-order' : '') + '><b>«' + esc(t.text) + '»</b>' +
+      return '<li class="' + (t.narrow ? 'is-narrow' : '') + '"' + (t.order ? ' data-order' : '') + '><b>«' + esc(t.text) + '»</b>' + (t.note ? '<small> ' + esc(t.note) + '</small>' : '') +
         (t.low ? '<small class="' + (t.low === 'all' ? '' : t.low === 'small' ? 'is-small' : 'is-narrow') + '"> más abajo</small>' : '') + '</li>';
     }).join('');
   }

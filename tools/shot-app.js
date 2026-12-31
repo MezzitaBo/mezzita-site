@@ -195,14 +195,10 @@ const STAGES = [
   async ({ page, wait, team, go, shot, step, tap, closeDialog, frame, HEADER }) => {
   let f;
   const add = async (n, ms = 900) => {
-    const ok = await f.evaluate((n) => {
-      const btns = [...document.querySelectorAll("button")].filter((b) => b.offsetParent && b.innerText.trim() === "Agregar" && !b.closest("[role=dialog]"));
-      document.querySelectorAll("[data-rec]").forEach((x) => x.removeAttribute("data-rec"));
-      for (const b of btns) { let c = b; for (let k = 0; k < 5 && c; k++) { c = c.parentElement; if (c && c.innerText.includes(n) && c.innerText.length < 200) { b.setAttribute("data-rec", "add"); return true; } } }
-      return false;
-    }, n);
-    if (!ok) throw new Error("no Agregar for " + n);
-    await tap(f.locator("[data-rec=add]"), ms);
+    // the old card has its own «Agregar»; on the new one the card itself adds (or opens the options)
+    const card = f.locator("article").filter({ has: f.getByText(n, { exact: true }) }).first();
+    const button = card.getByRole("button", { name: "Agregar", exact: true });
+    await tap((await button.count()) ? button : card.getByRole("button").filter({ hasText: n }).first(), ms);
   };
   await step("pedido-nuevo", async () => {
     f = await team("waiter");
